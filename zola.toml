@@ -1,0 +1,23 @@
+base_url = "https://permesi.com"
+title = "Permesi"
+description = "Open-source identity and access management and an OpenID Connect provider for applications you operate."
+default_language = "en"
+
+[extra]
+github = "https://github.com/permesi/permesi"
+demo = "https://permesi.dev/"
+edit_base = "https://github.com/permesi/permesi.com/edit/main/content/"
+
+[link_checker]
+skip_prefixes = [
+    "https://permesi.localhost:",
+    "https://genesis.permesi.localhost:",
+    "https://api.permesi.localhost:",
+    "http://127.0.0.1:",
+]
+# GitHub prefixes Markdown heading IDs with user-content- in the returned HTML.
+skip_anchor_prefixes = [
+    "https://github.com/permesi/permesi/blob/sandbox/README.md",
+    "https://github.com/permesi/permesi/blob/sandbox/SETUP.md",
+    "https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md",
+]

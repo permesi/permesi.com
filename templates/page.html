@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block canonical %}{{ page.permalink }}{% endblock canonical %}
+
+{% block content %}
+<main id="main" class="shell guide-layout">
+  <header class="guide-header">
+    {% if page.extra.eyebrow %}<p class="eyebrow">{{ page.extra.eyebrow }}</p>{% endif %}
+    <h1 id="guide-title">{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
+
+  {% if page.toc %}
+  <aside class="guide-sidebar">
+    <nav aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        {% for heading in page.toc %}
+        <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </aside>
+  {% endif %}
+
+  <article class="guide" aria-labelledby="guide-title">
+    <div class="prose">{{ page.content | safe }}</div>
+    <footer class="guide-footer">
+      <a href="{{ config.extra.edit_base }}{{ page.relative_path }}">Edit this page <span aria-hidden="true">↗</span></a>
+    </footer>
+  </article>
+</main>
+{% endblock content %}

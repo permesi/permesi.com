@@ -1,0 +1,92 @@
+{% set guide_path = get_url(path='@/start-here.md') | replace(from=config.base_url, to="") -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="canonical" href="{% block canonical %}{{ config.base_url }}/{% endblock canonical %}">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      const theme = localStorage.getItem("permesi-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+{% block head %}{% endblock head %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="header-brand">
+        <a class="wordmark" href="/">
+          <img src="/logo.svg" width="36" height="36" alt="">Permesi
+        </a>
+        <span class="header-dot" aria-hidden="true">·</span>
+        <span class="header-description">Identity and Access Management</span>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden>
+        <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
+        <svg data-theme-icon="light" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg data-theme-icon="dark" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+      </button>
+      <nav aria-label="Main">
+        <a href="{{ guide_path }}"{% if page and page.relative_path == 'start-here.md' %} aria-current="page"{% endif %}>Get started</a>
+        <a href="/#architecture">Architecture</a>
+        <a href="/#documentation">Docs</a>
+        <a href="{{ config.extra.demo }}">Live demo <span aria-hidden="true">↗</span></a>
+        <a href="{{ config.extra.github }}">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock content %}
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="/"><img src="/logo.svg" width="36" height="36" alt="">Permesi</a>
+      <nav aria-label="Footer">
+        <a href="{{ config.extra.github }}/blob/sandbox/docs/README.md">Technical reference</a>
+        <a href="{{ config.extra.github }}/blob/sandbox/LICENSE">BSD 3-Clause</a>
+        <a href="{{ config.extra.github }}/issues">Issues</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

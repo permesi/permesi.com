@@ -1,0 +1,42 @@
+<section id="architecture" class="demo" aria-label="Guided architecture demonstration">
+  <div class="views" role="group" aria-label="Choose a walkthrough">
+  {% for view in section.extra.views %}<button data-view="{{ loop.index0 }}" aria-pressed="{{ loop.first }}">{{ view.name }}</button>{% endfor %}
+  </div>
+  {% for view in section.extra.views %}
+  <section class="walk" aria-label="{{ view.name }}" {% if not loop.first %}hidden{% endif %}>
+    <div class="control-bar">
+      <div class="step-status" role="status"><span data-number>01 / {{ view.steps | length }}</span><strong data-title>{{ view.steps[0].title }}</strong></div>
+      <div class="controls" role="group" aria-label="Playback">
+        <button data-prev aria-label="Previous step" aria-disabled="true">← <span>Previous</span></button>
+        <button data-play>Play</button>
+        <button data-next aria-label="Next step"><span>Next</span> →</button>
+      </div>
+    </div>
+    <div class="stage-layout"><div class="sequence" style="--lanes:{{ view.actors | length }}">
+      <div class="actors"><div class="axis-label{% if view.steps[0].replicas %} deployment{% endif %}">{% if view.steps[0].replicas %}Example deployment{% else %}Participants{% endif %}</div>
+        {% for id in view.actors %}{% set actor = section.extra.actors[id] %}
+        <button class="actor {{ id }}" data-actor="{{ id }}" aria-label="Show an exchange involving {{ actor[0] }}">
+          <svg aria-hidden="true"><use href="#i-{{ id }}"/></svg><strong>{{ actor[0] }}</strong><small>{{ actor[1] }}</small>
+          {% if view.steps[0].replicas and id in ["genesis", "permesi"] %}<span class="replicas"></span>{% endif %}
+        </button>{% endfor %}
+      </div>
+      <div class="exchanges">
+        {% for step in view.steps %}
+        {% set a = section.extra.actors[step.from] %}{% set b = section.extra.actors[step.to] %}
+        <button class="exchange" data-from="{{ step.from }}" data-to="{{ step.to }}" aria-label="Step {{ loop.index }}. {{ a[0] }} to {{ b[0] }}. {{ step.label }}">
+          <span class="row-label"><small>{{ loop.index }}</small>{{ step.label }}</span>
+          <span class="track" aria-hidden="true"><span class="signal"></span></span>
+          <span class="mobile-route">{{ a[0] }} → {{ b[0] }}</span>
+        </button>{% endfor %}
+      </div>
+    </div>
+    <div class="inspector">
+      {% for step in view.steps %}<article data-heading="{{ step.title }}" {% if step.replicas %}data-counts="{{ step.replicas | join(sep=' ') }}"{% endif %} {% if not loop.first %}hidden{% endif %}>
+        <p class="direction">{{ section.extra.actors[step.from][0] }} → {{ section.extra.actors[step.to][0] }}</p>
+        <h3>{{ step.label }}</h3><p>{{ step.text }}</p>
+        <details><summary>Technical details</summary><pre>{{ step.detail }}</pre><a href="{{ config.extra.github }}/blob/main/{{ view.doc }}">Read the reference ↗</a></details>
+      </article>{% endfor %}
+    </div></div>
+  </section>{% endfor %}
+  <noscript><a href="{{ config.extra.github }}/blob/main/docs/architecture.md">Read the complete architecture walkthrough</a></noscript>
+</section>

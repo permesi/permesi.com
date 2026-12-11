@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Permesi · Identity, designed to scale{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block head %}<link rel="stylesheet" href="/explorer.css"><script src="/explorer.js" defer></script>{% endblock head %}
+{% block content %}
+<main id="main">
+  {% include "icons.html" %}
+  <div class="shell">
+    <section class="hero" aria-labelledby="product-title">
+      <div><h1 id="product-title">Identity,<br>designed to scale.</h1>
+      <p class="capline">OAuth 2.0 · OpenID Connect · Passkeys &amp; MFA · Open source</p></div>
+      <div class="hero-intro"><p>{{ section.description }}</p>
+        <div class="actions"><a class="button" href="{{ guide_path }}">Get started →</a><a class="button button-outline" href="{{ config.extra.demo }}">Try the live demo ↗</a></div>
+      </div>
+    </section>
+    {% include "request-flow.html" %}
+    <div class="story">{{ section.content | safe }}</div>
+  </div>
+  <section id="documentation" class="docs"><div class="shell docs-layout">
+    <header><h2>Documentation</h2><p>Permesi is a prototype. Use a local stack or disposable deployment while the APIs, configuration, and schemas evolve.</p></header>
+    <nav aria-label="Documentation and learning">
+      <a href="{{ guide_path }}">Get started</a>
+      <a href="{{ config.extra.github }}/blob/main/docs/oauth-foundation.md">Integrate applications</a>
+      <a href="{{ config.extra.github }}/blob/main/docs/authentication-operations.md">Authentication</a>
+      <a href="{{ config.extra.github }}/blob/main/SETUP.md">Deploy &amp; operate</a>
+      <a href="{{ config.extra.github }}/blob/main/docs/architecture.md">Architecture &amp; security</a>
+      <a href="{{ config.extra.github }}/blob/main/docs/oauth-scenarios.md">Test &amp; verify</a>
+      <a href="https://permesi.github.io/permesi/">API reference</a>
+      <a href="{{ config.extra.github }}/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://oauth.how/">Learn the protocols</a>
+    </nav>
+  </div></section>
+</main>
+{% endblock content %}
