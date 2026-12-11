@@ -39,8 +39,8 @@ GitHub Actions builds the site with the versions in `mise.toml`. Pushes to
 `main` publish the contents of `public/` to `cf-pages`. Pushes to other source
 branches, such as `develop`, publish to the shared `preview` branch. Every
 preview publish replaces the previously published preview. The workflow creates
-each output branch on its first successful publish. Pull requests targeting
-`main` validate the build.
+each output branch on its first successful publish. Push to `develop`, review
+the Cloudflare preview, then merge into `main` to publish production.
 
 After the first publish, connect this repository to a Cloudflare Pages project
 using [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
