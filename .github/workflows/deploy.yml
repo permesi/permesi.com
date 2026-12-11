@@ -1,0 +1,68 @@
+name: Build and publish the site
+
+on:
+  push:
+    branches-ignore: [cf-pages, preview]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      publish_branch: ${{ steps.route.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - run: just build
+      - name: Select the publishing branch
+        id: route
+        if: >-
+          github.event_name != 'pull_request' &&
+          github.ref_type == 'branch' &&
+          github.ref_name != 'cf-pages' &&
+          github.ref_name != 'preview'
+        run: |
+          if [[ "$GITHUB_REF_NAME" == main ]]; then
+            echo "branch=cf-pages" >> "$GITHUB_OUTPUT"
+          else
+            echo "branch=preview" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Store the built site
+        if: steps.route.outputs.branch != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: public/
+          if-no-files-found: error
+
+  publish:
+    if: needs.build.outputs.publish_branch != ''
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-${{ needs.build.outputs.publish_branch }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/
+      - name: Publish to the Cloudflare Pages branch
+        uses: peaceiris/actions-gh-pages@v4.0.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: ${{ needs.build.outputs.publish_branch }}
+          publish_dir: public/
+          disable_nojekyll: true
