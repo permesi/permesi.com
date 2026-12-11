@@ -1,0 +1,60 @@
+const themeToggle = document.querySelector("[data-theme-toggle]");
+
+if (themeToggle) {
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function updateThemeToggle() {
+    const activeTheme = root.dataset.theme ?? (systemTheme.matches ? "dark" : "light");
+    const nextTheme = activeTheme === "dark" ? "light" : "dark";
+    themeToggle.dataset.nextTheme = nextTheme;
+    themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+  }
+
+  themeToggle.addEventListener("click", () => {
+    root.dataset.theme = themeToggle.dataset.nextTheme;
+    try {
+      localStorage.setItem("permesi-theme", root.dataset.theme);
+    } catch {}
+    updateThemeToggle();
+  });
+  systemTheme.addEventListener("change", updateThemeToggle);
+  updateThemeToggle();
+  themeToggle.hidden = false;
+}
+
+if (navigator.clipboard?.writeText) {
+  const announcement = document.createElement("span");
+  announcement.className = "visually-hidden";
+  announcement.setAttribute("role", "status");
+  document.querySelector(".prose")?.append(announcement);
+
+  document.querySelectorAll(".prose pre").forEach((block) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "command";
+    block.replaceWith(wrapper);
+
+    const button = document.createElement("button");
+    button.className = "copy-button";
+    button.type = "button";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy code block");
+
+    let reset;
+    button.addEventListener("click", async () => {
+      clearTimeout(reset);
+      announcement.textContent = "";
+      try {
+        await navigator.clipboard.writeText(block.textContent.trimEnd());
+        button.textContent = "Copied";
+        announcement.textContent = "Code copied to clipboard.";
+      } catch {
+        button.textContent = "Copy failed";
+        announcement.textContent = "Select the code to copy it manually.";
+      }
+      reset = setTimeout(() => { button.textContent = "Copy"; }, 2000);
+    });
+
+    wrapper.append(block, button);
+  });
+}
