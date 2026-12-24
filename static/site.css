@@ -15,10 +15,7 @@
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; --logo-invert: 1; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { --logo-invert: 1; }
-}
+:root[data-theme="dark"] { color-scheme: dark; }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--navy); line-height: 1.55; }
@@ -35,8 +32,8 @@ button { font: inherit; cursor: pointer; }
 
 .site-header { border-bottom: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.3rem; min-height: 76px; }
-.wordmark { display: inline-flex; align-items: center; gap: .15rem; color: var(--navy); font: 400 1rem/1 monospace; letter-spacing: .16em; text-decoration: none; }
-.wordmark img { display: block; flex: none; filter: invert(var(--logo-invert, 0)); }
+.wordmark { display: inline-flex; align-items: center; gap: .45rem; color: var(--navy); font: 500 1rem/1 monospace; letter-spacing: .16em; text-decoration: none; }
+.wordmark .brand-mark { display: block; flex: none; width: 24px; height: 24px; }
 .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand theme nav"; align-items: center; gap: 1.25rem; min-height: 76px; }
 .header-brand { grid-area: brand; display: flex; align-items: center; gap: .65rem; }
 .header-dot { color: var(--muted); }
@@ -101,8 +98,8 @@ button { font: inherit; cursor: pointer; }
   .shell { width: calc(100% - 34px); }
   .header-brand { gap: .4rem; }
   .header-description { font-size: .75rem; }
-  .header-inner .wordmark { gap: 0; font-size: .84rem; }
-  .header-inner .wordmark img { width: 30px; height: 30px; }
+  .header-inner .wordmark { gap: .35rem; font-size: .88rem; }
+  .header-inner .wordmark .brand-mark { width: 20px; height: 20px; }
   .site-header nav { gap: .58rem; }
   .site-header nav a { font-size: .76rem; }
   .footer-inner { flex-wrap: wrap; padding-block: 1rem; }

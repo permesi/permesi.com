@@ -11,7 +11,7 @@ Rehearse the account and operator checks from [issue #21](https://github.com/per
 
 ## 1. Prepare the host
 
-On Linux or macOS, install **Git, zsh, Podman, jq, curl, a C compiler and linker**, and [mise](https://mise.jdx.dev/installing-mise.html). Use your OS package manager for the host packages. Run Podman as your own user. On macOS, also start a [Podman machine](https://docs.podman.io/en/latest/markdown/podman-machine.1.html). The app's mise configuration supplies Rust, Node.js, `just`, Herdr, OpenTofu, OpenBao, and `mkcert`. A system installation of tmux 3.2 or newer can serve as a fallback for Herdr.
+On Linux or macOS, install **Git, zsh, Podman, jq, curl, Python 3, a C compiler and linker**, and [mise](https://mise.jdx.dev/installing-mise.html). Use your OS package manager for the host packages. Run Podman as your own user. On macOS, also start a [Podman machine](https://docs.podman.io/en/latest/markdown/podman-machine.1.html). The app's mise configuration supplies Rust, Node.js, `just`, Herdr, OpenTofu, OpenBao, and `mkcert`. A system installation of tmux 3.2 or newer can serve as a fallback for Herdr.
 
 From the directory where you keep source checkouts, run:
 
@@ -53,7 +53,7 @@ mise exec -- just doctor
 **If it fails.** Resolve any missing tools or port conflicts it reports. If the Genesis hostname fails the loopback check, add this entry to the host’s `/etc/hosts` with your normal administrator workflow, then rerun the preflight:
 
 ```text
-127.0.0.1 permesi.localhost api.permesi.localhost genesis.permesi.localhost
+127.0.0.1 permesi.localhost auth.permesi.localhost genesis.permesi.localhost
 ```
 
 The [README quick start](https://github.com/permesi/permesi/blob/sandbox/README.md#quick-start-full-local-stack) runs `just doctor` before setting up port 443. [The doctor recipe](https://github.com/permesi/permesi/blob/sandbox/.justfiles/infra.just) can already fail at that point on Linux because binding 443 requires host configuration. Port 8443 avoids changing that setting.
@@ -66,7 +66,7 @@ From the application root in the same terminal, run:
 mise exec -- just start
 ```
 
-**Success.** The recipe starts the infrastructure, prepares local TLS, then writes a private `.envrc` in the checkout before launching Genesis, Permesi, and the web console in Herdr or tmux. Look for **Wrote .envrc from OpenBao logs + dev endpoints.** The file holds the generated service configuration and credentials, including `PERMESI_OPERATOR_TOKEN`. The service recipes load it automatically. Keep it private.
+**Success.** The recipe starts the infrastructure (PostgreSQL, OpenBao, Mailpit, RustFS for S3 avatar storage, Jaeger, and HAProxy), prepares local TLS, then writes a private `.envrc` in the checkout before launching Genesis, Permesi, and the web app in Herdr or tmux. Look for **Wrote .envrc from OpenBao logs + dev endpoints.** The file holds the generated service configuration and credentials, including `PERMESI_OPERATOR_TOKEN` and the local `PERMESI_AVATAR_S3_*` settings. The service recipes load it automatically. Keep it private.
 
 **If it fails.** Read the first failing recipe output. Infrastructure failure can occur before `.envrc` is written. If only infrastructure starts and the recipe prints service commands, run each of these in its own terminal at the application root:
 
@@ -91,17 +91,18 @@ From another terminal at the application root, run:
 ```sh
 mise exec -- just status
 curl --fail --silent --show-error https://genesis.permesi.localhost:8443/health
-curl --fail --silent --show-error https://api.permesi.localhost:8443/health
+curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
 ```
 
-**Success.** `just status` reports the containers, PostgreSQL schema, unsealed OpenBao, healthy Mailpit, and both services as healthy. Both HTTPS endpoints return JSON with `"status":"ok"`. In your browser, open the console and the mail inbox:
+**Success.** `just status` reports the containers, PostgreSQL schema, unsealed OpenBao, healthy Mailpit, healthy RustFS (`permesi-avatars` bucket), and both services as healthy. Both HTTPS endpoints return JSON with `"status":"ok"`. In your browser, open the app and the mail inbox:
 
 | Service | Local address |
 | --- | --- |
-| Web console | [https://permesi.localhost:8443](https://permesi.localhost:8443) |
+| Web app (Account & Developer Console) | [https://permesi.localhost:8443](https://permesi.localhost:8443) |
 | Genesis health | [https://genesis.permesi.localhost:8443/health](https://genesis.permesi.localhost:8443/health) |
-| Permesi health | [https://api.permesi.localhost:8443/health](https://api.permesi.localhost:8443/health) |
+| Permesi health | [https://auth.permesi.localhost:8443/health](https://auth.permesi.localhost:8443/health) |
 | Mailpit inbox | [http://127.0.0.1:8025](http://127.0.0.1:8025) |
+| RustFS S3 API (avatars) | `http://127.0.0.1:9000` (bucket `permesi-avatars`) |
 
 Mailpit also listens for SMTP at `127.0.0.1:1025`. It captures test mail locally.
 
@@ -123,7 +124,7 @@ Open [Mailpit](http://127.0.0.1:8025) in the **same browser profile** you used t
 
 On the sign-in page, select **Use password instead**, enter the same test email and password, and select **Continue with password**.
 
-**Success.** The verification page says **Email verified. You can sign in now.** Signing in takes you into the console.
+**Success.** The verification page says **Email verified. You can sign in now.** Signing in opens your **Personal account** dashboard (`/account`), where you can configure an optional public profile and universal avatar (stored in local RustFS) or open the **Developer console** (`/console`) to manage organizations and OAuth clients.
 
 **If it fails.** If the message is missing, check Mailpit’s status and Permesi’s logs for SMTP or outbox errors. If the link fails, confirm the original profile and the exact HTTPS hostname and port. The [registration reference](https://github.com/permesi/permesi/blob/sandbox/docs/registration-security.md) explains why the link needs the signup browser and can only be used once.
 

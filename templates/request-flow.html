@@ -34,7 +34,7 @@
       {% for step in view.steps %}<article data-heading="{{ step.title }}" {% if step.replicas %}data-counts="{{ step.replicas | join(sep=' ') }}"{% endif %} {% if not loop.first %}hidden{% endif %}>
         <p class="direction">{{ section.extra.actors[step.from][0] }} → {{ section.extra.actors[step.to][0] }}</p>
         <h3>{{ step.label }}</h3><p>{{ step.text }}</p>
-        <details><summary>Technical details</summary><pre>{{ step.detail }}</pre><a href="{{ config.extra.github }}/blob/main/{{ view.doc }}">Read the reference ↗</a></details>
+        <details><summary>Technical details</summary><pre>{{ step.detail }}</pre><a href="{{ config.extra.github }}/blob/{{ view.branch | default(value='main') }}/{{ view.doc }}">Read the reference ↗</a></details>
       </article>{% endfor %}
     </div></div>
   </section>{% endfor %}
