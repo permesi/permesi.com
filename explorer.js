@@ -96,3 +96,60 @@ demo.addEventListener("keydown", event => {
   getWalk().querySelector("[data-play]").focus();
 });
 render();
+
+const snippetBox = document.querySelector("[data-snippet-tabs]");
+if (snippetBox) {
+  const tabs = [...snippetBox.querySelectorAll("[role=tab]")];
+  const panels = [...snippetBox.querySelectorAll("[role=tabpanel]")];
+
+  function activateTab(next, focus = false) {
+    tabs.forEach((tab, i) => {
+      const selected = i === next;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== next;
+    });
+    if (focus) tabs[next].focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => activateTab(i));
+    tab.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        activateTab((i + 1) % tabs.length, true);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        activateTab((i - 1 + tabs.length) % tabs.length, true);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        activateTab(0, true);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        activateTab(tabs.length - 1, true);
+      }
+    });
+  });
+
+  if (navigator.clipboard?.writeText) {
+    snippetBox.querySelectorAll("[data-copy-snippet]").forEach(button => {
+      let reset;
+      button.addEventListener("click", async () => {
+        const pre = button.closest(".snippet-code")?.querySelector("pre");
+        if (!pre) return;
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(pre.textContent.trimEnd());
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        reset = setTimeout(() => { button.textContent = "Copy"; }, 2000);
+      });
+    });
+  } else {
+    snippetBox.querySelectorAll("[data-copy-snippet]").forEach(button => { button.hidden = true; });
+  }
+}
