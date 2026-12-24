@@ -24,7 +24,7 @@ from = "app"
 to = "permesi"
 label = "Request public avatar"
 text = "Any website or app embeds a user’s avatar by public username or immutable public ID—no OAuth client, API key, or email hash required."
-detail = "GET /u/nico/avatar?s=128\nGET /a/<public-id>?s=128\nSupported sizes are bounded to 64, 128, 256, and 512 px so arbitrary transforms cannot fragment CDN caches."
+detail = "GET /u/<username>/avatar?s=128\nGET /a/<public-id>?s=128\nSupported sizes are bounded to 64, 128, 256, and 512 px so arbitrary transforms cannot fragment CDN caches."
 
 [[extra.views.steps]]
 title = "Enforce privacy and ETags"
