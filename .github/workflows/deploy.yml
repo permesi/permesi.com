@@ -15,6 +15,7 @@ jobs:
     permissions:
       contents: write
     env:
+      PERMESI_APP_URL: ${{ github.ref_name == 'main' && 'https://permesi.com' || 'https://permesi.dev' }}
       PUBLISH_BRANCH: ${{ github.ref_name == 'main' && 'cf-pages' || 'preview' }}
     concurrency:
       group: publish-${{ github.ref_name == 'main' && 'cf-pages' || 'preview' }}

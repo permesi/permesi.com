@@ -1,3 +1,4 @@
+{% set app_url = get_env(name="PERMESI_APP_URL", default=config.extra.app) -%}
 {% set guide_path = get_url(path='@/start-here.md') | replace(from=config.base_url, to="") -%}
 <!doctype html>
 <html lang="en">
@@ -78,8 +79,8 @@
         <a href="{{ guide_path }}"{% if page and page.relative_path == 'start-here.md' %} aria-current="page"{% endif %}>Get started</a>
         <a href="/#documentation">Docs</a>
         <a href="{{ config.extra.github }}">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="{{ config.extra.app }}/login">Log in</a>
-        <a href="{{ config.extra.app }}/signup">Sign up</a>
+        <a href="{{ app_url }}/login">Log in</a>
+        <a href="{{ app_url }}/signup">Sign up</a>
       </nav>
     </div>
   </header>

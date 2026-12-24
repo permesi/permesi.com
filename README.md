@@ -6,7 +6,9 @@ This site is served at `https://www.permesi.com`. The apex, `https://permesi.com
 serves the application from the `permesi/permesi` repository, so link to
 application pages with absolute URLs such as `https://permesi.com/login` and
 `https://permesi.com/signup`, not `/login`. The base is `extra.app` in
-`zola.toml`, and `static/_redirects` sends `/login` and `/signup` there.
+`zola.toml`. The `develop` preview sets `PERMESI_APP_URL=https://permesi.dev`, so its
+links open the development application. `just build` also writes `public/_redirects`,
+which sends `/login` and `/signup` on this site to the same application.
 
 ## Preview locally
 
