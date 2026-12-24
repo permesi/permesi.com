@@ -2,6 +2,11 @@
 
 The project homepage and documentation for [Permesi](https://github.com/permesi/permesi).
 
+This site is served at `https://www.permesi.com`. The apex, `https://permesi.com`,
+serves the application from the `permesi/permesi` repository, so link to
+application pages with absolute URLs such as `https://permesi.com/login` and
+`https://permesi.com/signup`, not `/login`.
+
 ## Preview locally
 
 From this repository, use [mise](https://mise.jdx.dev/installing-mise.html) to install the pinned versions of Just and Zola.
@@ -47,5 +52,5 @@ using [Git integration](https://developers.cloudflare.com/pages/configuration/gi
 Set the production branch to `cf-pages`, use `exit 0` as the build command,
 and set the build output directory to `/` so Pages serves the branch root.
 Under preview branch controls, allow only `preview` to get the shared
-`preview.<project>.pages.dev` URL. Add `permesi.com` under **Custom domains**
-when ready to route traffic there.
+`preview.<project>.pages.dev` URL. Add `www.permesi.com` under **Custom
+domains**. Attach the `permesi.com` apex to the application's Pages project instead.

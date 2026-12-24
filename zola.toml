@@ -1,4 +1,4 @@
-base_url = "https://permesi.com"
+base_url = "https://www.permesi.com"
 title = "Permesi"
 description = "Open-source digital identity platform: optional public profiles, universal avatars without email hashing, passkeys, and an OpenID Connect identity provider."
 default_language = "en"
