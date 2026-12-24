@@ -129,16 +129,16 @@
             </svg>
           </div>
           <div class="identity-meta">
-            <strong>Nico</strong>
-            <span class="identity-handle">@nico</span>
-            <span class="identity-role">Open-source systems &amp; identity engineer</span>
+            <strong>Alex Example</strong>
+            <span class="identity-handle">@alex</span>
+            <span class="identity-role">Software engineer</span>
           </div>
         </div>
-        <p class="identity-bio">Building open standards for portable digital identity, passkeys, and privacy-respecting avatars.</p>
+        <p class="identity-bio">Short optional bio shown only when you choose to publish it.</p>
         <div class="identity-tags" aria-label="Example published links">
-          <span class="identity-pill">Zurich</span>
+          <span class="identity-pill">Remote</span>
           <span class="identity-pill">GitHub</span>
-          <span class="identity-pill">nico.example</span>
+          <span class="identity-pill">alex.example</span>
         </div>
         <div class="identity-card-foot">
           <span class="identity-brand">
@@ -149,7 +149,7 @@
               <path d="M10 12v.01"/>
               <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
             </svg>
-            permesi.com/u/nico
+            permesi.com/u/alex
           </span>
           <span class="identity-badge">Explicitly published</span>
         </div>
@@ -174,16 +174,16 @@
         <div class="snippet-code">
           <pre><code>&lt;!-- By public username --&gt;
 &lt;img
-  src="https://permesi.com/u/nico/avatar?s=128"
-  alt="Nico"
+  src="https://permesi.com/u/alex/avatar?s=128"
+  alt="Alex Example"
   width="128"
   height="128"
 /&gt;
 
 &lt;!-- Or immutable public ID (survives username changes) --&gt;
 &lt;img
-  src="https://permesi.com/a/2deed286-6008-4988-b53c-e5ee868277f1?s=128"
-  alt="Nico"
+  src="https://permesi.com/a/0195c7a0-0000-4000-8000-000000000001?s=128"
+  alt="Alex Example"
   width="128"
   height="128"
 /&gt;</code></pre>
@@ -195,17 +195,17 @@
       <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" data-panel="1" hidden>
         <p class="snippet-caption">Consume only explicitly published attributes via JSON or <code>/vcard</code> without OAuth client registration. Internal IDs, emails, and OIDC subjects are never serialized.</p>
         <div class="snippet-code">
-          <pre><code>curl -s https://permesi.com/u/nico/profile.json
+          <pre><code>curl -s https://permesi.com/u/alex/profile.json
 
 {
   "version": "1",
-  "public_id": "2deed286-6008-4988-b53c-e5ee868277f1",
-  "username": "nico",
-  "display_name": "Nico",
-  "headline": "Open-source systems &amp; identity engineer",
-  "profile_url": "https://permesi.com/u/nico",
-  "avatar_url": "https://permesi.com/a/2deed286-6008-4988-b53c-e5ee868277f1?s=256",
-  "links": [{ "label": "GitHub", "url": "https://github.com/permesi" }]
+  "public_id": "0195c7a0-0000-4000-8000-000000000001",
+  "username": "alex",
+  "display_name": "Alex Example",
+  "headline": "Software engineer",
+  "profile_url": "https://permesi.com/u/alex",
+  "avatar_url": "https://permesi.com/a/0195c7a0-0000-4000-8000-000000000001?s=256",
+  "links": [{ "label": "Website", "url": "https://alex.example" }]
 }</code></pre>
           <button type="button" class="copy-button" data-copy-snippet aria-label="Copy profile JSON example">Copy</button>
         </div>
@@ -328,7 +328,7 @@ GET /authorize?response_type=code&amp;client_id=&lt;id&gt;&amp;scope=openid+prof
       <article data-heading="Embed without API keys"  >
         <p class="direction">Client app → Permesi</p>
         <h3>Request public avatar</h3><p>Any website or app embeds a user’s avatar by public username or immutable public ID—no OAuth client, API key, or email hash required.</p>
-        <details><summary>Technical details</summary><pre>GET /u/nico/avatar?s=128
+        <details><summary>Technical details</summary><pre>GET /u/&lt;username&gt;/avatar?s=128
 GET /a/&lt;public-id&gt;?s=128
 Supported sizes are bounded to 64, 128, 256, and 512 px so arbitrary transforms cannot fragment CDN caches.</pre><a href="https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md">Read the reference ↗</a></details>
       </article><article data-heading="Enforce privacy and ETags"  hidden>
