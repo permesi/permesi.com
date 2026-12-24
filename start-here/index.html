@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start here · Permesi</title>
+  <meta name="description" content="Run Permesi locally, verify a test account, and claim the first platform operator.">
+  <link rel="canonical" href="https://permesi.com/start-here/">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      const theme = localStorage.getItem("permesi-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="header-brand">
+        <a class="wordmark" href="/">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
+            <path d="M2 20h3"/>
+            <path d="M13 20h9"/>
+            <path d="M10 12v.01"/>
+            <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
+          </svg>Permesi
+        </a>
+        <span class="header-dot" aria-hidden="true">·</span>
+        <span class="header-description">Your identity, everywhere</span>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden>
+        <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
+        <svg data-theme-icon="light" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg data-theme-icon="dark" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+      </button>
+      <nav aria-label="Main">
+        <a href="/#identity">Public identity</a>
+        <a href="/#architecture">Architecture</a>
+        <a href="/start-here/" aria-current="page">Get started</a>
+        <a href="/#documentation">Docs</a>
+        <a href="https://permesi.dev/">Live preview <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/permesi/permesi">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  
+<main id="main" class="shell guide-layout">
+  <header class="guide-header">
+    <p class="eyebrow">Local setup guide</p>
+    <h1 id="guide-title">Start here</h1>
+    <p>Run Permesi locally, verify a test account, and claim the first platform operator.</p>
+  </header>
+
+  
+  <aside class="guide-sidebar">
+    <nav aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        
+        <li><a href="#1-prepare-the-host">1. Prepare the host</a></li>
+        
+        <li><a href="#2-install-tools-and-prepare-the-web-build">2. Install tools and prepare the web build</a></li>
+        
+        <li><a href="#3-run-the-preflight">3. Run the preflight</a></li>
+        
+        <li><a href="#4-start-the-stack">4. Start the stack</a></li>
+        
+        <li><a href="#5-check-health-through-https">5. Check health through HTTPS</a></li>
+        
+        <li><a href="#6-register-a-test-account">6. Register a test account</a></li>
+        
+        <li><a href="#7-verify-and-sign-in">7. Verify and sign in</a></li>
+        
+        <li><a href="#8-claim-the-first-operator">8. Claim the first operator</a></li>
+        
+        <li><a href="#next-step-kubernetes-rehearsal">Next step: Kubernetes rehearsal</a></li>
+        
+      </ol>
+    </nav>
+  </aside>
+  
+
+  <article class="guide" aria-labelledby="guide-title">
+    <div class="prose"><p>Rehearse the account and operator checks from <a rel="external" href="https://github.com/permesi/permesi/issues/21">issue #21</a> on your own machine before repeating them on Kubernetes. Start with a fresh checkout and use a disposable test account. The commands below target the <code>sandbox</code> branch, which contains the Mailpit and first-operator workflow used here.</p>
+<h2 id="1-prepare-the-host">1. Prepare the host</h2>
+<p>On Linux or macOS, install <strong>Git, zsh, Podman, jq, curl, Python 3, a C compiler and linker</strong>, and <a rel="external" href="https://mise.jdx.dev/installing-mise.html">mise</a>. Use your OS package manager for the host packages. Run Podman as your own user. On macOS, also start a <a rel="external" href="https://docs.podman.io/en/latest/markdown/podman-machine.1.html">Podman machine</a>. The app's mise configuration supplies Rust, Node.js, <code>just</code>, Herdr, OpenTofu, OpenBao, and <code>mkcert</code>. A system installation of tmux 3.2 or newer can serve as a fallback for Herdr.</p>
+<p>From the directory where you keep source checkouts, run:</p>
+<pre><code data-lang="sh">podman info
+git clone --branch sandbox https://github.com/permesi/permesi.git
+cd permesi
+</code></pre>
+<p><strong>Success.</strong> <code>podman info</code> reaches the engine and reports rootless mode. Your terminal is in the application repository, where you can see <code>mise.toml</code> and <code>.justfile</code>. Run all remaining terminal commands from that root.</p>
+<p><strong>If it fails.</strong> Check your Podman machine or connection on macOS, or your user’s rootless Podman setup on Linux. If you already have a checkout, use a disposable checkout and ensure an existing Permesi stack is out of the way before taking its fixed ports.</p>
+<h2 id="2-install-tools-and-prepare-the-web-build">2. Install tools and prepare the web build</h2>
+<p>From the application root, run:</p>
+<pre><code data-lang="sh">mise trust
+mise install
+mise exec -- just web-setup
+</code></pre>
+<p><strong>Success.</strong> The recipe installs the <code>wasm32-unknown-unknown</code> Rust target and makes Trunk available if it was missing. The console’s Node dependencies are installed later by <code>just web</code>.</p>
+<p><strong>If it fails.</strong> Check the first failing download or compiler message. Run <code>mise config ls</code> to confirm the checkout’s configuration applies. The remaining examples use <code>mise exec --</code> so they work without shell activation. See the <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/mise.toml">toolchain configuration</a> and <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/.justfiles/web.just">web recipes</a>.</p>
+<h2 id="3-run-the-preflight">3. Run the preflight</h2>
+<p>From the application root, choose an unprivileged HTTPS port <strong>before</strong> running the preflight. Keep the same port through startup and the browser steps.</p>
+<pre><code data-lang="sh">export PERMESI_HTTPS_PORT=8443
+mise exec -- just doctor
+</code></pre>
+<p><strong>Success.</strong> The settings show <code>PERMESI_HTTPS_PORT=8443</code>, the loopback bind address <code>127.0.0.1</code>, and a final <strong>Ready</strong> line. Review warnings about ports, network overlaps, Herdr or tmux, and local TLS even if the command exits successfully.</p>
+<p><strong>If it fails.</strong> Resolve any missing tools or port conflicts it reports. If the Genesis hostname fails the loopback check, add this entry to the host’s <code>/etc/hosts</code> with your normal administrator workflow, then rerun the preflight:</p>
+<pre><code data-lang="text">127.0.0.1 permesi.localhost auth.permesi.localhost genesis.permesi.localhost
+</code></pre>
+<p>The <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/README.md#quick-start-full-local-stack">README quick start</a> runs <code>just doctor</code> before setting up port 443. <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/.justfiles/infra.just">The doctor recipe</a> can already fail at that point on Linux because binding 443 requires host configuration. Port 8443 avoids changing that setting.</p>
+<h2 id="4-start-the-stack">4. Start the stack</h2>
+<p>From the application root in the same terminal, run:</p>
+<pre><code data-lang="sh">mise exec -- just start
+</code></pre>
+<p><strong>Success.</strong> The recipe starts the infrastructure (PostgreSQL, OpenBao, Mailpit, RustFS for S3 avatar storage, Jaeger, and HAProxy), prepares local TLS, then writes a private <code>.envrc</code> in the checkout before launching Genesis, Permesi, and the web app in Herdr or tmux. Look for <strong>Wrote .envrc from OpenBao logs + dev endpoints.</strong> The file holds the generated service configuration and credentials, including <code>PERMESI_OPERATOR_TOKEN</code> and the local <code>PERMESI_AVATAR_S3_*</code> settings. The service recipes load it automatically. Keep it private.</p>
+<p><strong>If it fails.</strong> Read the first failing recipe output. Infrastructure failure can occur before <code>.envrc</code> is written. If only infrastructure starts and the recipe prints service commands, run each of these in its own terminal at the application root:</p>
+<pre><code data-lang="sh">mise exec -- just genesis
+</code></pre>
+<pre><code data-lang="sh">mise exec -- just permesi
+</code></pre>
+<pre><code data-lang="sh">mise exec -- just web
+</code></pre>
+<p>Allow time for the initial Rust and web builds. Keep local development on loopback. For a remote machine, follow the <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/README.md#remote-vm-development">SSH forwarding instructions</a>.</p>
+<h2 id="5-check-health-through-https">5. Check health through HTTPS</h2>
+<p>From another terminal at the application root, run:</p>
+<pre><code data-lang="sh">mise exec -- just status
+curl --fail --silent --show-error https://genesis.permesi.localhost:8443/health
+curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
+</code></pre>
+<p><strong>Success.</strong> <code>just status</code> reports the containers, PostgreSQL schema, unsealed OpenBao, healthy Mailpit, healthy RustFS (<code>permesi-avatars</code> bucket), and both services as healthy. Both HTTPS endpoints return JSON with <code>"status":"ok"</code>. In your browser, open the app and the mail inbox:</p>
+<table><thead><tr><th>Service</th><th>Local address</th></tr></thead><tbody>
+<tr><td>Web app (Account &amp; Developer Console)</td><td><a rel="external" href="https://permesi.localhost:8443">https://permesi.localhost:8443</a></td></tr>
+<tr><td>Genesis health</td><td><a rel="external" href="https://genesis.permesi.localhost:8443/health">https://genesis.permesi.localhost:8443/health</a></td></tr>
+<tr><td>Permesi health</td><td><a rel="external" href="https://auth.permesi.localhost:8443/health">https://auth.permesi.localhost:8443/health</a></td></tr>
+<tr><td>Mailpit inbox</td><td><a rel="external" href="http://127.0.0.1:8025">http://127.0.0.1:8025</a></td></tr>
+<tr><td>RustFS S3 API (avatars)</td><td><code>http://127.0.0.1:9000</code> (bucket <code>permesi-avatars</code>)</td></tr>
+</tbody></table>
+<p>Mailpit also listens for SMTP at <code>127.0.0.1:1025</code>. It captures test mail locally.</p>
+<p><strong>If it fails.</strong> For an unhealthy service, check its pane or run <code>mise exec -- just logs genesis</code>, <code>mise exec -- just logs permesi</code>, or <code>mise exec -- just logs web</code> from the application root. If the backend checks pass but the HTTPS URLs fail, check the HAProxy port, loopback resolution, or local certificate trust. For a trust error, use <code>mise exec -- mkcert -install</code> and restart the browser. If curl uses a separate trust store, add <code>--cacert certs/mkcert-root.pem</code> from the application root.</p>
+<p>The <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/.justfiles/infra.just">status recipe</a> checks Genesis and Permesi directly on ports 8000 and 8001 using their backend CAs. The two curl commands and the console visit also exercise <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/config/haproxy/haproxy.cfg">HAProxy’s browser-facing routes</a>.</p>
+<h2 id="6-register-a-test-account">6. Register a test account</h2>
+<p>In your browser, open <a rel="external" href="https://permesi.localhost:8443/signup">the signup page</a>. Enter <code>operator@example.test</code>, choose a test password of at least 12 characters, confirm it, and select <strong>Create account</strong>. Keep that browser profile open for the next step.</p>
+<p><strong>Success.</strong> The page asks you to check your email and open the link in this browser.</p>
+<p><strong>If it fails.</strong> Check the password confirmation and use the exact synthetic address above. If the console loads but signup errors, rerun both HTTPS health checks and inspect the Genesis and Permesi logs. The <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/apps/web/src/routes/signup.rs">signup UI source</a> shows the form rules.</p>
+<h2 id="7-verify-and-sign-in">7. Verify and sign in</h2>
+<p>Open <a rel="external" href="http://127.0.0.1:8025">Mailpit</a> in the <strong>same browser profile</strong> you used to sign up. Open the newest verification message for <code>operator@example.test</code>. Follow the link, select <strong>Verify email</strong>, then choose <strong>Continue to sign in</strong>.</p>
+<p>On the sign-in page, select <strong>Use password instead</strong>, enter the same test email and password, and select <strong>Continue with password</strong>.</p>
+<p><strong>Success.</strong> The verification page says <strong>Email verified. You can sign in now.</strong> Signing in opens your <strong>Personal account</strong> dashboard (<code>/account</code>), where you can configure an optional public profile and universal avatar (stored in local RustFS) or open the <strong>Developer console</strong> (<code>/console</code>) to manage organizations and OAuth clients.</p>
+<p><strong>If it fails.</strong> If the message is missing, check Mailpit’s status and Permesi’s logs for SMTP or outbox errors. If the link fails, confirm the original profile and the exact HTTPS hostname and port. The <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/docs/registration-security.md">registration reference</a> explains why the link needs the signup browser and can only be used once.</p>
+<h2 id="8-claim-the-first-operator">8. Claim the first operator</h2>
+<p>While signed in, open <a rel="external" href="https://permesi.localhost:8443/console/admin/claim">Admin Claim</a>. In a private editor, open the application checkout’s <code>.envrc</code>. Copy the value of <code>PERMESI_OPERATOR_TOKEN</code> without the surrounding quotes, paste it into <strong>OpenBao token</strong>, and select <strong>Bootstrap operator</strong>.</p>
+<p><strong>Success.</strong> The console says <strong>Claimed successfully. You are now a platform operator.</strong> Select <strong>Go Admin</strong> to open the platform admin area.</p>
+<p><strong>If it fails.</strong> If the token has expired, mint a fresh one from the application root in a private terminal and use the new value:</p>
+<pre><code data-lang="sh">mise exec -- just operator-token
+</code></pre>
+<p>If the claim button is missing, confirm you’re signed in to the right checkout. Bootstrap closes once the first operator is assigned. An existing operator uses <strong>Elevate</strong> for a temporary admin session. See <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/SETUP.md#7-initial-platform-bootstrap">Initial Platform Bootstrap</a>.</p>
+<h2 id="next-step-kubernetes-rehearsal">Next step: Kubernetes rehearsal</h2>
+<p>Repeat the journey in an empty, disposable Kubernetes environment with external PostgreSQL and OpenBao and a private Mailpit relay. Follow <a rel="external" href="https://github.com/permesi/permesi/issues/21">issue #21</a>, the <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/SETUP.md">application setup guide</a>, and the <a rel="external" href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md#qualifying-candidate-application-images">Helm candidate procedure</a>. Use matching application images and SQL, and record the application and Helm commits, all three image digests, the OpenBao authentication mode, and the result of each check.</p>
+</div>
+    <footer class="guide-footer">
+      <a href="https://github.com/permesi/permesi.com/edit/main/content/start-here.md">Edit this page <span aria-hidden="true">↗</span></a>
+    </footer>
+  </article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="/">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
+          <path d="M2 20h3"/>
+          <path d="M13 20h9"/>
+          <path d="M10 12v.01"/>
+          <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
+        </svg>Permesi
+      </a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md">Public identity</a>
+        <a href="https://github.com/permesi/permesi/blob/sandbox/docs/README.md">Technical reference</a>
+        <a href="https://github.com/permesi/permesi/blob/sandbox/LICENSE">BSD 3-Clause</a>
+        <a href="https://github.com/permesi/permesi/issues">Issues</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
