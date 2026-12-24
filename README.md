@@ -5,7 +5,8 @@ The project homepage and documentation for [Permesi](https://github.com/permesi/
 This site is served at `https://www.permesi.com`. The apex, `https://permesi.com`,
 serves the application from the `permesi/permesi` repository, so link to
 application pages with absolute URLs such as `https://permesi.com/login` and
-`https://permesi.com/signup`, not `/login`.
+`https://permesi.com/signup`, not `/login`. The base is `extra.app` in
+`zola.toml`, and `static/_redirects` sends `/login` and `/signup` there.
 
 ## Preview locally
 
@@ -41,11 +42,11 @@ The [documentation source map](documentation-map.md) inventories upstream guides
 ## Publish with Cloudflare Pages
 
 GitHub Actions builds the site with the versions in `mise.toml`. Pushes to
-`main` publish the contents of `public/` to `cf-pages`. Pushes to other source
-branches, such as `develop`, publish to the shared `preview` branch. Every
-preview publish replaces the previously published preview. The workflow creates
+`main` publish the contents of `public/` to `cf-pages`, served at
+`https://www.permesi.com`. Pushes to `develop` publish to `preview`, served at
+`https://www.permesi.dev`. Other branches are not published. The workflow creates
 each output branch on its first successful publish. Push to `develop`, review
-the Cloudflare preview, then merge into `main` to publish production.
+`www.permesi.dev`, then merge into `main` to publish production.
 
 After the first publish, connect this repository to a Cloudflare Pages project
 using [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
@@ -53,4 +54,5 @@ Set the production branch to `cf-pages`, use `exit 0` as the build command,
 and set the build output directory to `/` so Pages serves the branch root.
 Under preview branch controls, allow only `preview` to get the shared
 `preview.<project>.pages.dev` URL. Add `www.permesi.com` under **Custom
-domains**. Attach the `permesi.com` apex to the application's Pages project instead.
+domains**. Add `www.permesi.dev` there too, and point its proxied CNAME record at
+`preview.<project>.pages.dev` so it serves the preview instead of production. Attach the `permesi.com` apex to the application's Pages project instead.

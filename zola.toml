@@ -5,7 +5,7 @@ default_language = "en"
 
 [extra]
 github = "https://github.com/permesi/permesi"
-demo = "https://permesi.dev/"
+app = "https://permesi.com"
 edit_base = "https://github.com/permesi/permesi.com/edit/main/content/"
 
 [link_checker]

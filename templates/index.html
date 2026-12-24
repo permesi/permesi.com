@@ -10,7 +10,7 @@
       <div><h1 id="product-title">Your identity,<br>everywhere.</h1>
       <p class="capline">Public profiles · Universal avatars · OpenID Connect · Passkeys · Open source</p></div>
       <div class="hero-intro"><p>{{ section.description }}</p>
-        <div class="actions"><a class="button" href="{{ config.extra.demo }}">Try live preview ↗</a><a class="button button-outline" href="{{ guide_path }}">Run locally →</a></div>
+        <div class="actions"><a class="button" href="{{ config.extra.app }}/signup">Sign up</a><a class="button button-outline" href="{{ guide_path }}">Run locally →</a></div>
       </div>
     </section>
     {% include "identity-showcase.html" %}
@@ -23,7 +23,7 @@
     {% include "request-flow.html" %}
   </div>
   <section id="documentation" class="docs"><div class="shell docs-layout">
-    <header><h2>Documentation</h2><p>Permesi is in active development. Try the live preview on <a href="{{ config.extra.demo }}">permesi.dev</a> or run the full local stack with PostgreSQL, OpenBao, Mailpit, and RustFS.</p></header>
+    <header><h2>Documentation</h2><p>Permesi is in active development. <a href="{{ config.extra.app }}/signup">Sign up</a> on permesi.com or run the full local stack with PostgreSQL, OpenBao, Mailpit, and RustFS.</p></header>
     <nav aria-label="Documentation and learning">
       <a href="{{ guide_path }}">Get started</a>
       <a href="{{ config.extra.github }}/blob/sandbox/docs/public-identity.md">Public profiles &amp; avatars</a>

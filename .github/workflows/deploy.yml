@@ -3,14 +3,14 @@ name: Build and publish the site
 
 on:
   push:
-    branches-ignore:
-      - cf-pages
-      - preview
+    branches:
+      - main
+      - develop
   workflow_dispatch:
 
 jobs:
   publish:
-    if: github.ref_type == 'branch' && github.ref_name != 'cf-pages' && github.ref_name != 'preview'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     permissions:
       contents: write
