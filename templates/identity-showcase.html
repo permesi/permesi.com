@@ -65,7 +65,7 @@
         <div class="snippet-code">
           <pre><code>&lt;!-- By public username --&gt;
 &lt;img
-  src="https://permesi.com/u/alice/avatar?s=128"
+  src="https://avatars.permesicontent.com/alice/avatar?s=128"
   alt="Alice Example"
   width="128"
   height="128"
@@ -73,7 +73,7 @@
 
 &lt;!-- Or immutable public ID (survives username changes) --&gt;
 &lt;img
-  src="https://permesi.com/a/0195c7a0-0000-4000-8000-000000000001?s=128"
+  src="https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128"
   alt="Alice Example"
   width="128"
   height="128"
@@ -86,7 +86,7 @@
       <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" data-panel="1" hidden>
         <p class="snippet-caption">Consume only explicitly published attributes via JSON or <code>/vcard</code> without OAuth client registration. Internal IDs, emails, and OIDC subjects are never serialized.</p>
         <div class="snippet-code">
-          <pre><code>curl -s https://permesi.com/u/alice/profile.json
+          <pre><code>curl -s https://permesi.com/alice/profile.json
 
 {
   "version": "1",
@@ -95,7 +95,7 @@
   "display_name": "Alice Example",
   "headline": "Software engineer",
   "profile_url": "https://permesi.com/alice",
-  "avatar_url": "https://permesi.com/a/0195c7a0-0000-4000-8000-000000000001?s=256",
+  "avatar_url": "https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256",
   "links": [{ "label": "Website", "url": "https://alice.example" }]
 }</code></pre>
           <button type="button" class="copy-button" data-copy-snippet aria-label="Copy profile JSON example">Copy</button>

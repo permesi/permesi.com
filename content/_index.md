@@ -24,7 +24,7 @@ from = "app"
 to = "permesi"
 label = "Request public avatar"
 text = "Any website or app embeds a user’s avatar by public username or immutable public ID—no OAuth client, API key, or email hash required."
-detail = "GET /u/<username>/avatar?s=128\nGET /a/<public-id>?s=128\nSupported sizes are bounded to 64, 128, 256, and 512 px so arbitrary transforms cannot fragment CDN caches."
+detail = "GET /<username>/avatar?s=128\nGET /a/<public-id>?s=128\nSupported sizes are bounded to 64, 128, 256, and 512 px so arbitrary transforms cannot fragment CDN caches."
 
 [[extra.views.steps]]
 title = "Enforce privacy and ETags"
@@ -168,7 +168,7 @@ to = "ingress"
 label = "Public HTTPS request"
 replicas = [1, 1]
 text = "Both APIs have public entry points. In the local stack, HAProxy routes by hostname and path to the web app, Genesis, or Permesi."
-detail = "Example deployment: one replica in each service pool to start. Edge and core describe different responsibilities. Public /u/* and /a/* avatar routes proxy directly to Permesi."
+detail = "Example deployment: one replica in each service pool to start. Edge and core describe different responsibilities. Public avatar, profile.json and vCard routes proxy directly to Permesi."
 
 [[extra.views.steps]]
 title = "Add admission replicas"
@@ -209,7 +209,7 @@ detail = "KV record: admission-authority\nVerification requires a current snapsh
 
 ## One account. Two journeys.
 
-**For individuals: own your identity.** Start in a clean personal account—no IAM jargon. Manage passkeys, MFA, and connected apps, optionally claim `/u/your-name`, and publish a universal avatar you control. [Public identity guide](https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md)
+**For individuals: own your identity.** Start in a clean personal account—no IAM jargon. Manage passkeys, MFA, and connected apps, optionally claim `/your-name`, and publish a universal avatar you control. [Public identity guide](https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md)
 
 **For developers: build on the same account.** Every developer is also an individual. Open the Developer Console anytime to create organizations, projects, environments, applications, and OAuth 2.0 / OIDC clients—no second account required. [OAuth integration guide](https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md)
 
