@@ -16,6 +16,17 @@
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Permesi">
+<meta property="og:title" content="Permesi — One door to your apps.">
+<meta property="og:description" content="Authentication, authorization, and identity for your applications. Connect them with OpenID Connect, decide who can sign in, and let users choose what to share.">
+<meta property="og:url" content="https://www.permesi.dev/">
+<meta property="og:image" content="https://www.permesi.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Permesi. One door to your apps. A diagram shows your apps connected to the Permesi identity core.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/explorer.css">
 <link rel="stylesheet" href="/landing.css">
 <script src="/explorer.js" defer></script>
@@ -61,6 +72,8 @@
     <symbol id="i-list-tree" viewBox="0 0 24 24"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><path d="M11 10.27 7 3.34" /><path d="m11 13.73-4 6.93" /><path d="M12 22v-2" /><path d="M12 2v2" /><path d="M14 12h8" /><path d="m17 20.66-1-1.73" /><path d="m17 3.34-1 1.73" /><path d="M2 12h2" /><path d="m20.66 17-1.73-1" /><path d="m20.66 7-1.73 1" /><path d="m3.34 17 1.73-1" /><path d="m3.34 7 1.73 1" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="8" /></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></symbol>
   </defs>
 </svg>
 
@@ -145,7 +158,7 @@
       <li><svg class="icon"><use href="#i-mobile"/></svg>Mobile apps</li>
       <li><svg class="icon"><use href="#i-server"/></svg>Server apps</li>
     </ul>
-    <div class="hub-core"><svg class="icon"><use href="#i-door"/></svg><strong>Permesi</strong></div>
+    <div class="hub-core"><svg class="icon"><use href="#i-door"/></svg><strong>Permesi</strong><span>Identity core</span></div>
     <ul class="hub-nodes">
       <li><svg class="icon"><use href="#i-permesi"/></svg>Passkeys</li>
       <li><svg class="icon"><use href="#i-browser"/></svg>Identities</li>
@@ -156,144 +169,158 @@
 
     </div>
   </section>
-  <div class="foundation">
-    <ul class="shell" aria-label="Technology and standards">
-      <li>Rust</li><li>PostgreSQL</li><li>OAuth 2.0</li><li>OpenID Connect</li><li>WebAuthn</li>
+  <section class="shell foundation" aria-labelledby="foundation-heading">
+    <h2 id="foundation-heading" class="eyebrow">Built on open technologies and standards</h2>
+    <ul>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cog"/></svg>Rust</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg>PostgreSQL</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>OAuth 2.0</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>OpenID Connect</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>WebAuthn</li>
     </ul>
-  </div>
+  </section>
+  <section class="shell landing-section capabilities" aria-labelledby="capabilities-heading">
+    <div class="section-heading">
+      <h2 id="capabilities-heading">Identity infrastructure. Simplified.</h2>
+    </div>
+    <ul class="capability-list">
+      
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>
+        <div><h3>Passwordless sign-in</h3><p>Use WebAuthn passkeys or sign in with a provider your operator has configured.</p></div>
+      </li>
+      
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>
+        <div><h3>Explicit access control</h3><p>Set who can sign in to each application and what permissions its clients can request.</p></div>
+      </li>
+      
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>
+        <div><h3>Own your infrastructure</h3><p>Host the console, identity core, and Genesis admission service on infrastructure you control.</p></div>
+      </li>
+      
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>
+        <div><h3>Built on open standards</h3><p>Connect existing clients with OAuth 2.0 and OpenID Connect, including discovery and Authorization Code with PKCE.</p></div>
+      </li>
+      
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>
+        <div><h3>Private by default</h3><p>Public profiles and avatars are off by default. People can review and revoke the access they grant to apps.</p></div>
+      </li>
+      
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+        <div><h3>Permissively licensed</h3><p>Inspect, adapt, and deploy Permesi under the BSD 3-Clause license.</p></div>
+      </li>
+      
+    </ul>
+  </section>
+  <section class="landing-section product-showcase" aria-labelledby="product-heading">
   <div class="shell">
-    <section class="landing-section capabilities" aria-labelledby="capabilities-heading">
-      <div class="section-heading">
-        <h2 id="capabilities-heading">Identity infrastructure, without the unnecessary complexity.</h2>
+    <div class="section-heading"><h2 id="product-heading">Meet Permesi.</h2></div>
+    <div class="product-experiences" data-tabs>
+      <div class="tab-strip" role="tablist" aria-label="Product experiences">
+        
+        <button type="button" role="tab" id="product-tab-sign-in" aria-controls="product-panel-sign-in" aria-selected="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>Authentication
+        </button>
+        
+        <button type="button" role="tab" id="product-tab-applications" aria-controls="product-panel-applications" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>Application management
+        </button>
+        
+        <button type="button" role="tab" id="product-tab-account" aria-controls="product-panel-account" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg>Personal identity
+        </button>
+        
       </div>
-      <ul class="capability-list">
+      <div class="product-panels">
         
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>
-          <div><h3>Passwordless sign-in</h3><p>Use WebAuthn passkeys or sign in with a provider your operator has configured.</p></div>
-        </li>
+        <div class="product-panel" role="tabpanel" id="product-panel-sign-in" aria-labelledby="product-tab-sign-in" tabindex="0">
+          <div class="experience-copy">
+            <h3>Give people a familiar way to sign in.</h3>
+            <p>Use a passkey or a configured provider such as Google, GitHub, or an OpenID Connect server. Password sign-in is also available.</p>
+            <a href="/docs/sign-in-providers/">Configure sign-in providers</a>
+          </div>
+          <figure class="experience-image">
+            <div class="experience-frame" data-preview="sign-in">
+              
+              <picture class="product-preview preview-light">
+                <source media="(max-width: 560px)" srcset="/product/sign-in-narrow-light.webp" width="350" height="413">
+                <img src="/product/sign-in-wide-light.webp" alt="Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google." width="448" height="437" loading="lazy" decoding="async">
+              </picture>
+              
+              <picture class="product-preview preview-dark">
+                <source media="(max-width: 560px)" srcset="/product/sign-in-narrow-dark.webp" width="350" height="413">
+                <img src="/product/sign-in-wide-dark.webp" alt="Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google." width="448" height="437" loading="lazy" decoding="async">
+              </picture>
+              
+            </div>
+            <figcaption>Permesi console with example data.</figcaption>
+          </figure>
+        </div>
         
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>
-          <div><h3>Explicit access control</h3><p>Set who can sign in to each application and what permissions its clients can request.</p></div>
-        </li>
+        <div class="product-panel" role="tabpanel" id="product-panel-applications" aria-labelledby="product-tab-applications" tabindex="0" hidden>
+          <div class="experience-copy">
+            <h3>Decide who can use each app.</h3>
+            <p>Platform operators register OAuth clients, set callback URLs and scopes, and choose whether an app is open to everyone or only to people they assign.</p>
+            <a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
+          </div>
+          <figure class="experience-image">
+            <div class="experience-frame" data-preview="applications">
+              
+              <picture class="product-preview preview-light">
+                <source media="(max-width: 560px)" srcset="/product/applications-narrow-light.webp" width="376" height="518">
+                <img src="/product/applications-wide-light.webp" alt="The access settings for an example application, with Only people I add selected and tabs for clients and scopes." width="760" height="432" loading="lazy" decoding="async">
+              </picture>
+              
+              <picture class="product-preview preview-dark">
+                <source media="(max-width: 560px)" srcset="/product/applications-narrow-dark.webp" width="376" height="518">
+                <img src="/product/applications-wide-dark.webp" alt="The access settings for an example application, with Only people I add selected and tabs for clients and scopes." width="760" height="432" loading="lazy" decoding="async">
+              </picture>
+              
+            </div>
+            <figcaption>Permesi console with example data.</figcaption>
+          </figure>
+        </div>
         
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>
-          <div><h3>Own your infrastructure</h3><p>Host the console, identity core, and Genesis admission service on infrastructure you control.</p></div>
-        </li>
+        <div class="product-panel" role="tabpanel" id="product-panel-account" aria-labelledby="product-tab-account" tabindex="0" hidden>
+          <div class="experience-copy">
+            <h3>Make granted access visible.</h3>
+            <p>People can manage their account and passkeys, see what each connected app can access, and revoke access from the same account.</p>
+            <a href="https://permesi.dev/account/apps">Open Connected apps</a>
+          </div>
+          <figure class="experience-image">
+            <div class="experience-frame" data-preview="account">
+              
+              <picture class="product-preview preview-light">
+                <source media="(max-width: 560px)" srcset="/product/account-narrow-light.webp" width="376" height="520">
+                <img src="/product/account-wide-light.webp" alt="Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button." width="772" height="500" loading="lazy" decoding="async">
+              </picture>
+              
+              <picture class="product-preview preview-dark">
+                <source media="(max-width: 560px)" srcset="/product/account-narrow-dark.webp" width="376" height="520">
+                <img src="/product/account-wide-dark.webp" alt="Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button." width="772" height="500" loading="lazy" decoding="async">
+              </picture>
+              
+            </div>
+            <figcaption>Permesi console with example data.</figcaption>
+          </figure>
+        </div>
         
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>
-          <div><h3>Built on open standards</h3><p>Connect existing clients with OAuth 2.0 and OpenID Connect, including discovery and Authorization Code with PKCE.</p></div>
-        </li>
-        
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>
-          <div><h3>Private by default</h3><p>Public profiles and avatars are off by default. People can review and revoke the access they grant to apps.</p></div>
-        </li>
-        
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
-          <div><h3>Permissively licensed</h3><p>Inspect, adapt, and deploy Permesi under the BSD 3-Clause license.</p></div>
-        </li>
-        
-      </ul>
-    </section>
-    <section class="landing-section product-showcase" aria-labelledby="product-heading">
-  <div class="section-heading"><h2 id="product-heading">Meet Permesi.</h2></div>
-  <div class="product-experiences" data-tabs>
-    <div class="tab-strip" role="tablist" aria-label="Product experiences">
-      
-      <button type="button" role="tab" id="product-tab-sign-in" aria-controls="product-panel-sign-in" aria-selected="true">
-        <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>Authentication
-      </button>
-      
-      <button type="button" role="tab" id="product-tab-applications" aria-controls="product-panel-applications" aria-selected="false" tabindex="-1">
-        <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>Application management
-      </button>
-      
-      <button type="button" role="tab" id="product-tab-account" aria-controls="product-panel-account" aria-selected="false" tabindex="-1">
-        <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg>Personal identity
-      </button>
-      
-    </div>
-    
-    <div class="product-panel" role="tabpanel" id="product-panel-sign-in" aria-labelledby="product-tab-sign-in" tabindex="0">
-      <div class="experience-copy">
-        <h3>Give people a familiar way to sign in.</h3>
-        <p>Use a passkey or a configured provider such as Google, GitHub, or an OpenID Connect server. Password sign-in is also available.</p>
-        <a href="/docs/sign-in-providers/">Configure sign-in providers</a>
       </div>
-      <figure class="experience-image">
-        
-        <picture class="product-preview preview-light">
-          <source media="(max-width: 560px)" srcset="/product/sign-in-narrow-light.webp" width="390" height="650">
-          <img src="/product/sign-in-wide-light.webp" alt="Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google." width="940" height="620" loading="lazy" decoding="async">
-        </picture>
-        
-        <picture class="product-preview preview-dark">
-          <source media="(max-width: 560px)" srcset="/product/sign-in-narrow-dark.webp" width="390" height="650">
-          <img src="/product/sign-in-wide-dark.webp" alt="Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google." width="940" height="620" loading="lazy" decoding="async">
-        </picture>
-        
-        <figcaption>Permesi console with example data.</figcaption>
-      </figure>
     </div>
-    
-    <div class="product-panel" role="tabpanel" id="product-panel-applications" aria-labelledby="product-tab-applications" tabindex="0" hidden>
-      <div class="experience-copy">
-        <h3>Decide who can use each app.</h3>
-        <p>Platform operators register OAuth clients, set callback URLs and scopes, and choose whether an app is open to everyone or only to people they assign.</p>
-        <a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
-      </div>
-      <figure class="experience-image">
-        
-        <picture class="product-preview preview-light">
-          <source media="(max-width: 560px)" srcset="/product/applications-narrow-light.webp" width="390" height="650">
-          <img src="/product/applications-wide-light.webp" alt="Permesi application overview with tabs for access, clients, and scopes." width="940" height="620" loading="lazy" decoding="async">
-        </picture>
-        
-        <picture class="product-preview preview-dark">
-          <source media="(max-width: 560px)" srcset="/product/applications-narrow-dark.webp" width="390" height="650">
-          <img src="/product/applications-wide-dark.webp" alt="Permesi application overview with tabs for access, clients, and scopes." width="940" height="620" loading="lazy" decoding="async">
-        </picture>
-        
-        <figcaption>Permesi console with example data.</figcaption>
-      </figure>
-    </div>
-    
-    <div class="product-panel" role="tabpanel" id="product-panel-account" aria-labelledby="product-tab-account" tabindex="0" hidden>
-      <div class="experience-copy">
-        <h3>Make granted access visible.</h3>
-        <p>People can manage their account and passkeys, see what each connected app can access, and revoke access from the same account.</p>
-        <a href="https://permesi.dev/account/apps">Open Connected apps</a>
-      </div>
-      <figure class="experience-image">
-        
-        <picture class="product-preview preview-light">
-          <source media="(max-width: 560px)" srcset="/product/account-narrow-light.webp" width="390" height="650">
-          <img src="/product/account-wide-light.webp" alt="Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button." width="940" height="620" loading="lazy" decoding="async">
-        </picture>
-        
-        <picture class="product-preview preview-dark">
-          <source media="(max-width: 560px)" srcset="/product/account-narrow-dark.webp" width="390" height="650">
-          <img src="/product/account-wide-dark.webp" alt="Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button." width="940" height="620" loading="lazy" decoding="async">
-        </picture>
-        
-        <figcaption>Permesi console with example data.</figcaption>
-      </figure>
-    </div>
-    
   </div>
 </section>
 
-    <section id="architecture" class="landing-section" aria-labelledby="arch-heading">
-      <div class="section-heading">
-        <h2 id="arch-heading">See how Permesi works.</h2>
-        <p>Follow a sign-in from browser to app, then trace avatar delivery, edge admission, and how Genesis and Permesi scale.</p>
-      </div>
-      <section class="demo" aria-label="Guided architecture demonstration">
+  <section id="architecture" class="shell landing-section" aria-labelledby="arch-heading">
+    <div class="section-heading">
+      <h2 id="arch-heading">See how Permesi works.</h2>
+      <p>Follow a sign-in from browser to app, then trace avatar delivery, edge admission, and how Genesis and Permesi scale.</p>
+    </div>
+    <section class="demo" aria-label="Guided architecture demonstration">
   <div class="views tab-strip" role="group" aria-label="Choose a walkthrough">
   <button type="button" data-view="0" aria-controls="walk-0" aria-pressed="true">OAuth &amp; OpenID Connect</button><button type="button" data-view="1" aria-controls="walk-1" aria-pressed="false">Universal avatars &amp; S3</button><button type="button" data-view="2" aria-controls="walk-2" aria-pressed="false">Edge admission</button><button type="button" data-view="3" aria-controls="walk-3" aria-pressed="false">Architecture &amp; scaling</button>
   </div>
@@ -784,66 +811,73 @@
   <noscript><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the complete architecture walkthrough</a></noscript>
 </section>
 
-    </section>
-    <section id="identity" class="landing-section identity-showcase" aria-labelledby="identity-showcase-heading">
-  <div class="section-heading">
-    <h2 id="identity-showcase-heading">One identity. Across your apps.</h2>
-    <p>A portable profile, a consistent avatar, and control over what you share.</p>
-  </div>
-
-  <figure class="identity-sharing">
-    <div class="identity-card">
-      <div class="identity-card-top">
-        <svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg>
-        <div><strong>Alice Example</strong><p>Software engineer</p></div>
-      </div>
-      <div class="identity-card-foot">
-        <span><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>permesi.com/alice</span>
-        <span>Published profile</span>
-      </div>
+  </section>
+  <section id="identity" class="landing-section identity-showcase" aria-labelledby="identity-showcase-heading">
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="identity-showcase-heading">One identity. Across your apps.</h2>
+      <p>A portable profile, a consistent avatar, and control over what you share.</p>
     </div>
-    <div class="identity-reuse">
-      <h3>The same public avatar in three places</h3>
-      <ul>
-        
-        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Team directory</span></li>
-        
-        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Issue tracker</span></li>
-        
-        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Community forum</span></li>
-        
-      </ul>
-    </div>
-  </figure>
 
-  <ul class="identity-guarantees">
-    <li><strong>Publish by choice.</strong> Choose which profile details to publish, share an avatar on its own, or keep both private.</li>
-    <li><strong>Embed with a stable public ID.</strong> Your avatar URL survives username changes. Sites can use an image tag with no API key or email hash.</li>
-  </ul>
-
-  <details class="identity-integrations">
-    <summary>Explore integration examples</summary>
-    <div class="snippet-box" data-tabs>
-      <div class="tab-strip" role="tablist" aria-label="Developer integration examples">
-        <button type="button" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="true">Universal avatar</button>
-        <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1">Profile JSON</button>
-        <button type="button" role="tab" id="tab-oidc" aria-controls="panel-oidc" aria-selected="false" tabindex="-1">Sign in with Permesi</button>
+    <figure class="identity-sharing">
+      <div class="identity-card">
+        <div class="identity-card-top">
+          <svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg>
+          <div><strong>Alice Example</strong><p>Software engineer</p></div>
+        </div>
+        <div class="identity-card-foot">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>permesi.com/alice</span>
+          <span>Published profile</span>
+        </div>
       </div>
+      <div class="identity-reuse">
+        <div class="identity-branch" aria-hidden="true">
+          <span>Public avatar</span>
+          <svg viewBox="0 0 600 54" preserveAspectRatio="none">
+            <path d="M300 0V54 M96 54V43Q96 35 104 35H496Q504 35 504 43V54"/>
+          </svg>
+        </div>
+        <ul>
+          
+          <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Team directory</span></li>
+          
+          <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Issue tracker</span></li>
+          
+          <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Community forum</span></li>
+          
+        </ul>
+      </div>
+      <figcaption class="visually-hidden">Three applications show the same publicly shared avatar.</figcaption>
+    </figure>
 
-      <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar">
-        <p>Permesi serves published avatars as WebP at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
-        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="html"><code ><span class="giallo-l"><span>&lt;</span><span style="color: light-dark(#22863A, #85E89D);">img</span></span>
+    <ul class="identity-guarantees">
+      <li><strong>Publish by choice.</strong> Choose which profile details to publish, share an avatar on its own, or keep both private.</li>
+      <li><strong>Embed with a stable public ID.</strong> Your avatar URL survives username changes. Sites can use an image tag with no API key or email hash.</li>
+    </ul>
+
+    <details class="identity-integrations">
+      <summary>Explore integration examples</summary>
+      <div class="snippet-box" data-tabs>
+        <div class="tab-strip" role="tablist" aria-label="Developer integration examples">
+          <button type="button" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="true">Universal avatar</button>
+          <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1">Profile JSON</button>
+          <button type="button" role="tab" id="tab-oidc" aria-controls="panel-oidc" aria-selected="false" tabindex="-1">Sign in with Permesi</button>
+        </div>
+
+        <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar">
+          <p>Permesi serves published avatars as WebP at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
+          <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="html"><code ><span class="giallo-l"><span>&lt;</span><span style="color: light-dark(#22863A, #85E89D);">img</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  src</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  alt</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Alice Example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  width</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  height</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span>/&gt;</span></span></code></pre>
-        <p><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the avatar and public identity guide</a></p>
-      </div>
+          <p><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the avatar and public identity guide</a></p>
+        </div>
 
-      <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" hidden>
-        <p>Read explicitly published attributes via JSON or <code>/vcard</code> without registering an OAuth client.</p>
-        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://permesi.com/alice/profile.json</span></span></code></pre><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="json"><code ><span class="giallo-l"><span>{</span></span>
+        <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" hidden>
+          <p>Read explicitly published attributes via JSON or <code>/vcard</code> without registering an OAuth client.</p>
+          <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://permesi.com/alice/profile.json</span></span></code></pre><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="json"><code ><span class="giallo-l"><span>{</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">version</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">1</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">public_id</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">0195c7a0-0000-4000-8000-000000000001</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">username</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">alice</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
@@ -853,42 +887,54 @@
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">avatar_url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">links</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span> [</span><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">label</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Website</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://alice.example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>]</span></span>
 <span class="giallo-l"><span>}</span></span></code></pre>
-        <p><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">View the full response schema</a></p>
-      </div>
-
-      <div class="snippet-panel" role="tabpanel" id="panel-oidc" aria-labelledby="tab-oidc" hidden>
-        <p>Connect an app using OpenID Connect with Authorization Code and S256 PKCE. A platform operator registers the client.</p>
-        <div class="signin-preview" aria-label="Example Sign in with Permesi button">
-          <span class="signin-btn-sample"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>Sign in with Permesi</span>
+          <p><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">View the full response schema</a></p>
         </div>
-        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Standard OpenID Connect discovery</span></span>
+
+        <div class="snippet-panel" role="tabpanel" id="panel-oidc" aria-labelledby="tab-oidc" hidden>
+          <p>Connect an app using OpenID Connect with Authorization Code and S256 PKCE. A platform operator registers the client.</p>
+          <div class="signin-preview" aria-label="Example Sign in with Permesi button">
+            <span class="signin-btn-sample"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>Sign in with Permesi</span>
+          </div>
+          <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Standard OpenID Connect discovery</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://auth.permesi.com/.well-known/openid-configuration</span></span></code></pre>
-        <p><a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a></p>
+          <p><a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a></p>
+        </div>
       </div>
-    </div>
-  </details>
+    </details>
+  </div>
 </section>
 
-    <section id="developers" class="landing-section deployment" aria-labelledby="deploy-heading">
-      <div class="section-heading">
-        <h2 id="deploy-heading">Run it on your infrastructure.</h2>
-        <p>Evaluate the full stack locally with Podman, then use the container or Helm deployment guides to host an instance you control.</p>
-        <a class="button" href="/start-here/">Run Permesi locally <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      </div>
-      <div class="deployment-details">
-        <p>After setting up the tools in the local guide, run the preflight and start the stack from your checkout.</p>
-        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">export</span><span> PERMESI_HTTPS_PORT</span><span style="color: light-dark(#D73A49, #F97583);">=</span><span style="color: light-dark(#005CC5, #79B8FF);">8443</span></span>
+  <section id="developers" class="shell landing-section deployment" aria-labelledby="deploy-heading">
+    <div class="section-heading">
+      <h2 id="deploy-heading">Run it on your infrastructure.</h2>
+      <p>Evaluate the full stack locally with Podman, then use the container or Helm deployment guides to host an instance you control.</p>
+      <a class="button" href="/start-here/">Run Permesi locally <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="deployment-details">
+      <p>After setting up the tools in the local guide, run the preflight and start the stack from your checkout.</p>
+      <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">export</span><span> PERMESI_HTTPS_PORT</span><span style="color: light-dark(#D73A49, #F97583);">=</span><span style="color: light-dark(#005CC5, #79B8FF);">8443</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">mise</span><span style="color: light-dark(#032F62, #9ECBFF);"> exec</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-</span><span style="color: light-dark(#032F62, #9ECBFF);"> just</span><span style="color: light-dark(#032F62, #9ECBFF);"> doctor</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">mise</span><span style="color: light-dark(#032F62, #9ECBFF);"> exec</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-</span><span style="color: light-dark(#032F62, #9ECBFF);"> just</span><span style="color: light-dark(#032F62, #9ECBFF);"> start</span></span></code></pre>
-        <nav aria-label="Deployment resources">
-          <a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
-          <a href="https://github.com/permesi/permesi/blob/main/SETUP.md">Deployment guide</a>
-          <a href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md">Kubernetes with Helm</a>
-          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Architecture reference</a>
-        </nav>
+      <nav aria-label="Deployment resources">
+        <a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
+        <a href="https://github.com/permesi/permesi/blob/main/SETUP.md">Deployment guide</a>
+        <a href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md">Kubernetes with Helm</a>
+        <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Architecture reference</a>
+      </nav>
+    </div>
+  </section>
+  <section class="shell landing-section closing" aria-labelledby="closing-heading">
+    <div class="closing-panel">
+      <svg class="icon closing-mark" aria-hidden="true"><use href="#i-door"/></svg>
+      <h2 id="closing-heading">Your apps. Your identities. Your infrastructure.</h2>
+      <p>Start building with open-source identity infrastructure.</p>
+      <div class="actions">
+        <a class="button" href="/start-here/">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="button button-outline" href="https://github.com/permesi/permesi"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
       </div>
-    </section>
-  </div>
+      <p class="trust-line">Open source <span aria-hidden="true">·</span> Self-hosted <span aria-hidden="true">·</span> BSD 3-Clause</p>
+    </div>
+  </section>
   <section id="documentation" class="docs"><div class="shell docs-layout">
     <header><h2>Documentation</h2><p>Run an instance, connect your first app, and explore how Permesi works.</p></header>
     <nav aria-label="Documentation and learning">
