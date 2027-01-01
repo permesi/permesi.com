@@ -2,6 +2,42 @@
 title = "One door to your apps."
 description = "Give people one account for the apps you connect. Decide who can sign in to each app and let people review the access it requests."
 
+[extra.snippets]
+avatar = '''
+```html
+<img
+  src="https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128"
+  alt="Alice Example"
+  width="128"
+  height="128"
+/>
+```
+'''
+profile = '''
+```sh
+curl -sS https://permesi.com/alice/profile.json
+```
+
+```json
+{
+  "version": "1",
+  "public_id": "0195c7a0-0000-4000-8000-000000000001",
+  "username": "alice",
+  "display_name": "Alice Example",
+  "headline": "Software engineer",
+  "profile_url": "https://permesi.com/0195c7a0-0000-4000-8000-000000000001",
+  "avatar_url": "https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256",
+  "links": [{ "label": "Website", "url": "https://alice.example" }]
+}
+```
+'''
+discovery = '''
+```sh
+# Standard OpenID Connect discovery
+curl -sS https://auth.permesi.com/.well-known/openid-configuration
+```
+'''
+
 [extra.actors]
 browser = ["Browser", "User or console"]
 app = ["Client app", "Third-party site"]
@@ -23,7 +59,13 @@ from = "app"
 to = "permesi"
 label = "Issuer metadata"
 text = "A confidential client such as the Better Auth example reads Permesi’s discovery document to find the authorization, token, and signing-key endpoints."
-detail = "GET /.well-known/openid-configuration\nPublic signing keys: GET /.well-known/jwks.json\nThe app is configured with the expected HTTPS issuer."
+detail = '''
+```http
+GET /.well-known/openid-configuration HTTP/1.1
+```
+
+The app is configured with the expected HTTPS issuer. Its public signing keys are at `/.well-known/jwks.json`.
+'''
 
 [[extra.views.steps]]
 title = "Open the authorization request"
@@ -31,7 +73,13 @@ from = "browser"
 to = "permesi"
 label = "Authorize with PKCE"
 text = "The app sends the browser to Permesi. Permesi checks the client, exact callback URL, scopes, and S256 challenge, then saves the request across login."
-detail = "GET /authorize\nresponse_type=code · scope=openid profile email\ncode_challenge_method=S256\nThe client supplies the code challenge, state, and nonce for this sign-in."
+detail = '''
+```http
+GET /authorize HTTP/1.1
+```
+
+The query includes `response_type=code`, `scope=openid profile email`, and `code_challenge_method=S256`. The client supplies the code challenge, state, and nonce for this sign-in.
+'''
 
 [[extra.views.steps]]
 title = "Sign in and approve access"
@@ -47,7 +95,14 @@ from = "permesi"
 to = "browser"
 label = "Callback redirect"
 text = "Permesi sends the browser back to the registered app callback. The browser carries a one-time authorization code and the state used to correlate the request."
-detail = "303 See Other\nLocation: https://app.example/api/auth/callback/permesi?code=<code>&state=<state>&iss=<issuer>\nThe app checks the returned state before redemption."
+detail = '''
+```http
+HTTP/1.1 303 See Other
+Location: https://app.example/api/auth/callback/permesi?code=<code>&state=<state>&iss=<issuer>
+```
+
+The app checks the returned state before redemption.
+'''
 
 [[extra.views.steps]]
 title = "Deliver the callback"
@@ -55,7 +110,13 @@ from = "browser"
 to = "app"
 label = "Code and state"
 text = "Your browser follows the redirect to the app. The app matches the returned state to the sign-in it started before it sends the code to Permesi."
-detail = "GET /api/auth/callback/permesi?code=<code>&state=<state>&iss=<issuer>\nThe Better Auth fixture rejects a changed state before token exchange."
+detail = '''
+```http
+GET /api/auth/callback/permesi?code=<code>&state=<state>&iss=<issuer> HTTP/1.1
+```
+
+The Better Auth fixture rejects a changed state before token exchange.
+'''
 
 [[extra.views.steps]]
 title = "Exchange the code on the server"
@@ -63,7 +124,15 @@ from = "app"
 to = "permesi"
 label = "Code + verifier"
 text = "The app server authenticates to Permesi and sends the code and original verifier. Permesi checks the binding and consumes the code once."
-detail = "POST /token\nClient authentication: HTTP Basic\ngrant_type=authorization_code\nFields: code, redirect_uri, code_verifier"
+detail = '''
+```http
+POST /token HTTP/1.1
+Authorization: Basic <client-credentials>
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code&code=<code>&redirect_uri=<redirect-uri>&code_verifier=<verifier>
+```
+'''
 
 [[extra.views.steps]]
 title = "Verify identity and use access"
@@ -71,7 +140,7 @@ from = "permesi"
 to = "app"
 label = "ID and access tokens"
 text = "The app verifies the ID token for this sign-in. It can use the separate access token to request approved profile information and then create its own app session."
-detail = "The Better Auth fixture validates the signed ID token and nonce. It calls /userinfo with Authorization: Bearer <access-token>. Published profile and picture claims are released only when both scope and publication allow."
+detail = 'The Better Auth fixture validates the signed ID token and nonce. It calls `/userinfo` with `Authorization: Bearer <access-token>`. Published profile and picture claims are released only when both scope and publication allow.'
 
 [[extra.views.steps]]
 title = "Renew or end offline access"
@@ -79,7 +148,7 @@ from = "app"
 to = "permesi"
 label = "Optional refresh"
 text = "An app granted offline access can rotate its refresh token. It can also revoke the refresh-token family when continued access is no longer needed."
-detail = "Optional branch beyond the Better Auth example. Issuance requires openid offline_access, a nonce, explicit prompt=consent, and an allowed grant.\nPOST /token · grant_type=refresh_token\nPOST /revoke · token=<refresh-token>"
+detail = 'Issuance requires `openid offline_access`, a nonce, explicit `prompt=consent`, and an allowed grant. Send `grant_type=refresh_token` to `POST /token`, or send `token=<refresh-token>` to `POST /revoke` to end access.'
 
 [[extra.views]]
 name = "Universal avatars & S3"
@@ -92,7 +161,14 @@ from = "app"
 to = "permesi"
 label = "Request public avatar"
 text = "A website embeds a published avatar using a stable public ID. An ordinary image tag is enough."
-detail = "GET https://avatars.permesicontent.com/a/<public-id>?s=128\nPermesi serves 64, 128, 256, and 512 px variants."
+detail = '''
+```http
+GET /a/<public-id>?s=128 HTTP/1.1
+Host: avatars.permesicontent.com
+```
+
+Permesi serves 64, 128, 256, and 512 px variants.
+'''
 
 [[extra.views.steps]]
 title = "Enforce privacy and ETags"
@@ -100,7 +176,7 @@ from = "permesi"
 to = "postgres"
 label = "Check visibility & prefix"
 text = "Permesi checks that avatar_public is enabled, reads the active versioned S3 prefix and SHA-256 ETag, and short-circuits conditional 304 requests before touching object storage."
-detail = "PostgreSQL stores only metadata and versioned prefixes (avatars/<public_id>/<avatar_version>)—never image binaries.\nIf avatar_public is false, Permesi serves a deterministic fallback SVG or 404 (?d=404)."
+detail = 'PostgreSQL stores metadata and versioned prefixes such as `avatars/<public_id>/<avatar_version>`. If `avatar_public` is false, Permesi serves a deterministic fallback SVG or answers `404` with `?d=404`.'
 
 [[extra.views.steps]]
 title = "Fetch from private S3 via s3m-core"
@@ -116,7 +192,14 @@ from = "permesi"
 to = "browser"
 label = "Cacheable WebP response"
 text = "Permesi returns a WebP without image metadata. After you turn off visibility, browsers and shared caches may display the previous image until it expires."
-detail = "200 OK · Content-Type: image/webp\nCache-Control: public, max-age=300, stale-while-revalidate=60\nCross-Origin-Resource-Policy: cross-origin"
+detail = '''
+```http
+HTTP/1.1 200 OK
+Content-Type: image/webp
+Cache-Control: public, max-age=300, stale-while-revalidate=60
+Cross-Origin-Resource-Policy: cross-origin
+```
+'''
 
 [[extra.views]]
 name = "Edge admission"
@@ -129,7 +212,13 @@ from = "browser"
 to = "genesis"
 label = "Request a pass"
 text = "Before starting password sign-in, the web app asks Genesis for a pass. This short-lived admission credential lets the browser submit a protected request."
-detail = "GET /token?client_id=<console-client-id>\nGenesis checks the registered client, records the token ID in its database, and asks OpenBao Transit to sign."
+detail = '''
+```http
+GET /token?client_id=<console-client-id> HTTP/1.1
+```
+
+Genesis checks the registered client, records the token ID in its database, and asks OpenBao Transit to sign.
+'''
 
 [[extra.views.steps]]
 title = "Return the signed pass"
@@ -137,7 +226,13 @@ from = "genesis"
 to = "browser"
 label = "Signed admission pass"
 text = "Genesis sends the pass back to the browser. At this point the user still needs to prove who they are."
-detail = "Response field: token\nThe PASETO v4.public credential identifies an admitted request. Only Permesi can authenticate the user and issue an identity session."
+detail = '''
+```json
+{ "token": "<admission-pass>" }
+```
+
+The PASETO `v4.public` credential identifies an admitted request. Permesi authenticates the user and issues the identity session.
+'''
 
 [[extra.views.steps]]
 title = "Start a separate login request"
@@ -145,7 +240,14 @@ from = "browser"
 to = "permesi"
 label = "Pass + login request"
 text = "The browser contacts Permesi directly with the pass and the first OPAQUE password message. Genesis has finished its part in this request."
-detail = "POST /v1/auth/opaque/login/start\nX-Permesi-Zero-Token: <admission-pass>\nThe browser performs the password computation locally."
+detail = '''
+```http
+POST /v1/auth/opaque/login/start HTTP/1.1
+X-Permesi-Zero-Token: <admission-pass>
+```
+
+The browser performs the password computation locally.
+'''
 
 [[extra.views.steps]]
 title = "Check admission and begin sign-in"
@@ -153,7 +255,7 @@ from = "permesi"
 to = "browser"
 label = "Password challenge"
 text = "Permesi checks the pass against its fresh local key snapshot, saves the pending exchange, and returns a password challenge. The browser still has to finish the proof."
-detail = "POST /v1/auth/opaque/login/finish uses a fresh admission credential. Permesi verifies the proof and account state before issuing a session or an MFA challenge. OAuth and existing-session endpoints apply their own checks."
+detail = '`POST /v1/auth/opaque/login/finish` uses a fresh admission credential. Permesi verifies the proof and account state before issuing a session or an MFA challenge. OAuth and existing-session endpoints apply their own checks.'
 
 [[extra.views]]
 name = "Architecture & scaling"
@@ -176,7 +278,7 @@ to = "genesis"
 label = "Admission traffic"
 replicas = [3, 1]
 text = "This example adds two Genesis replicas while leaving Permesi at one. Requests for admission can reach any replica in the Genesis pool."
-detail = "Genesis checks the console client and records each issued token ID in the genesis database under genesis_runtime. Its Ed25519 signatures use OpenBao Transit."
+detail = 'Genesis checks the console client and records each issued token ID in the `genesis` database under `genesis_runtime`. Its Ed25519 signatures use OpenBao Transit.'
 
 [[extra.views.steps]]
 title = "Grow the identity pool separately"
@@ -194,7 +296,7 @@ to = "postgres"
 label = "Consume saved exchange"
 replicas = [3, 2]
 text = "One Permesi replica can start a password or passkey exchange and another can finish it. Both use the same durable exchange record."
-detail = "Permesi uses permesi_runtime in the permesi database for sealed exchanges, sessions, grants, and avatar metadata. Genesis has a separate database and role. Both obtain leased database credentials from OpenBao."
+detail = 'Permesi uses `permesi_runtime` in the `permesi` database for sealed exchanges, sessions, grants, and avatar metadata. Genesis has a separate database and role. Both obtain leased database credentials from OpenBao.'
 
 [[extra.views.steps]]
 title = "Refresh core-approved keys"
@@ -203,7 +305,7 @@ to = "permesi"
 label = "Approved key snapshot"
 replicas = [3, 2]
 text = "A background reader on each Permesi replica loads approved admission keys from core-controlled OpenBao. The request handler verifies each pass locally."
-detail = "KV record: admission-authority\nVerification requires a current snapshot. An unknown key ID or expired snapshot fails locally. Genesis publishes /paserk.json for inspection."
+detail = 'Verification requires a current snapshot of `admission-authority`. An unknown key ID or expired snapshot fails locally. Genesis publishes `/paserk.json` for inspection.'
 +++
 
 ## Sign-in and access for your apps

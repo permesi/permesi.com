@@ -59,35 +59,13 @@
 
       <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar" data-panel="0">
         <p class="snippet-caption">Embed a published avatar without authentication or API keys. Permesi serves WebP variants at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
-        <div class="snippet-code">
-          <pre><code>&lt;img
-  src="https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128"
-  alt="Alice Example"
-  width="128"
-  height="128"
-/&gt;</code></pre>
-          <button type="button" class="copy-button" data-copy-snippet aria-label="Copy avatar HTML example">Copy</button>
-        </div>
+        {{ section.extra.snippets.avatar | markdown | safe }}
         <p class="snippet-note"><a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">Read the avatar &amp; public identity guide ↗</a></p>
       </div>
 
       <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" data-panel="1" hidden>
         <p class="snippet-caption">Consume only explicitly published attributes via JSON or <code>/vcard</code> without OAuth client registration. Internal IDs, emails, and OIDC subjects are never serialized.</p>
-        <div class="snippet-code">
-          <pre><code>curl -s https://permesi.com/alice/profile.json
-
-{
-  "version": "1",
-  "public_id": "0195c7a0-0000-4000-8000-000000000001",
-  "username": "alice",
-  "display_name": "Alice Example",
-  "headline": "Software engineer",
-  "profile_url": "https://permesi.com/0195c7a0-0000-4000-8000-000000000001",
-  "avatar_url": "https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256",
-  "links": [{ "label": "Website", "url": "https://alice.example" }]
-}</code></pre>
-          <button type="button" class="copy-button" data-copy-snippet aria-label="Copy profile JSON example">Copy</button>
-        </div>
+        {{ section.extra.snippets.profile | markdown | safe }}
         <p class="snippet-note"><a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">View the full response schema ↗</a></p>
       </div>
 
@@ -100,11 +78,7 @@
           </span>
           <span class="signin-meta">Standard OIDC discovery · S256 PKCE · Passkeys &amp; MFA</span>
         </div>
-        <div class="snippet-code">
-          <pre><code># Standard OpenID Connect discovery
-curl -sS https://auth.permesi.com/.well-known/openid-configuration</code></pre>
-          <button type="button" class="copy-button" data-copy-snippet aria-label="Copy OpenID Connect example">Copy</button>
-        </div>
+        {{ section.extra.snippets.discovery | markdown | safe }}
         <p class="snippet-note"><a href="{{ config.extra.github }}/blob/main/docs/connect-your-first-app.md">Connect your first app ↗</a></p>
       </div>
     </div>

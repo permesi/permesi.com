@@ -3,6 +3,13 @@ title = "Permesi"
 description = "Permesi is open-source identity and access management for your apps, with OpenID Connect, passkeys, and optional public profiles."
 default_language = "en"
 
+[markdown.highlighting]
+light_theme = "github-light"
+dark_theme = "github-dark"
+data_attr_position = "pre"
+add_color_scheme = false
+error_on_missing_language = true
+
 [extra]
 github = "https://github.com/permesi/permesi"
 app = "https://permesi.com"

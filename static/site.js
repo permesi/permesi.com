@@ -23,13 +23,15 @@ if (themeToggle) {
   themeToggle.hidden = false;
 }
 
-if (navigator.clipboard?.writeText) {
+const copyBlocks = document.querySelectorAll(".prose pre.giallo, .snippet-panel pre.giallo");
+
+if (copyBlocks.length && navigator.clipboard?.writeText) {
   const announcement = document.createElement("span");
   announcement.className = "visually-hidden";
   announcement.setAttribute("role", "status");
-  document.querySelector(".prose")?.append(announcement);
+  document.querySelector("main").append(announcement);
 
-  document.querySelectorAll(".prose pre").forEach((block) => {
+  copyBlocks.forEach((block) => {
     const wrapper = document.createElement("div");
     wrapper.className = "command";
     block.replaceWith(wrapper);
@@ -45,7 +47,7 @@ if (navigator.clipboard?.writeText) {
       clearTimeout(reset);
       announcement.textContent = "";
       try {
-        await navigator.clipboard.writeText(block.textContent.trimEnd());
+        await navigator.clipboard.writeText(block.querySelector("code").textContent.trimEnd());
         button.textContent = "Copied";
         announcement.textContent = "Code copied to clipboard.";
       } catch {

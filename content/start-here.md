@@ -52,7 +52,7 @@ mise exec -- just doctor
 
 **If it fails.** Resolve any missing tools or port conflicts it reports. If the Genesis hostname fails the loopback check, add this entry to the host’s `/etc/hosts` with your normal administrator workflow, then rerun the preflight:
 
-```text
+```text,name=/etc/hosts
 127.0.0.1 permesi.localhost auth.permesi.localhost genesis.permesi.localhost
 ```
 
