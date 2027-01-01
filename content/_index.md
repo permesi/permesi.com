@@ -40,6 +40,8 @@ title = "Give people a familiar way to sign in."
 description = "Use a passkey or a configured provider such as Google, GitHub, or an OpenID Connect server. Password sign-in is also available."
 link = "Configure sign-in providers"
 alt = "Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google."
+wide_size = [448, 437]
+narrow_size = [350, 413]
 
 [[extra.experiences]]
 id = "applications"
@@ -49,7 +51,9 @@ title = "Decide who can use each app."
 description = "Platform operators register OAuth clients, set callback URLs and scopes, and choose whether an app is open to everyone or only to people they assign."
 link = "Connect your first app"
 doc = "docs/connect-your-first-app.md"
-alt = "Permesi application overview with tabs for access, clients, and scopes."
+alt = "The access settings for an example application, with Only people I add selected and tabs for clients and scopes."
+wide_size = [760, 432]
+narrow_size = [376, 518]
 
 [[extra.experiences]]
 id = "account"
@@ -60,6 +64,8 @@ description = "People can manage their account and passkeys, see what each conne
 link = "Open Connected apps"
 path = "/account/apps"
 alt = "Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button."
+wide_size = [772, 500]
+narrow_size = [376, 520]
 
 [extra.snippets]
 avatar = '''

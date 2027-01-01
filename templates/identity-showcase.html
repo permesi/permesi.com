@@ -1,64 +1,72 @@
 <section id="identity" class="landing-section identity-showcase" aria-labelledby="identity-showcase-heading">
-  <div class="section-heading">
-    <h2 id="identity-showcase-heading">One identity. Across your apps.</h2>
-    <p>A portable profile, a consistent avatar, and control over what you share.</p>
-  </div>
-
-  <figure class="identity-sharing">
-    <div class="identity-card">
-      <div class="identity-card-top">
-        <svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg>
-        <div><strong>Alice Example</strong><p>Software engineer</p></div>
-      </div>
-      <div class="identity-card-foot">
-        <span><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>permesi.com/alice</span>
-        <span>Published profile</span>
-      </div>
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="identity-showcase-heading">One identity. Across your apps.</h2>
+      <p>A portable profile, a consistent avatar, and control over what you share.</p>
     </div>
-    <div class="identity-reuse">
-      <h3>The same public avatar in three places</h3>
-      <ul>
-        {% for app in ["Team directory", "Issue tracker", "Community forum"] %}
-        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>{{ app }}</span></li>
-        {% endfor %}
-      </ul>
-    </div>
-  </figure>
 
-  <ul class="identity-guarantees">
-    <li><strong>Publish by choice.</strong> Choose which profile details to publish, share an avatar on its own, or keep both private.</li>
-    <li><strong>Embed with a stable public ID.</strong> Your avatar URL survives username changes. Sites can use an image tag with no API key or email hash.</li>
-  </ul>
-
-  <details class="identity-integrations">
-    <summary>Explore integration examples</summary>
-    <div class="snippet-box" data-tabs>
-      <div class="tab-strip" role="tablist" aria-label="Developer integration examples">
-        <button type="button" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="true">Universal avatar</button>
-        <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1">Profile JSON</button>
-        <button type="button" role="tab" id="tab-oidc" aria-controls="panel-oidc" aria-selected="false" tabindex="-1">Sign in with Permesi</button>
-      </div>
-
-      <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar">
-        <p>Permesi serves published avatars as WebP at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
-        {{ section.extra.snippets.avatar | markdown | safe }}
-        <p><a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">Read the avatar and public identity guide</a></p>
-      </div>
-
-      <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" hidden>
-        <p>Read explicitly published attributes via JSON or <code>/vcard</code> without registering an OAuth client.</p>
-        {{ section.extra.snippets.profile | markdown | safe }}
-        <p><a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">View the full response schema</a></p>
-      </div>
-
-      <div class="snippet-panel" role="tabpanel" id="panel-oidc" aria-labelledby="tab-oidc" hidden>
-        <p>Connect an app using OpenID Connect with Authorization Code and S256 PKCE. A platform operator registers the client.</p>
-        <div class="signin-preview" aria-label="Example Sign in with Permesi button">
-          <span class="signin-btn-sample"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>Sign in with Permesi</span>
+    <figure class="identity-sharing">
+      <div class="identity-card">
+        <div class="identity-card-top">
+          <svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg>
+          <div><strong>Alice Example</strong><p>Software engineer</p></div>
         </div>
-        {{ section.extra.snippets.discovery | markdown | safe }}
-        <p><a href="{{ config.extra.github }}/blob/main/docs/connect-your-first-app.md">Connect your first app</a></p>
+        <div class="identity-card-foot">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>permesi.com/alice</span>
+          <span>Published profile</span>
+        </div>
       </div>
-    </div>
-  </details>
+      <div class="identity-reuse">
+        <div class="identity-branch" aria-hidden="true">
+          <span>Public avatar</span>
+          <svg viewBox="0 0 600 54" preserveAspectRatio="none">
+            <path d="M300 0V54 M96 54V43Q96 35 104 35H496Q504 35 504 43V54"/>
+          </svg>
+        </div>
+        <ul>
+          {% for app in ["Team directory", "Issue tracker", "Community forum"] %}
+          <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>{{ app }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <figcaption class="visually-hidden">Three applications show the same publicly shared avatar.</figcaption>
+    </figure>
+
+    <ul class="identity-guarantees">
+      <li><strong>Publish by choice.</strong> Choose which profile details to publish, share an avatar on its own, or keep both private.</li>
+      <li><strong>Embed with a stable public ID.</strong> Your avatar URL survives username changes. Sites can use an image tag with no API key or email hash.</li>
+    </ul>
+
+    <details class="identity-integrations">
+      <summary>Explore integration examples</summary>
+      <div class="snippet-box" data-tabs>
+        <div class="tab-strip" role="tablist" aria-label="Developer integration examples">
+          <button type="button" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="true">Universal avatar</button>
+          <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1">Profile JSON</button>
+          <button type="button" role="tab" id="tab-oidc" aria-controls="panel-oidc" aria-selected="false" tabindex="-1">Sign in with Permesi</button>
+        </div>
+
+        <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar">
+          <p>Permesi serves published avatars as WebP at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
+          {{ section.extra.snippets.avatar | markdown | safe }}
+          <p><a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">Read the avatar and public identity guide</a></p>
+        </div>
+
+        <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" hidden>
+          <p>Read explicitly published attributes via JSON or <code>/vcard</code> without registering an OAuth client.</p>
+          {{ section.extra.snippets.profile | markdown | safe }}
+          <p><a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">View the full response schema</a></p>
+        </div>
+
+        <div class="snippet-panel" role="tabpanel" id="panel-oidc" aria-labelledby="tab-oidc" hidden>
+          <p>Connect an app using OpenID Connect with Authorization Code and S256 PKCE. A platform operator registers the client.</p>
+          <div class="signin-preview" aria-label="Example Sign in with Permesi button">
+            <span class="signin-btn-sample"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>Sign in with Permesi</span>
+          </div>
+          {{ section.extra.snippets.discovery | markdown | safe }}
+          <p><a href="{{ config.extra.github }}/blob/main/docs/connect-your-first-app.md">Connect your first app</a></p>
+        </div>
+      </div>
+    </details>
+  </div>
 </section>

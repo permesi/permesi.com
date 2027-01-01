@@ -107,6 +107,7 @@ render();
 document.querySelectorAll("[data-tabs]").forEach(tabGroup => {
   const tabs = [...tabGroup.querySelectorAll("[role=tab]")];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+  tabGroup.setAttribute("data-tabs-ready", "");
 
   function activateTab(next, focus = false) {
     tabs.forEach((tab, i) => {

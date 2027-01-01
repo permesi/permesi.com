@@ -2,6 +2,17 @@
 {% block title %}{{ config.title }} — {{ section.title }}{% endblock title %}
 {% block description %}{{ section.description }}{% endblock description %}
 {% block head %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="{{ config.title }} — {{ section.title }}">
+<meta property="og:description" content="{{ section.description }}">
+<meta property="og:url" content="{{ section.permalink }}">
+<meta property="og:image" content="{{ get_url(path='og-image.png') }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Permesi. One door to your apps. A diagram shows your apps connected to the Permesi identity core.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/explorer.css">
 <link rel="stylesheet" href="/landing.css">
 <script src="/explorer.js" defer></script>
@@ -25,52 +36,67 @@
       {% include "identity-hub.html" %}
     </div>
   </section>
-  <div class="foundation">
-    <ul class="shell" aria-label="Technology and standards">
-      <li>Rust</li><li>PostgreSQL</li><li>OAuth 2.0</li><li>OpenID Connect</li><li>WebAuthn</li>
+  <section class="shell foundation" aria-labelledby="foundation-heading">
+    <h2 id="foundation-heading" class="eyebrow">Built on open technologies and standards</h2>
+    <ul>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cog"/></svg>Rust</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg>PostgreSQL</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>OAuth 2.0</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>OpenID Connect</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>WebAuthn</li>
     </ul>
-  </div>
-  <div class="shell">
-    <section class="landing-section capabilities" aria-labelledby="capabilities-heading">
-      <div class="section-heading">
-        <h2 id="capabilities-heading">Identity infrastructure, without the unnecessary complexity.</h2>
+  </section>
+  <section class="shell landing-section capabilities" aria-labelledby="capabilities-heading">
+    <div class="section-heading">
+      <h2 id="capabilities-heading">Identity infrastructure. Simplified.</h2>
+    </div>
+    <ul class="capability-list">
+      {% for item in section.extra.capabilities %}
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg>
+        <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% include "product-showcase.html" %}
+  <section id="architecture" class="shell landing-section" aria-labelledby="arch-heading">
+    <div class="section-heading">
+      <h2 id="arch-heading">See how Permesi works.</h2>
+      <p>Follow a sign-in from browser to app, then trace avatar delivery, edge admission, and how Genesis and Permesi scale.</p>
+    </div>
+    {% include "request-flow.html" %}
+  </section>
+  {% include "identity-showcase.html" %}
+  <section id="developers" class="shell landing-section deployment" aria-labelledby="deploy-heading">
+    <div class="section-heading">
+      <h2 id="deploy-heading">Run it on your infrastructure.</h2>
+      <p>Evaluate the full stack locally with Podman, then use the container or Helm deployment guides to host an instance you control.</p>
+      <a class="button" href="{{ guide_path }}">Run Permesi locally <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="deployment-details">
+      <p>After setting up the tools in the local guide, run the preflight and start the stack from your checkout.</p>
+      {{ section.extra.snippets.quickstart | markdown | safe }}
+      <nav aria-label="Deployment resources">
+        <a href="{{ config.extra.github }}/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
+        <a href="{{ config.extra.github }}/blob/main/SETUP.md">Deployment guide</a>
+        <a href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md">Kubernetes with Helm</a>
+        <a href="{{ config.extra.github }}/blob/main/docs/architecture.md">Architecture reference</a>
+      </nav>
+    </div>
+  </section>
+  <section class="shell landing-section closing" aria-labelledby="closing-heading">
+    <div class="closing-panel">
+      <svg class="icon closing-mark" aria-hidden="true"><use href="#i-door"/></svg>
+      <h2 id="closing-heading">Your apps. Your identities. Your infrastructure.</h2>
+      <p>Start building with open-source identity infrastructure.</p>
+      <div class="actions">
+        <a class="button" href="{{ guide_path }}">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="button button-outline" href="{{ config.extra.github }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
       </div>
-      <ul class="capability-list">
-        {% for item in section.extra.capabilities %}
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg>
-          <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% include "product-showcase.html" %}
-    <section id="architecture" class="landing-section" aria-labelledby="arch-heading">
-      <div class="section-heading">
-        <h2 id="arch-heading">See how Permesi works.</h2>
-        <p>Follow a sign-in from browser to app, then trace avatar delivery, edge admission, and how Genesis and Permesi scale.</p>
-      </div>
-      {% include "request-flow.html" %}
-    </section>
-    {% include "identity-showcase.html" %}
-    <section id="developers" class="landing-section deployment" aria-labelledby="deploy-heading">
-      <div class="section-heading">
-        <h2 id="deploy-heading">Run it on your infrastructure.</h2>
-        <p>Evaluate the full stack locally with Podman, then use the container or Helm deployment guides to host an instance you control.</p>
-        <a class="button" href="{{ guide_path }}">Run Permesi locally <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      </div>
-      <div class="deployment-details">
-        <p>After setting up the tools in the local guide, run the preflight and start the stack from your checkout.</p>
-        {{ section.extra.snippets.quickstart | markdown | safe }}
-        <nav aria-label="Deployment resources">
-          <a href="{{ config.extra.github }}/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
-          <a href="{{ config.extra.github }}/blob/main/SETUP.md">Deployment guide</a>
-          <a href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md">Kubernetes with Helm</a>
-          <a href="{{ config.extra.github }}/blob/main/docs/architecture.md">Architecture reference</a>
-        </nav>
-      </div>
-    </section>
-  </div>
+      <p class="trust-line">Open source <span aria-hidden="true">·</span> Self-hosted <span aria-hidden="true">·</span> BSD 3-Clause</p>
+    </div>
+  </section>
   <section id="documentation" class="docs"><div class="shell docs-layout">
     <header><h2>Documentation</h2><p>Run an instance, connect your first app, and explore how Permesi works.</p></header>
     <nav aria-label="Documentation and learning">
