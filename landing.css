@@ -40,8 +40,8 @@
 .hub-wires path { fill: none; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .hub-wires .hub-signal { stroke-width: 3; stroke-linecap: round; stroke-dasharray: 4 104; stroke-dashoffset: 8; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .hub-signal { animation: hub-trace 2.15s ease-in-out .2s 1; }
-  .hub-signal:last-child { animation-delay: 1.8s; }
+  .is-tracing .hub-signal { animation: hub-trace 2.15s ease-in-out .2s 1; }
+  .is-tracing .hub-signal:last-child { animation-delay: 1.8s; }
   @keyframes hub-trace {
     0% { stroke-dashoffset: 8; opacity: 0; }
     15%, 85% { opacity: 1; }

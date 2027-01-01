@@ -112,16 +112,18 @@
 .exchange[aria-current="step"] .signal::after { top: -6px; border-block-width: 5px; border-left-width: 9px; }
 @media (prefers-reduced-motion: no-preference) {
   .actor, .exchange { transition: background-color 150ms ease, color 150ms ease; }
-  .playing [aria-current="step"] .signal::before {
+  .playing [aria-current="step"] .signal::before,
+  .playing [aria-current="step"] .mobile-route::after {
     content: "";
     position: absolute;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: currentColor;
-    top: -4.5px;
     animation: travel 1.8s linear infinite;
   }
+  .playing [aria-current="step"] .signal::before { top: -4.5px; }
+  .playing [aria-current="step"] .mobile-route::after { bottom: -5px; height: 3px; }
   .playing [aria-current="step"] .reverse::before { animation-direction: reverse; }
   @keyframes travel { from { left: 0; } to { left: calc(100% - 7px); } }
 }
@@ -155,7 +157,7 @@
   .exchange { display: flex; justify-content: space-between; gap: .5rem; min-height: 42px; padding: .35rem .65rem; }
   .row-label { padding: 0; font-size: .77rem; }
   .track { display: none; }
-  .mobile-route { display: block; font: .7rem/1.35 var(--mono); text-align: right; color: var(--muted); }
+  .mobile-route { position: relative; display: block; font: .7rem/1.35 var(--mono); text-align: right; color: var(--muted); }
   .exchange[aria-current="step"] .mobile-route { color: var(--accent); }
   .inspector { padding: .9rem; }
 }

@@ -1,3 +1,15 @@
+const hub = document.querySelector(".identity-hub");
+if (hub && "IntersectionObserver" in window) {
+  const hubVisibility = new IntersectionObserver(([entry], observer) => {
+    if (entry.intersectionRatio < 0.75) return;
+    hub.classList.add("is-tracing");
+    observer.disconnect();
+  }, { threshold: 0.75 });
+  hubVisibility.observe(hub);
+} else {
+  hub?.classList.add("is-tracing");
+}
+
 const demo = document.querySelector(".demo");
 const views = [...demo.querySelectorAll("[data-view]")];
 const walks = [...demo.querySelectorAll(".walk")];
