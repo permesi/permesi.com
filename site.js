@@ -23,7 +23,21 @@ if (themeToggle) {
   themeToggle.hidden = false;
 }
 
-const copyBlocks = document.querySelectorAll(".prose pre.giallo, .snippet-panel pre.giallo");
+const codeBlocks = document.querySelectorAll("pre.giallo");
+if (codeBlocks.length && "ResizeObserver" in window) {
+  const codeSizes = new ResizeObserver(entries => {
+    for (const { target: block } of entries) {
+      if (block.scrollWidth > block.clientWidth) {
+        block.tabIndex = 0;
+      } else {
+        block.removeAttribute("tabindex");
+      }
+    }
+  });
+  codeBlocks.forEach(block => codeSizes.observe(block));
+}
+
+const copyBlocks = document.querySelectorAll(".prose pre.giallo, .snippet-panel pre.giallo, .deployment pre.giallo");
 
 if (copyBlocks.length && navigator.clipboard?.writeText) {
   const announcement = document.createElement("span");

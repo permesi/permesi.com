@@ -18,20 +18,58 @@
 
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="i-door" viewBox="0 0 24 24">
+      <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
+      <path d="M2 20h3"/>
+      <path d="M13 20h9"/>
+      <path d="M10 12v.01"/>
+      <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
+    </symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></symbol>
+    <symbol id="i-ingress" viewBox="0 0 24 24"><path d="M12 3v8m-8 8v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4m-19-3 3 3 3-3m10 0 3 3 3-3"/></symbol>
+    <symbol id="i-genesis" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-permesi" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+    <symbol id="i-postgres" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></symbol>
+    <symbol id="i-openbao" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-7 7M10 21H3v-7m0 7 7-7"/></symbol>
+    <symbol id="i-profile-avatar" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="32" fill="#111827"/>
+      <circle cx="32" cy="24" r="10" fill="#e2e8f0"/>
+      <path d="M14 54c3-11 10-16 18-16s15 5 18 16" fill="#94a3b8"/>
+    </symbol>
+    <!-- Lucide icons. See /lucide-LICENSE.txt. -->
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+    <symbol id="i-list-tree" viewBox="0 0 24 24"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+  </defs>
+</svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <div class="header-brand">
-        <a class="wordmark" href="/">
-          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-            <path d="M2 20h3"/>
-            <path d="M13 20h9"/>
-            <path d="M10 12v.01"/>
-            <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-          </svg>Permesi
-        </a>
-      </div>
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/#architecture">Architecture</a>
+        <a href="/#developers">Developers</a>
+        <a href="/#documentation"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Docs</a>
+        <a href="https://permesi.oauth.how/">OAuth lab <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/permesi/permesi"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </nav>
       <button class="theme-toggle" type="button" data-theme-toggle hidden>
         <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
         <svg data-theme-icon="light" aria-hidden="true"
@@ -69,21 +107,17 @@
           <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
         </svg>
       </button>
-      <nav aria-label="Main">
-        <a href="https://permesi.oauth.how/">OAuth lab <span aria-hidden="true">↗</span></a>
-        <a href="/#architecture">Architecture</a>
-        <a href="/start-here/" aria-current="page">Get started</a>
-        <a href="/#documentation">Docs</a>
-        <a href="https://permesi.dev/login">Sign in</a>
-        <a href="https://permesi.dev/signup">Create account</a>
-      </nav>
+      <a class="header-sign-in" href="https://permesi.dev/login">Sign in</a>
+      <a class="button header-start" href="/start-here/" aria-current="page">Get started</a>
     </div>
   </header>
 
   
 <main id="main" class="shell guide-layout">
   <header class="guide-header">
-    <p class="eyebrow">Local setup guide</p>
+    
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Local setup guide</p>
+    
     <h1 id="guide-title">Start here</h1>
     <p class="guide-description">Run Permesi locally, verify a test account, and claim the first platform operator.</p>
     
@@ -92,51 +126,78 @@
   
   <aside class="guide-sidebar">
     <nav aria-label="On this page">
-      <p class="eyebrow">On this page</p>
+      <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-list-tree"/></svg>On this page</p>
       <ol>
         
         <li>
-          <a href="#1-prepare-the-host">1. Prepare the host</a>
+          <a href="#1-prepare-the-host">
+            
+            1. Prepare the host
+          </a>
           
         </li>
         
         <li>
-          <a href="#2-install-tools-and-prepare-the-web-build">2. Install tools and prepare the web build</a>
+          <a href="#2-install-tools-and-prepare-the-web-build">
+            
+            2. Install tools and prepare the web build
+          </a>
           
         </li>
         
         <li>
-          <a href="#3-run-the-preflight">3. Run the preflight</a>
+          <a href="#3-run-the-preflight">
+            
+            3. Run the preflight
+          </a>
           
         </li>
         
         <li>
-          <a href="#4-start-the-stack">4. Start the stack</a>
+          <a href="#4-start-the-stack">
+            
+            4. Start the stack
+          </a>
           
         </li>
         
         <li>
-          <a href="#5-check-health-through-https">5. Check health through HTTPS</a>
+          <a href="#5-check-health-through-https">
+            
+            5. Check health through HTTPS
+          </a>
           
         </li>
         
         <li>
-          <a href="#6-register-a-test-account">6. Register a test account</a>
+          <a href="#6-register-a-test-account">
+            
+            6. Register a test account
+          </a>
           
         </li>
         
         <li>
-          <a href="#7-verify-and-sign-in">7. Verify and sign in</a>
+          <a href="#7-verify-and-sign-in">
+            
+            7. Verify and sign in
+          </a>
           
         </li>
         
         <li>
-          <a href="#8-claim-the-first-operator">8. Claim the first operator</a>
+          <a href="#8-claim-the-first-operator">
+            
+            8. Claim the first operator
+          </a>
           
         </li>
         
         <li>
-          <a href="#next-step-kubernetes-rehearsal">Next step: Kubernetes rehearsal</a>
+          <a href="#next-step-kubernetes-rehearsal">
+            
+            Next step: Kubernetes rehearsal
+          </a>
           
         </li>
         
@@ -221,20 +282,13 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="wordmark" href="/">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-          <path d="M2 20h3"/>
-          <path d="M13 20h9"/>
-          <path d="M10 12v.01"/>
-          <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-        </svg>Permesi
-      </a>
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
       <nav aria-label="Footer">
         <a href="/#identity">Public profiles</a>
         <a href="https://github.com/permesi/permesi">GitHub <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/permesi/permesi/blob/main/LICENSE">BSD 3-Clause</a>
         <a href="https://github.com/permesi/permesi/issues">Issues</a>
+        <a href="https://permesi.dev/signup">Create account</a>
       </nav>
     </div>
   </footer>

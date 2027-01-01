@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Permesi — One door to your apps.</title>
-  <meta name="description" content="Give people one account for the apps you connect. Decide who can sign in to each app and let people review the access it requests.">
+  <meta name="description" content="Authentication, authorization, and identity for your applications. Connect them with OpenID Connect, decide who can sign in, and let users choose what to share.">
   <link rel="canonical" href="https://www.permesi.dev/">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <script>
@@ -15,23 +15,66 @@
   </script>
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
-<link rel="stylesheet" href="/explorer.css"><script src="/explorer.js" defer></script>
+
+<link rel="stylesheet" href="/explorer.css">
+<link rel="stylesheet" href="/landing.css">
+<script src="/explorer.js" defer></script>
+<noscript><style>[data-tabs] [role="tablist"], .demo .views, .demo .controls, .demo .sequence { display: none; } [data-tabs] [role="tabpanel"][hidden] { display: grid !important; }</style></noscript>
+
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="i-door" viewBox="0 0 24 24">
+      <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
+      <path d="M2 20h3"/>
+      <path d="M13 20h9"/>
+      <path d="M10 12v.01"/>
+      <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
+    </symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></symbol>
+    <symbol id="i-ingress" viewBox="0 0 24 24"><path d="M12 3v8m-8 8v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4m-19-3 3 3 3-3m10 0 3 3 3-3"/></symbol>
+    <symbol id="i-genesis" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-permesi" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+    <symbol id="i-postgres" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></symbol>
+    <symbol id="i-openbao" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-7 7M10 21H3v-7m0 7 7-7"/></symbol>
+    <symbol id="i-profile-avatar" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="32" fill="#111827"/>
+      <circle cx="32" cy="24" r="10" fill="#e2e8f0"/>
+      <path d="M14 54c3-11 10-16 18-16s15 5 18 16" fill="#94a3b8"/>
+    </symbol>
+    <!-- Lucide icons. See /lucide-LICENSE.txt. -->
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+    <symbol id="i-list-tree" viewBox="0 0 24 24"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+  </defs>
+</svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <div class="header-brand">
-        <a class="wordmark" href="/">
-          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-            <path d="M2 20h3"/>
-            <path d="M13 20h9"/>
-            <path d="M10 12v.01"/>
-            <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-          </svg>Permesi
-        </a>
-      </div>
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/#architecture">Architecture</a>
+        <a href="/#developers">Developers</a>
+        <a href="/#documentation"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Docs</a>
+        <a href="https://permesi.oauth.how/">OAuth lab <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/permesi/permesi"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </nav>
       <button class="theme-toggle" type="button" data-theme-toggle hidden>
         <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
         <svg data-theme-icon="light" aria-hidden="true"
@@ -69,160 +112,263 @@
           <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
         </svg>
       </button>
-      <nav aria-label="Main">
-        <a href="https://permesi.oauth.how/">OAuth lab <span aria-hidden="true">↗</span></a>
-        <a href="/#architecture">Architecture</a>
-        <a href="/start-here/">Get started</a>
-        <a href="/#documentation">Docs</a>
-        <a href="https://permesi.dev/login">Sign in</a>
-        <a href="https://permesi.dev/signup">Create account</a>
-      </nav>
+      <a class="header-sign-in" href="https://permesi.dev/login">Sign in</a>
+      <a class="button header-start" href="/start-here/">Get started</a>
     </div>
   </header>
 
   
 <main id="main">
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <symbol id="i-door" viewBox="0 0 24 24">
-      <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-      <path d="M2 20h3"/>
-      <path d="M13 20h9"/>
-      <path d="M10 12v.01"/>
-      <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-    </symbol>
-    <symbol id="i-browser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-app" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol>
-    <symbol id="i-ingress" viewBox="0 0 24 24"><path d="M12 3v8m-8 8v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4m-19-3 3 3 3-3m10 0 3 3 3-3"/></symbol>
-    <symbol id="i-genesis" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-    <symbol id="i-permesi" viewBox="0 0 24 24"><circle cx="15" cy="8" r="5"/><path d="m11 11-8 8v3h4l2-2v-2h2l3-4m2-8h.01"/></symbol>
-    <symbol id="i-postgres" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
-    <symbol id="i-storage" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
-    <symbol id="i-openbao" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
-    <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/></symbol>
-    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
-    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-7 7M10 21H3v-7m0 7 7-7"/></symbol>
-  </defs>
-</svg>
-
   <section class="hero" aria-labelledby="product-title">
     <div class="shell hero-layout">
       <div class="hero-intro">
         <p class="eyebrow">Open-source identity and access management</p>
         <h1 id="product-title">One door to your apps.</h1>
-        <p class="hero-description">Give people one account for the apps you connect. Decide who can sign in to each app and let people review the access it requests.</p>
+        <p class="hero-description">Authentication, authorization, and identity for your applications. Connect them with OpenID Connect, decide who can sign in, and let users choose what to share.</p>
         <div class="actions">
-          <a class="button" href="https://permesi.oauth.how/">Open the OAuth lab <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="/start-here/">Run Permesi locally <span aria-hidden="true">→</span></a>
+          <a class="button" href="/start-here/">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="button button-outline" href="https://github.com/permesi/permesi"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
         </div>
-        <p class="hero-note">Permesi is a prototype. Use a local stack or a disposable deployment for testing.</p>
+        <p class="trust-line">Open source <span aria-hidden="true">·</span> Self-hosted <span aria-hidden="true">·</span> BSD 3-Clause</p>
+        <p class="hero-note">Permesi is a prototype. Evaluate it locally or on a disposable deployment.</p>
       </div>
-      <figure class="sign-in-flow">
-        <figcaption>How an app signs you in</figcaption>
-        <ol>
-          <li>
-            <svg aria-hidden="true"><use href="#i-app"/></svg>
-            <div><strong>Application</strong><span>Sends you to Permesi</span></div>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-door"/></svg>
-            <div><strong>Permesi</strong><span>You sign in and review what the app asks for</span></div>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-app"/></svg>
-            <div><strong>Back to the app</strong><span>The app uses OpenID Connect to verify who signed in</span></div>
-          </li>
-        </ol>
-      </figure>
+      <figure class="identity-hub" aria-label="Web, mobile and server apps connect to Permesi for passkeys, user identities and access rules.">
+  <div class="hub-grid" aria-hidden="true">
+    <svg class="hub-wires" viewBox="0 0 600 270" preserveAspectRatio="none">
+      <path d="M177 45H195Q207 45 207 57V123Q207 135 220 135H235 M177 135H235 M177 225H195Q207 225 207 213V147Q207 135 220 135H235"/>
+      <path d="M365 135H380Q393 135 393 123V57Q393 45 405 45H423 M365 135H423 M365 135H380Q393 135 393 147V213Q393 225 405 225H423"/>
+      <path class="hub-signal" pathLength="100" d="M177 45H195Q207 45 207 57V123Q207 135 220 135H235"/>
+      <path class="hub-signal" pathLength="100" d="M365 135H380Q393 135 393 147V213Q393 225 405 225H423"/>
+    </svg>
+    <ul class="hub-nodes">
+      <li><svg class="icon"><use href="#i-app"/></svg>Web apps</li>
+      <li><svg class="icon"><use href="#i-mobile"/></svg>Mobile apps</li>
+      <li><svg class="icon"><use href="#i-server"/></svg>Server apps</li>
+    </ul>
+    <div class="hub-core"><svg class="icon"><use href="#i-door"/></svg><strong>Permesi</strong></div>
+    <ul class="hub-nodes">
+      <li><svg class="icon"><use href="#i-permesi"/></svg>Passkeys</li>
+      <li><svg class="icon"><use href="#i-browser"/></svg>Identities</li>
+      <li><svg class="icon"><use href="#i-genesis"/></svg>Access rules</li>
+    </ul>
+  </div>
+</figure>
+
     </div>
   </section>
+  <div class="foundation">
+    <ul class="shell" aria-label="Technology and standards">
+      <li>Rust</li><li>PostgreSQL</li><li>OAuth 2.0</li><li>OpenID Connect</li><li>WebAuthn</li>
+    </ul>
+  </div>
   <div class="shell">
-    <section class="story" aria-labelledby="sign-in-and-access-for-your-apps"><h2 id="sign-in-and-access-for-your-apps">Sign-in and access for your apps</h2>
-<p><strong>Decide who can sign in.</strong> Make an app available to everyone with an account or restrict it to the people you assign. <a rel="external" href="https://github.com/permesi/permesi/blob/main/docs/applications.md">See how application access works</a></p>
-<p><strong>Connect apps with OpenID Connect.</strong> Register a client for each website, browser app, or native app you connect. Choose the callback URLs and the scopes each client can request. <a rel="external" href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a></p>
-<p><strong>Give people control over their account.</strong> People can sign in with a passkey, see which apps they’ve approved, and withdraw access from Connected apps. <a rel="external" href="https://github.com/permesi/permesi/blob/main/docs/ending-access.md">Read how access ends</a></p>
+    <section class="landing-section capabilities" aria-labelledby="capabilities-heading">
+      <div class="section-heading">
+        <h2 id="capabilities-heading">Identity infrastructure, without the unnecessary complexity.</h2>
+      </div>
+      <ul class="capability-list">
+        
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>
+          <div><h3>Passwordless sign-in</h3><p>Use WebAuthn passkeys or sign in with a provider your operator has configured.</p></div>
+        </li>
+        
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>
+          <div><h3>Explicit access control</h3><p>Set who can sign in to each application and what permissions its clients can request.</p></div>
+        </li>
+        
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>
+          <div><h3>Own your infrastructure</h3><p>Host the console, identity core, and Genesis admission service on infrastructure you control.</p></div>
+        </li>
+        
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>
+          <div><h3>Built on open standards</h3><p>Connect existing clients with OAuth 2.0 and OpenID Connect, including discovery and Authorization Code with PKCE.</p></div>
+        </li>
+        
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <div><h3>Private by default</h3><p>Public profiles and avatars are off by default. People can review and revoke the access they grant to apps.</p></div>
+        </li>
+        
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+          <div><h3>Permissively licensed</h3><p>Inspect, adapt, and deploy Permesi under the BSD 3-Clause license.</p></div>
+        </li>
+        
+      </ul>
+    </section>
+    <section class="landing-section product-showcase" aria-labelledby="product-heading">
+  <div class="section-heading"><h2 id="product-heading">Meet Permesi.</h2></div>
+  <div class="product-experiences" data-tabs>
+    <div class="tab-strip" role="tablist" aria-label="Product experiences">
+      
+      <button type="button" role="tab" id="product-tab-sign-in" aria-controls="product-panel-sign-in" aria-selected="true">
+        <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>Authentication
+      </button>
+      
+      <button type="button" role="tab" id="product-tab-applications" aria-controls="product-panel-applications" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>Application management
+      </button>
+      
+      <button type="button" role="tab" id="product-tab-account" aria-controls="product-panel-account" aria-selected="false" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg>Personal identity
+      </button>
+      
+    </div>
+    
+    <div class="product-panel" role="tabpanel" id="product-panel-sign-in" aria-labelledby="product-tab-sign-in" tabindex="0">
+      <div class="experience-copy">
+        <h3>Give people a familiar way to sign in.</h3>
+        <p>Use a passkey or a configured provider such as Google, GitHub, or an OpenID Connect server. Password sign-in is also available.</p>
+        <a href="/docs/sign-in-providers/">Configure sign-in providers</a>
+      </div>
+      <figure class="experience-image">
+        
+        <picture class="product-preview preview-light">
+          <source media="(max-width: 560px)" srcset="/product/sign-in-narrow-light.webp" width="390" height="650">
+          <img src="/product/sign-in-wide-light.webp" alt="Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google." width="940" height="620" loading="lazy" decoding="async">
+        </picture>
+        
+        <picture class="product-preview preview-dark">
+          <source media="(max-width: 560px)" srcset="/product/sign-in-narrow-dark.webp" width="390" height="650">
+          <img src="/product/sign-in-wide-dark.webp" alt="Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google." width="940" height="620" loading="lazy" decoding="async">
+        </picture>
+        
+        <figcaption>Permesi console with example data.</figcaption>
+      </figure>
+    </div>
+    
+    <div class="product-panel" role="tabpanel" id="product-panel-applications" aria-labelledby="product-tab-applications" tabindex="0" hidden>
+      <div class="experience-copy">
+        <h3>Decide who can use each app.</h3>
+        <p>Platform operators register OAuth clients, set callback URLs and scopes, and choose whether an app is open to everyone or only to people they assign.</p>
+        <a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
+      </div>
+      <figure class="experience-image">
+        
+        <picture class="product-preview preview-light">
+          <source media="(max-width: 560px)" srcset="/product/applications-narrow-light.webp" width="390" height="650">
+          <img src="/product/applications-wide-light.webp" alt="Permesi application overview with tabs for access, clients, and scopes." width="940" height="620" loading="lazy" decoding="async">
+        </picture>
+        
+        <picture class="product-preview preview-dark">
+          <source media="(max-width: 560px)" srcset="/product/applications-narrow-dark.webp" width="390" height="650">
+          <img src="/product/applications-wide-dark.webp" alt="Permesi application overview with tabs for access, clients, and scopes." width="940" height="620" loading="lazy" decoding="async">
+        </picture>
+        
+        <figcaption>Permesi console with example data.</figcaption>
+      </figure>
+    </div>
+    
+    <div class="product-panel" role="tabpanel" id="product-panel-account" aria-labelledby="product-tab-account" tabindex="0" hidden>
+      <div class="experience-copy">
+        <h3>Make granted access visible.</h3>
+        <p>People can manage their account and passkeys, see what each connected app can access, and revoke access from the same account.</p>
+        <a href="https://permesi.dev/account/apps">Open Connected apps</a>
+      </div>
+      <figure class="experience-image">
+        
+        <picture class="product-preview preview-light">
+          <source media="(max-width: 560px)" srcset="/product/account-narrow-light.webp" width="390" height="650">
+          <img src="/product/account-wide-light.webp" alt="Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button." width="940" height="620" loading="lazy" decoding="async">
+        </picture>
+        
+        <picture class="product-preview preview-dark">
+          <source media="(max-width: 560px)" srcset="/product/account-narrow-dark.webp" width="390" height="650">
+          <img src="/product/account-wide-dark.webp" alt="Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button." width="940" height="620" loading="lazy" decoding="async">
+        </picture>
+        
+        <figcaption>Permesi console with example data.</figcaption>
+      </figure>
+    </div>
+    
+  </div>
 </section>
-    <section id="architecture" aria-labelledby="arch-heading">
-      <div class="arch-intro">
-        <h2 id="arch-heading">From sign-in to the identity core</h2>
-        <p>Follow an OpenID Connect sign-in step by step, then see how Genesis handles admission and how the services scale.</p>
+
+    <section id="architecture" class="landing-section" aria-labelledby="arch-heading">
+      <div class="section-heading">
+        <h2 id="arch-heading">See how Permesi works.</h2>
+        <p>Follow a sign-in from browser to app, then trace avatar delivery, edge admission, and how Genesis and Permesi scale.</p>
       </div>
       <section class="demo" aria-label="Guided architecture demonstration">
-  <div class="views" role="group" aria-label="Choose a walkthrough">
-  <button data-view="0" aria-pressed="true">OAuth &amp; OpenID Connect</button><button data-view="1" aria-pressed="false">Universal avatars &amp; S3</button><button data-view="2" aria-pressed="false">Edge admission</button><button data-view="3" aria-pressed="false">Architecture &amp; scaling</button>
+  <div class="views tab-strip" role="group" aria-label="Choose a walkthrough">
+  <button type="button" data-view="0" aria-controls="walk-0" aria-pressed="true">OAuth &amp; OpenID Connect</button><button type="button" data-view="1" aria-controls="walk-1" aria-pressed="false">Universal avatars &amp; S3</button><button type="button" data-view="2" aria-controls="walk-2" aria-pressed="false">Edge admission</button><button type="button" data-view="3" aria-controls="walk-3" aria-pressed="false">Architecture &amp; scaling</button>
   </div>
   
-  <section class="walk" aria-label="OAuth &amp; OpenID Connect" >
+  <section id="walk-0" class="walk" aria-label="OAuth &amp; OpenID Connect" >
     <div class="control-bar">
       <div class="step-status" role="status"><span data-number>01 / 8</span><strong data-title>Discover the issuer</strong></div>
       <div class="controls" role="group" aria-label="Playback">
-        <button data-prev aria-label="Previous step" aria-disabled="true">← <span>Previous</span></button>
-        <button data-play>Play</button>
-        <button data-next aria-label="Next step"><span>Next</span> →</button>
+        <button type="button" data-prev aria-label="Previous step" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="control-label">Previous</span></button>
+        <button type="button" data-play><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Play</span></button>
+        <button type="button" data-next aria-label="Next step"><span class="control-label">Next</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
     <div class="stage-layout"><div class="sequence" style="--lanes:3">
       <div class="actors"><div class="axis-label">Participants</div>
         
-        <button class="actor app" data-actor="app" aria-label="Show an exchange involving Client app">
-          <svg aria-hidden="true"><use href="#i-app"/></svg><strong>Client app</strong><small>Third-party site</small>
+        <button type="button" class="actor app" data-actor="app" aria-label="Show an exchange involving Client app">
+          <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg><strong>Client app</strong><small>Third-party site</small>
           
         </button>
-        <button class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
-          <svg aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
+        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+          <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
         </button>
-        <button class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
-          <svg aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
+        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button class="exchange" data-from="app" data-to="permesi" aria-label="Step 1. Client app to Permesi. Issuer metadata">
+        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 1. Client app to Permesi. Issuer metadata" aria-current="step">
           <span class="row-label"><small>1</small>Issuer metadata</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Client app → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="browser" data-to="permesi" aria-label="Step 2. Browser to Permesi. Authorize with PKCE">
+        <button type="button" class="exchange" data-from="browser" data-to="permesi" aria-label="Step 2. Browser to Permesi. Authorize with PKCE">
           <span class="row-label"><small>2</small>Authorize with PKCE</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Browser → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="browser" data-to="permesi" aria-label="Step 3. Browser to Permesi. Consent decision">
+        <button type="button" class="exchange" data-from="browser" data-to="permesi" aria-label="Step 3. Browser to Permesi. Consent decision">
           <span class="row-label"><small>3</small>Consent decision</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Browser → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Callback redirect">
+        <button type="button" class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Callback redirect">
           <span class="row-label"><small>4</small>Callback redirect</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → Browser</span>
         </button>
         
-        <button class="exchange" data-from="browser" data-to="app" aria-label="Step 5. Browser to Client app. Code and state">
+        <button type="button" class="exchange" data-from="browser" data-to="app" aria-label="Step 5. Browser to Client app. Code and state">
           <span class="row-label"><small>5</small>Code and state</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Browser → Client app</span>
         </button>
         
-        <button class="exchange" data-from="app" data-to="permesi" aria-label="Step 6. Client app to Permesi. Code + verifier">
+        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 6. Client app to Permesi. Code + verifier">
           <span class="row-label"><small>6</small>Code + verifier</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Client app → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="app" aria-label="Step 7. Permesi to Client app. ID and access tokens">
+        <button type="button" class="exchange" data-from="permesi" data-to="app" aria-label="Step 7. Permesi to Client app. ID and access tokens">
           <span class="row-label"><small>7</small>ID and access tokens</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → Client app</span>
         </button>
         
-        <button class="exchange" data-from="app" data-to="permesi" aria-label="Step 8. Client app to Permesi. Optional refresh">
+        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 8. Client app to Permesi. Optional refresh">
           <span class="row-label"><small>8</small>Optional refresh</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Client app → Permesi</span>
@@ -231,7 +377,7 @@
     </div>
     <div class="inspector">
       <article data-heading="Discover the issuer"  >
-        <p class="direction">Client app → Permesi</p>
+        <p class="direction"><span>Client app</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Issuer metadata</h3><p>A confidential client such as the Better Auth example reads Permesi’s discovery document to find the authorization, token, and signing-key endpoints.</p>
         <details>
           <summary>Technical details</summary>
@@ -241,7 +387,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Open the authorization request"  hidden>
-        <p class="direction">Browser → Permesi</p>
+        <p class="direction"><span>Browser</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Authorize with PKCE</h3><p>The app sends the browser to Permesi. Permesi checks the client, exact callback URL, scopes, and S256 challenge, then saves the request across login.</p>
         <details>
           <summary>Technical details</summary>
@@ -251,7 +397,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Sign in and approve access"  hidden>
-        <p class="direction">Browser → Permesi</p>
+        <p class="direction"><span>Browser</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Consent decision</h3><p>Permesi resumes the request after sign-in and asks for consent when needed. You can later revoke the grant under Connected apps.</p>
         <details>
           <summary>Technical details</summary>
@@ -260,7 +406,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Redirect with a one-time code"  hidden>
-        <p class="direction">Permesi → Browser</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Browser</span></p>
         <h3>Callback redirect</h3><p>Permesi sends the browser back to the registered app callback. The browser carries a one-time authorization code and the state used to correlate the request.</p>
         <details>
           <summary>Technical details</summary>
@@ -271,7 +417,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Deliver the callback"  hidden>
-        <p class="direction">Browser → Client app</p>
+        <p class="direction"><span>Browser</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Client app</span></p>
         <h3>Code and state</h3><p>Your browser follows the redirect to the app. The app matches the returned state to the sign-in it started before it sends the code to Permesi.</p>
         <details>
           <summary>Technical details</summary>
@@ -281,7 +427,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Exchange the code on the server"  hidden>
-        <p class="direction">Client app → Permesi</p>
+        <p class="direction"><span>Client app</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Code + verifier</h3><p>The app server authenticates to Permesi and sends the code and original verifier. Permesi checks the binding and consumes the code once.</p>
         <details>
           <summary>Technical details</summary>
@@ -293,7 +439,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Verify identity and use access"  hidden>
-        <p class="direction">Permesi → Client app</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Client app</span></p>
         <h3>ID and access tokens</h3><p>The app verifies the ID token for this sign-in. It can use the separate access token to request approved profile information and then create its own app session.</p>
         <details>
           <summary>Technical details</summary>
@@ -302,7 +448,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Renew or end offline access"  hidden>
-        <p class="direction">Client app → Permesi</p>
+        <p class="direction"><span>Client app</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Optional refresh</h3><p>An app granted offline access can rotate its refresh token. It can also revoke the refresh-token family when continued access is no longer needed.</p>
         <details>
           <summary>Technical details</summary>
@@ -313,61 +459,61 @@
       </article>
     </div></div>
   </section>
-  <section class="walk" aria-label="Universal avatars &amp; S3" hidden>
+  <section id="walk-1" class="walk" aria-label="Universal avatars &amp; S3" hidden>
     <div class="control-bar">
       <div class="step-status" role="status"><span data-number>01 / 4</span><strong data-title>Embed without API keys</strong></div>
       <div class="controls" role="group" aria-label="Playback">
-        <button data-prev aria-label="Previous step" aria-disabled="true">← <span>Previous</span></button>
-        <button data-play>Play</button>
-        <button data-next aria-label="Next step"><span>Next</span> →</button>
+        <button type="button" data-prev aria-label="Previous step" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="control-label">Previous</span></button>
+        <button type="button" data-play><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Play</span></button>
+        <button type="button" data-next aria-label="Next step"><span class="control-label">Next</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
     <div class="stage-layout"><div class="sequence" style="--lanes:5">
       <div class="actors"><div class="axis-label">Participants</div>
         
-        <button class="actor app" data-actor="app" aria-label="Show an exchange involving Client app">
-          <svg aria-hidden="true"><use href="#i-app"/></svg><strong>Client app</strong><small>Third-party site</small>
+        <button type="button" class="actor app" data-actor="app" aria-label="Show an exchange involving Client app">
+          <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg><strong>Client app</strong><small>Third-party site</small>
           
         </button>
-        <button class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
-          <svg aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
+        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           
         </button>
-        <button class="actor postgres" data-actor="postgres" aria-label="Show an exchange involving PostgreSQL">
-          <svg aria-hidden="true"><use href="#i-postgres"/></svg><strong>PostgreSQL</strong><small>Metadata &amp; state</small>
+        <button type="button" class="actor postgres" data-actor="postgres" aria-label="Show an exchange involving PostgreSQL">
+          <svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg><strong>PostgreSQL</strong><small>Metadata &amp; state</small>
           
         </button>
-        <button class="actor storage" data-actor="storage" aria-label="Show an exchange involving S3 / RustFS">
-          <svg aria-hidden="true"><use href="#i-storage"/></svg><strong>S3 / RustFS</strong><small>Avatar binaries</small>
+        <button type="button" class="actor storage" data-actor="storage" aria-label="Show an exchange involving S3 / RustFS">
+          <svg class="icon" aria-hidden="true"><use href="#i-storage"/></svg><strong>S3 / RustFS</strong><small>Avatar binaries</small>
           
         </button>
-        <button class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
-          <svg aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
+        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+          <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button class="exchange" data-from="app" data-to="permesi" aria-label="Step 1. Client app to Permesi. Request public avatar">
+        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 1. Client app to Permesi. Request public avatar" aria-current="step">
           <span class="row-label"><small>1</small>Request public avatar</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Client app → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="postgres" aria-label="Step 2. Permesi to PostgreSQL. Check visibility &amp; prefix">
+        <button type="button" class="exchange" data-from="permesi" data-to="postgres" aria-label="Step 2. Permesi to PostgreSQL. Check visibility &amp; prefix">
           <span class="row-label"><small>2</small>Check visibility &amp; prefix</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → PostgreSQL</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="storage" aria-label="Step 3. Permesi to S3 / RustFS. Signed GetObject">
+        <button type="button" class="exchange" data-from="permesi" data-to="storage" aria-label="Step 3. Permesi to S3 / RustFS. Signed GetObject">
           <span class="row-label"><small>3</small>Signed GetObject</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → S3 / RustFS</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Cacheable WebP response">
+        <button type="button" class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Cacheable WebP response">
           <span class="row-label"><small>4</small>Cacheable WebP response</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → Browser</span>
@@ -376,7 +522,7 @@
     </div>
     <div class="inspector">
       <article data-heading="Embed without API keys"  >
-        <p class="direction">Client app → Permesi</p>
+        <p class="direction"><span>Client app</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Request public avatar</h3><p>A website embeds a published avatar using a stable public ID. An ordinary image tag is enough.</p>
         <details>
           <summary>Technical details</summary>
@@ -387,7 +533,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Enforce privacy and ETags"  hidden>
-        <p class="direction">Permesi → PostgreSQL</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>PostgreSQL</span></p>
         <h3>Check visibility &amp; prefix</h3><p>Permesi checks that avatar_public is enabled, reads the active versioned S3 prefix and SHA-256 ETag, and short-circuits conditional 304 requests before touching object storage.</p>
         <details>
           <summary>Technical details</summary>
@@ -396,7 +542,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Fetch from private S3 via s3m-core"  hidden>
-        <p class="direction">Permesi → S3 / RustFS</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>S3 / RustFS</span></p>
         <h3>Signed GetObject</h3><p>Permesi fetches the requested WebP variant from a private S3-compatible bucket using s3m-core.</p>
         <details>
           <summary>Technical details</summary>
@@ -405,7 +551,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Deliver with CDN-friendly headers"  hidden>
-        <p class="direction">Permesi → Browser</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Browser</span></p>
         <h3>Cacheable WebP response</h3><p>Permesi returns a WebP without image metadata. After you turn off visibility, browsers and shared caches may display the previous image until it expires.</p>
         <details>
           <summary>Technical details</summary>
@@ -418,53 +564,53 @@
       </article>
     </div></div>
   </section>
-  <section class="walk" aria-label="Edge admission" hidden>
+  <section id="walk-2" class="walk" aria-label="Edge admission" hidden>
     <div class="control-bar">
       <div class="step-status" role="status"><span data-number>01 / 4</span><strong data-title>Ask for admission</strong></div>
       <div class="controls" role="group" aria-label="Playback">
-        <button data-prev aria-label="Previous step" aria-disabled="true">← <span>Previous</span></button>
-        <button data-play>Play</button>
-        <button data-next aria-label="Next step"><span>Next</span> →</button>
+        <button type="button" data-prev aria-label="Previous step" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="control-label">Previous</span></button>
+        <button type="button" data-play><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Play</span></button>
+        <button type="button" data-next aria-label="Next step"><span class="control-label">Next</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
     <div class="stage-layout"><div class="sequence" style="--lanes:3">
       <div class="actors"><div class="axis-label">Participants</div>
         
-        <button class="actor genesis" data-actor="genesis" aria-label="Show an exchange involving Genesis">
-          <svg aria-hidden="true"><use href="#i-genesis"/></svg><strong>Genesis</strong><small>Edge admission</small>
+        <button type="button" class="actor genesis" data-actor="genesis" aria-label="Show an exchange involving Genesis">
+          <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg><strong>Genesis</strong><small>Edge admission</small>
           
         </button>
-        <button class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
-          <svg aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
+        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+          <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
         </button>
-        <button class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
-          <svg aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
+        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button class="exchange" data-from="browser" data-to="genesis" aria-label="Step 1. Browser to Genesis. Request a pass">
+        <button type="button" class="exchange" data-from="browser" data-to="genesis" aria-label="Step 1. Browser to Genesis. Request a pass" aria-current="step">
           <span class="row-label"><small>1</small>Request a pass</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Browser → Genesis</span>
         </button>
         
-        <button class="exchange" data-from="genesis" data-to="browser" aria-label="Step 2. Genesis to Browser. Signed admission pass">
+        <button type="button" class="exchange" data-from="genesis" data-to="browser" aria-label="Step 2. Genesis to Browser. Signed admission pass">
           <span class="row-label"><small>2</small>Signed admission pass</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Genesis → Browser</span>
         </button>
         
-        <button class="exchange" data-from="browser" data-to="permesi" aria-label="Step 3. Browser to Permesi. Pass + login request">
+        <button type="button" class="exchange" data-from="browser" data-to="permesi" aria-label="Step 3. Browser to Permesi. Pass + login request">
           <span class="row-label"><small>3</small>Pass + login request</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Browser → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Password challenge">
+        <button type="button" class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Password challenge">
           <span class="row-label"><small>4</small>Password challenge</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → Browser</span>
@@ -473,7 +619,7 @@
     </div>
     <div class="inspector">
       <article data-heading="Ask for admission"  >
-        <p class="direction">Browser → Genesis</p>
+        <p class="direction"><span>Browser</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Genesis</span></p>
         <h3>Request a pass</h3><p>Before starting password sign-in, the web app asks Genesis for a pass. This short-lived admission credential lets the browser submit a protected request.</p>
         <details>
           <summary>Technical details</summary>
@@ -483,7 +629,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Return the signed pass"  hidden>
-        <p class="direction">Genesis → Browser</p>
+        <p class="direction"><span>Genesis</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Browser</span></p>
         <h3>Signed admission pass</h3><p>Genesis sends the pass back to the browser. At this point the user still needs to prove who they are.</p>
         <details>
           <summary>Technical details</summary>
@@ -493,7 +639,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Start a separate login request"  hidden>
-        <p class="direction">Browser → Permesi</p>
+        <p class="direction"><span>Browser</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Pass + login request</h3><p>The browser contacts Permesi directly with the pass and the first OPAQUE password message. Genesis has finished its part in this request.</p>
         <details>
           <summary>Technical details</summary>
@@ -504,7 +650,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Check admission and begin sign-in"  hidden>
-        <p class="direction">Permesi → Browser</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Browser</span></p>
         <h3>Password challenge</h3><p>Permesi checks the pass against its fresh local key snapshot, saves the pending exchange, and returns a password challenge. The browser still has to finish the proof.</p>
         <details>
           <summary>Technical details</summary>
@@ -515,71 +661,71 @@
       </article>
     </div></div>
   </section>
-  <section class="walk" aria-label="Architecture &amp; scaling" hidden>
+  <section id="walk-3" class="walk" aria-label="Architecture &amp; scaling" hidden>
     <div class="control-bar">
       <div class="step-status" role="status"><span data-number>01 / 5</span><strong data-title>Route to the requested service</strong></div>
       <div class="controls" role="group" aria-label="Playback">
-        <button data-prev aria-label="Previous step" aria-disabled="true">← <span>Previous</span></button>
-        <button data-play>Play</button>
-        <button data-next aria-label="Next step"><span>Next</span> →</button>
+        <button type="button" data-prev aria-label="Previous step" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="control-label">Previous</span></button>
+        <button type="button" data-play><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Play</span></button>
+        <button type="button" data-next aria-label="Next step"><span class="control-label">Next</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
     <div class="stage-layout"><div class="sequence" style="--lanes:6">
       <div class="actors"><div class="axis-label deployment">Example deployment</div>
         
-        <button class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
-          <svg aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
+        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+          <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
         </button>
-        <button class="actor ingress" data-actor="ingress" aria-label="Show an exchange involving Ingress">
-          <svg aria-hidden="true"><use href="#i-ingress"/></svg><strong>Ingress</strong><small>HTTPS routing</small>
+        <button type="button" class="actor ingress" data-actor="ingress" aria-label="Show an exchange involving Ingress">
+          <svg class="icon" aria-hidden="true"><use href="#i-ingress"/></svg><strong>Ingress</strong><small>HTTPS routing</small>
           
         </button>
-        <button class="actor genesis" data-actor="genesis" aria-label="Show an exchange involving Genesis">
-          <svg aria-hidden="true"><use href="#i-genesis"/></svg><strong>Genesis</strong><small>Edge admission</small>
+        <button type="button" class="actor genesis" data-actor="genesis" aria-label="Show an exchange involving Genesis">
+          <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg><strong>Genesis</strong><small>Edge admission</small>
           <span class="replicas"></span>
         </button>
-        <button class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
-          <svg aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
+        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+          <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           <span class="replicas"></span>
         </button>
-        <button class="actor postgres" data-actor="postgres" aria-label="Show an exchange involving PostgreSQL">
-          <svg aria-hidden="true"><use href="#i-postgres"/></svg><strong>PostgreSQL</strong><small>Metadata &amp; state</small>
+        <button type="button" class="actor postgres" data-actor="postgres" aria-label="Show an exchange involving PostgreSQL">
+          <svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg><strong>PostgreSQL</strong><small>Metadata &amp; state</small>
           
         </button>
-        <button class="actor openbao" data-actor="openbao" aria-label="Show an exchange involving OpenBao">
-          <svg aria-hidden="true"><use href="#i-openbao"/></svg><strong>OpenBao</strong><small>Key custody</small>
+        <button type="button" class="actor openbao" data-actor="openbao" aria-label="Show an exchange involving OpenBao">
+          <svg class="icon" aria-hidden="true"><use href="#i-openbao"/></svg><strong>OpenBao</strong><small>Key custody</small>
           
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button class="exchange" data-from="browser" data-to="ingress" aria-label="Step 1. Browser to Ingress. Public HTTPS request">
+        <button type="button" class="exchange" data-from="browser" data-to="ingress" aria-label="Step 1. Browser to Ingress. Public HTTPS request" aria-current="step">
           <span class="row-label"><small>1</small>Public HTTPS request</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Browser → Ingress</span>
         </button>
         
-        <button class="exchange" data-from="ingress" data-to="genesis" aria-label="Step 2. Ingress to Genesis. Admission traffic">
+        <button type="button" class="exchange" data-from="ingress" data-to="genesis" aria-label="Step 2. Ingress to Genesis. Admission traffic">
           <span class="row-label"><small>2</small>Admission traffic</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Ingress → Genesis</span>
         </button>
         
-        <button class="exchange" data-from="ingress" data-to="permesi" aria-label="Step 3. Ingress to Permesi. Identity traffic">
+        <button type="button" class="exchange" data-from="ingress" data-to="permesi" aria-label="Step 3. Ingress to Permesi. Identity traffic">
           <span class="row-label"><small>3</small>Identity traffic</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Ingress → Permesi</span>
         </button>
         
-        <button class="exchange" data-from="permesi" data-to="postgres" aria-label="Step 4. Permesi to PostgreSQL. Consume saved exchange">
+        <button type="button" class="exchange" data-from="permesi" data-to="postgres" aria-label="Step 4. Permesi to PostgreSQL. Consume saved exchange">
           <span class="row-label"><small>4</small>Consume saved exchange</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">Permesi → PostgreSQL</span>
         </button>
         
-        <button class="exchange" data-from="openbao" data-to="permesi" aria-label="Step 5. OpenBao to Permesi. Approved key snapshot">
+        <button type="button" class="exchange" data-from="openbao" data-to="permesi" aria-label="Step 5. OpenBao to Permesi. Approved key snapshot">
           <span class="row-label"><small>5</small>Approved key snapshot</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
           <span class="mobile-route">OpenBao → Permesi</span>
@@ -588,7 +734,7 @@
     </div>
     <div class="inspector">
       <article data-heading="Route to the requested service" data-counts="1 1" >
-        <p class="direction">Browser → Ingress</p>
+        <p class="direction"><span>Browser</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Ingress</span></p>
         <h3>Public HTTPS request</h3><p>Both APIs have public entry points. In the local stack, HAProxy routes by hostname and path to the web app, Genesis, or Permesi.</p>
         <details>
           <summary>Technical details</summary>
@@ -597,7 +743,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Add admission replicas" data-counts="3 1" hidden>
-        <p class="direction">Ingress → Genesis</p>
+        <p class="direction"><span>Ingress</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Genesis</span></p>
         <h3>Admission traffic</h3><p>This example adds two Genesis replicas while leaving Permesi at one. Requests for admission can reach any replica in the Genesis pool.</p>
         <details>
           <summary>Technical details</summary>
@@ -606,7 +752,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Grow the identity pool separately" data-counts="3 2" hidden>
-        <p class="direction">Ingress → Permesi</p>
+        <p class="direction"><span>Ingress</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Identity traffic</h3><p>Now add a second Permesi replica. The Genesis pool stays at three. Login, session, OAuth, and public identity traffic scale independently.</p>
         <details>
           <summary>Technical details</summary>
@@ -615,7 +761,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Continue a login on another replica" data-counts="3 2" hidden>
-        <p class="direction">Permesi → PostgreSQL</p>
+        <p class="direction"><span>Permesi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>PostgreSQL</span></p>
         <h3>Consume saved exchange</h3><p>One Permesi replica can start a password or passkey exchange and another can finish it. Both use the same durable exchange record.</p>
         <details>
           <summary>Technical details</summary>
@@ -624,7 +770,7 @@
           <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
         </details>
       </article><article data-heading="Refresh core-approved keys" data-counts="3 2" hidden>
-        <p class="direction">OpenBao → Permesi</p>
+        <p class="direction"><span>OpenBao</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="visually-hidden">to</span><span>Permesi</span></p>
         <h3>Approved key snapshot</h3><p>A background reader on each Permesi replica loads approved admission keys from core-controlled OpenBao. The request handler verifies each pass locally.</p>
         <details>
           <summary>Technical details</summary>
@@ -639,78 +785,64 @@
 </section>
 
     </section>
-    <section id="identity" class="identity-showcase" aria-labelledby="identity-showcase-heading">
-  <div class="identity-header">
-    <div>
-      <h2 id="identity-showcase-heading">Public profiles and avatars</h2>
-    </div>
-    <p class="identity-lead">Choose what to publish on your profile or let other sites display your avatar on its own. An avatar can be embedded with an ordinary <code>&lt;img&gt;</code> tag.</p>
+    <section id="identity" class="landing-section identity-showcase" aria-labelledby="identity-showcase-heading">
+  <div class="section-heading">
+    <h2 id="identity-showcase-heading">One identity. Across your apps.</h2>
+    <p>A portable profile, a consistent avatar, and control over what you share.</p>
   </div>
 
-  <div class="identity-grid">
-    <div class="identity-card-wrap">
-      <div class="identity-card" aria-label="Example Permesi public profile card">
-        <div class="identity-card-top">
-          <div class="identity-avatar" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
-              <rect width="64" height="64" rx="32" fill="#111827"/>
-              <circle cx="32" cy="24" r="10" fill="#e2e8f0"/>
-              <path d="M14 54c3-11 10-16 18-16s15 5 18 16" fill="#94a3b8"/>
-            </svg>
-          </div>
-          <div class="identity-meta">
-            <strong>Alice Example</strong>
-            <span class="identity-handle">@alice</span>
-            <span class="identity-role">Software engineer</span>
-          </div>
-        </div>
-        <p class="identity-bio">Short optional bio shown only when you choose to publish it.</p>
-        <div class="identity-tags" aria-label="Example published links">
-          <span class="identity-pill">Remote</span>
-          <span class="identity-pill">GitHub</span>
-          <span class="identity-pill">alice.example</span>
-        </div>
-        <div class="identity-card-foot">
-          <span class="identity-brand">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-              <path d="M2 20h3"/>
-              <path d="M13 20h9"/>
-              <path d="M10 12v.01"/>
-              <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-            </svg>
-            permesi.com/alice
-          </span>
-          <span class="identity-badge">Explicitly published</span>
-        </div>
+  <figure class="identity-sharing">
+    <div class="identity-card">
+      <div class="identity-card-top">
+        <svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg>
+        <div><strong>Alice Example</strong><p>Software engineer</p></div>
       </div>
-
-      <ul class="identity-guarantees">
-        <li><strong>Private by default.</strong> Email addresses, sign-in methods, connected apps, and internal user IDs are never published.</li>
-        <li><strong>Stable avatar URLs.</strong> Avatar lookups use an opaque <code>public_id</code> that survives username changes.</li>
+      <div class="identity-card-foot">
+        <span><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>permesi.com/alice</span>
+        <span>Published profile</span>
+      </div>
+    </div>
+    <div class="identity-reuse">
+      <h3>The same public avatar in three places</h3>
+      <ul>
+        
+        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Team directory</span></li>
+        
+        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Issue tracker</span></li>
+        
+        <li><svg class="identity-avatar" aria-hidden="true"><use href="#i-profile-avatar"/></svg><span>Community forum</span></li>
+        
       </ul>
     </div>
+  </figure>
 
-    <div class="snippet-box" data-snippet-tabs>
-      <div class="snippet-tabs" role="tablist" aria-label="Developer integration examples">
-        <button type="button" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="true" data-tab="0">Universal avatar</button>
-        <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1" data-tab="1">Profile JSON</button>
-        <button type="button" role="tab" id="tab-oidc" aria-controls="panel-oidc" aria-selected="false" tabindex="-1" data-tab="2">Sign in with Permesi</button>
+  <ul class="identity-guarantees">
+    <li><strong>Publish by choice.</strong> Choose which profile details to publish, share an avatar on its own, or keep both private.</li>
+    <li><strong>Embed with a stable public ID.</strong> Your avatar URL survives username changes. Sites can use an image tag with no API key or email hash.</li>
+  </ul>
+
+  <details class="identity-integrations">
+    <summary>Explore integration examples</summary>
+    <div class="snippet-box" data-tabs>
+      <div class="tab-strip" role="tablist" aria-label="Developer integration examples">
+        <button type="button" role="tab" id="tab-avatar" aria-controls="panel-avatar" aria-selected="true">Universal avatar</button>
+        <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1">Profile JSON</button>
+        <button type="button" role="tab" id="tab-oidc" aria-controls="panel-oidc" aria-selected="false" tabindex="-1">Sign in with Permesi</button>
       </div>
 
-      <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar" data-panel="0">
-        <p class="snippet-caption">Embed a published avatar without authentication or API keys. Permesi serves WebP variants at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
+      <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar">
+        <p>Permesi serves published avatars as WebP at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
         <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="html"><code ><span class="giallo-l"><span>&lt;</span><span style="color: light-dark(#22863A, #85E89D);">img</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  src</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  alt</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Alice Example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  width</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  height</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
 <span class="giallo-l"><span>/&gt;</span></span></code></pre>
-        <p class="snippet-note"><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the avatar &amp; public identity guide ↗</a></p>
+        <p><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the avatar and public identity guide</a></p>
       </div>
 
-      <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" data-panel="1" hidden>
-        <p class="snippet-caption">Consume only explicitly published attributes via JSON or <code>/vcard</code> without OAuth client registration. Internal IDs, emails, and OIDC subjects are never serialized.</p>
+      <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" hidden>
+        <p>Read explicitly published attributes via JSON or <code>/vcard</code> without registering an OAuth client.</p>
         <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://permesi.com/alice/profile.json</span></span></code></pre><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="json"><code ><span class="giallo-l"><span>{</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">version</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">1</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">public_id</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">0195c7a0-0000-4000-8000-000000000001</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
@@ -721,26 +853,41 @@
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">avatar_url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">links</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span> [</span><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">label</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Website</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://alice.example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>]</span></span>
 <span class="giallo-l"><span>}</span></span></code></pre>
-        <p class="snippet-note"><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">View the full response schema ↗</a></p>
+        <p><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">View the full response schema</a></p>
       </div>
 
-      <div class="snippet-panel" role="tabpanel" id="panel-oidc" aria-labelledby="tab-oidc" data-panel="2" hidden>
-        <p class="snippet-caption">Connect an app using OpenID Connect with Authorization Code and S256 PKCE. A platform operator registers the client.</p>
+      <div class="snippet-panel" role="tabpanel" id="panel-oidc" aria-labelledby="tab-oidc" hidden>
+        <p>Connect an app using OpenID Connect with Authorization Code and S256 PKCE. A platform operator registers the client.</p>
         <div class="signin-preview" aria-label="Example Sign in with Permesi button">
-          <span class="signin-btn-sample">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-door"/></svg>
-            Sign in with Permesi
-          </span>
-          <span class="signin-meta">Standard OIDC discovery · S256 PKCE · Passkeys &amp; MFA</span>
+          <span class="signin-btn-sample"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>Sign in with Permesi</span>
         </div>
         <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Standard OpenID Connect discovery</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://auth.permesi.com/.well-known/openid-configuration</span></span></code></pre>
-        <p class="snippet-note"><a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app ↗</a></p>
+        <p><a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a></p>
       </div>
     </div>
-  </div>
+  </details>
 </section>
 
+    <section id="developers" class="landing-section deployment" aria-labelledby="deploy-heading">
+      <div class="section-heading">
+        <h2 id="deploy-heading">Run it on your infrastructure.</h2>
+        <p>Evaluate the full stack locally with Podman, then use the container or Helm deployment guides to host an instance you control.</p>
+        <a class="button" href="/start-here/">Run Permesi locally <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="deployment-details">
+        <p>After setting up the tools in the local guide, run the preflight and start the stack from your checkout.</p>
+        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">export</span><span> PERMESI_HTTPS_PORT</span><span style="color: light-dark(#D73A49, #F97583);">=</span><span style="color: light-dark(#005CC5, #79B8FF);">8443</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">mise</span><span style="color: light-dark(#032F62, #9ECBFF);"> exec</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-</span><span style="color: light-dark(#032F62, #9ECBFF);"> just</span><span style="color: light-dark(#032F62, #9ECBFF);"> doctor</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">mise</span><span style="color: light-dark(#032F62, #9ECBFF);"> exec</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-</span><span style="color: light-dark(#032F62, #9ECBFF);"> just</span><span style="color: light-dark(#032F62, #9ECBFF);"> start</span></span></code></pre>
+        <nav aria-label="Deployment resources">
+          <a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
+          <a href="https://github.com/permesi/permesi/blob/main/SETUP.md">Deployment guide</a>
+          <a href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md">Kubernetes with Helm</a>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Architecture reference</a>
+        </nav>
+      </div>
+    </section>
   </div>
   <section id="documentation" class="docs"><div class="shell docs-layout">
     <header><h2>Documentation</h2><p>Run an instance, connect your first app, and explore how Permesi works.</p></header>
@@ -751,8 +898,7 @@
       <a href="https://github.com/permesi/permesi/blob/main/docs/authentication-operations.md">Authentication</a>
       <a href="/docs/sign-in-providers/">Sign-in providers</a>
       <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Public profiles &amp; avatars</a>
-      <a href="https://github.com/permesi/permesi/blob/main/SETUP.md">Deploy &amp; operate</a>
-      <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Architecture &amp; security</a>
+      <a href="https://github.com/permesi/permesi/blob/main/docs/database-hardening.md">Database hardening</a>
       <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-scenarios.md">Test &amp; verify</a>
       <a href="https://permesi.github.io/permesi/">API reference</a>
       <a href="https://github.com/permesi/permesi/blob/main/CONTRIBUTING.md">Contribute</a>
@@ -763,20 +909,13 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="wordmark" href="/">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-          <path d="M2 20h3"/>
-          <path d="M13 20h9"/>
-          <path d="M10 12v.01"/>
-          <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-        </svg>Permesi
-      </a>
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
       <nav aria-label="Footer">
         <a href="/#identity">Public profiles</a>
         <a href="https://github.com/permesi/permesi">GitHub <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/permesi/permesi/blob/main/LICENSE">BSD 3-Clause</a>
         <a href="https://github.com/permesi/permesi/issues">Issues</a>
+        <a href="https://permesi.dev/signup">Create account</a>
       </nav>
     </div>
   </footer>
