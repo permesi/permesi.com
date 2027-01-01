@@ -8,7 +8,10 @@
   <header class="guide-header">
     {% if page.extra.eyebrow %}<p class="eyebrow">{{ page.extra.eyebrow }}</p>{% endif %}
     <h1 id="guide-title">{{ page.title }}</h1>
-    <p>{{ page.description }}</p>
+    <p class="guide-description">{{ page.description }}</p>
+    {% if page.extra.source_revision %}
+    <p class="guide-source"><a href="{{ config.extra.github }}/blob/{{ page.extra.source_revision }}/{{ page.extra.source_path }}">View source on GitHub</a> at <code>{{ page.extra.source_revision | truncate(length=8, end="") }}</code></p>
+    {% endif %}
   </header>
 
   {% if page.toc %}
@@ -17,7 +20,16 @@
       <p class="eyebrow">On this page</p>
       <ol>
         {% for heading in page.toc %}
-        <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+        <li>
+          <a href="#{{ heading.id }}">{{ heading.title }}</a>
+          {% if page.extra.source_revision and heading.children %}
+          <ol>
+            {% for subheading in heading.children %}
+            <li><a href="#{{ subheading.id }}">{{ subheading.title }}</a></li>
+            {% endfor %}
+          </ol>
+          {% endif %}
+        </li>
         {% endfor %}
       </ol>
     </nav>
@@ -26,9 +38,9 @@
 
   <article class="guide" aria-labelledby="guide-title">
     <div class="prose">{{ page.content | safe }}</div>
-    <footer class="guide-footer">
+    {% if not page.extra.source_revision %}<footer class="guide-footer">
       <a href="{{ config.extra.edit_base }}{{ page.relative_path }}">Edit this page <span aria-hidden="true">↗</span></a>
-    </footer>
+    </footer>{% endif %}
   </article>
 </main>
 {% endblock content %}

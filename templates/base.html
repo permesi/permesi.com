@@ -33,8 +33,6 @@
             <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
           </svg>Permesi
         </a>
-        <span class="header-dot" aria-hidden="true">·</span>
-        <span class="header-description">Your identity, everywhere</span>
       </div>
       <button class="theme-toggle" type="button" data-theme-toggle hidden>
         <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
@@ -74,13 +72,12 @@
         </svg>
       </button>
       <nav aria-label="Main">
-        <a href="/#identity">Public identity</a>
+        <a href="{{ config.extra.lab }}">OAuth lab <span aria-hidden="true">↗</span></a>
         <a href="/#architecture">Architecture</a>
         <a href="{{ guide_path }}"{% if page and page.relative_path == 'start-here.md' %} aria-current="page"{% endif %}>Get started</a>
         <a href="/#documentation">Docs</a>
-        <a href="{{ config.extra.github }}">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="{{ app_url }}/login">Log in</a>
-        <a href="{{ app_url }}/signup">Sign up</a>
+        <a href="{{ app_url }}/login">Sign in</a>
+        <a href="{{ app_url }}/signup">Create account</a>
       </nav>
     </div>
   </header>
@@ -99,9 +96,9 @@
         </svg>Permesi
       </a>
       <nav aria-label="Footer">
-        <a href="{{ config.extra.github }}/blob/sandbox/docs/public-identity.md">Public identity</a>
-        <a href="{{ config.extra.github }}/blob/sandbox/docs/README.md">Technical reference</a>
-        <a href="{{ config.extra.github }}/blob/sandbox/LICENSE">BSD 3-Clause</a>
+        <a href="/#identity">Public profiles</a>
+        <a href="{{ config.extra.github }}">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="{{ config.extra.github }}/blob/main/LICENSE">BSD 3-Clause</a>
         <a href="{{ config.extra.github }}/issues">Issues</a>
       </nav>
     </div>

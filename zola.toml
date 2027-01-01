@@ -1,11 +1,12 @@
 base_url = "https://www.permesi.com"
 title = "Permesi"
-description = "Open-source digital identity platform: optional public profiles, universal avatars without email hashing, passkeys, and an OpenID Connect identity provider."
+description = "Permesi is open-source identity and access management for your apps, with OpenID Connect, passkeys, and optional public profiles."
 default_language = "en"
 
 [extra]
 github = "https://github.com/permesi/permesi"
 app = "https://permesi.com"
+lab = "https://permesi.oauth.how/"
 edit_base = "https://github.com/permesi/permesi.com/edit/main/content/"
 
 [link_checker]
@@ -18,6 +19,8 @@ skip_prefixes = [
 ]
 # GitHub prefixes Markdown heading IDs with user-content- in the returned HTML.
 skip_anchor_prefixes = [
+    "https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/connect-your-first-app.md",
+    "https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/registration-security.md",
     "https://github.com/permesi/permesi/blob/sandbox/README.md",
     "https://github.com/permesi/permesi/blob/sandbox/SETUP.md",
     "https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md",

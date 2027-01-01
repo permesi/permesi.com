@@ -1,6 +1,6 @@
 +++
-title = "Your identity, everywhere."
-description = "Create a private-by-default digital identity and universal avatar without email-hash tracking—then sign in with passkeys or open the Developer Console on the same account to build OAuth 2.0 and OpenID Connect applications."
+title = "One door to your apps."
+description = "Give people one account for the apps you connect. Decide who can sign in to each app and let people review the access it requests."
 
 [extra.actors]
 browser = ["Browser", "User or console"]
@@ -13,81 +13,6 @@ storage = ["S3 / RustFS", "Avatar binaries"]
 openbao = ["OpenBao", "Key custody"]
 
 [[extra.views]]
-name = "Universal avatars & S3"
-actors = ["app", "permesi", "postgres", "storage", "browser"]
-doc = "docs/public-identity.md"
-branch = "sandbox"
-
-[[extra.views.steps]]
-title = "Embed without API keys"
-from = "app"
-to = "permesi"
-label = "Request public avatar"
-text = "Any website or app embeds a user’s avatar by public username or immutable public ID—no OAuth client, API key, or email hash required."
-detail = "GET /<username>/avatar?s=128\nGET /a/<public-id>?s=128\nSupported sizes are bounded to 64, 128, 256, and 512 px so arbitrary transforms cannot fragment CDN caches."
-
-[[extra.views.steps]]
-title = "Enforce privacy and ETags"
-from = "permesi"
-to = "postgres"
-label = "Check visibility & prefix"
-text = "Permesi checks that avatar_public is enabled, reads the active versioned S3 prefix and SHA-256 ETag, and short-circuits conditional 304 requests before touching object storage."
-detail = "PostgreSQL stores only metadata and versioned prefixes (avatars/<public_id>/<avatar_version>)—never image binaries.\nIf avatar_public is false, Permesi serves a deterministic fallback SVG or 404 (?d=404)."
-
-[[extra.views.steps]]
-title = "Fetch from private S3 via s3m-core"
-from = "permesi"
-to = "storage"
-label = "Signed GetObject"
-text = "Using s3m-core, Permesi fetches the pre-rendered PNG variant from a private S3-compatible bucket (AWS S3, RustFS, R2, etc.) and verifies PNG magic bytes and length."
-detail = "Bucket stays strictly private—public visibility is enforced by Permesi.\nAvatar traffic uses isolated concurrency budgets so an S3 outage never degrades sign-in, OAuth/OIDC, or account management."
-
-[[extra.views.steps]]
-title = "Deliver with CDN-friendly headers"
-from = "permesi"
-to = "browser"
-label = "Cached PNG response"
-text = "Permesi returns the sanitized PNG with EXIF stripped, ETag validation, nosniff, and Cross-Origin-Resource-Policy: cross-origin. Turning off visibility revokes future fetches."
-detail = "200 OK · Content-Type: image/png\nETag: \"a-<sha256>-128\"\nCross-Origin-Resource-Policy: cross-origin\nReplaced or deleted avatars are purged asynchronously by a claim-fenced cleanup worker."
-
-[[extra.views]]
-name = "How it works"
-actors = ["genesis", "browser", "permesi"]
-doc = "docs/architecture.md"
-
-[[extra.views.steps]]
-title = "Ask for admission"
-from = "browser"
-to = "genesis"
-label = "Request a pass"
-text = "Before starting password sign-in, the web app asks Genesis for a pass. This short-lived admission credential lets the browser submit a protected request."
-detail = "GET /token?client_id=<console-client-id>\nGenesis checks the registered client, records the token ID in its database, and asks OpenBao Transit to sign."
-
-[[extra.views.steps]]
-title = "Return the signed pass"
-from = "genesis"
-to = "browser"
-label = "Signed admission pass"
-text = "Genesis sends the pass back to the browser. At this point the user still needs to prove who they are."
-detail = "Response field: token\nThe PASETO v4.public credential identifies an admitted request. Only Permesi can authenticate the user and issue an identity session."
-
-[[extra.views.steps]]
-title = "Start a separate login request"
-from = "browser"
-to = "permesi"
-label = "Pass + login request"
-text = "The browser contacts Permesi directly with the pass and the first OPAQUE password message. Genesis has finished its part in this request."
-detail = "POST /v1/auth/opaque/login/start\nX-Permesi-Zero-Token: <admission-pass>\nThe browser performs the password computation locally."
-
-[[extra.views.steps]]
-title = "Check admission and begin sign-in"
-from = "permesi"
-to = "browser"
-label = "Password challenge"
-text = "Permesi checks the pass against its fresh local key snapshot, saves the pending exchange, and returns a password challenge. The browser still has to finish the proof."
-detail = "POST /v1/auth/opaque/login/finish uses a fresh admission credential. Permesi verifies the proof and account state before issuing a session or an MFA challenge. OAuth and existing-session endpoints apply their own checks."
-
-[[extra.views]]
 name = "OAuth & OpenID Connect"
 actors = ["app", "browser", "permesi"]
 doc = "docs/oauth-foundation.md"
@@ -98,7 +23,7 @@ from = "app"
 to = "permesi"
 label = "Issuer metadata"
 text = "A confidential client such as the Better Auth example reads Permesi’s discovery document to find the authorization, token, and signing-key endpoints."
-detail = "GET /.well-known/openid-configuration\nPublic signing keys: GET /jwks.json\nThe app is configured with the expected HTTPS issuer."
+detail = "GET /.well-known/openid-configuration\nPublic signing keys: GET /.well-known/jwks.json\nThe app is configured with the expected HTTPS issuer."
 
 [[extra.views.steps]]
 title = "Open the authorization request"
@@ -106,15 +31,15 @@ from = "browser"
 to = "permesi"
 label = "Authorize with PKCE"
 text = "The app sends the browser to Permesi. Permesi checks the client, exact callback URL, scopes, and S256 challenge, then saves the request across login."
-detail = "GET /authorize\nresponse_type=code · scope=openid profile email\ncode_challenge_method=S256\nThe client also supplies its state, nonce, and organization context."
+detail = "GET /authorize\nresponse_type=code · scope=openid profile email\ncode_challenge_method=S256\nThe client supplies the code challenge, state, and nonce for this sign-in."
 
 [[extra.views.steps]]
 title = "Sign in and approve access"
 from = "browser"
 to = "permesi"
 label = "Consent decision"
-text = "After user authentication, Permesi resumes the request and presents the requested access. The user can approve it for this app—and revoke it anytime under Connected apps."
-detail = "GET /authorize/resume?request_id=<request-id>\nPOST /authorize/consent\nPermesi checks the session, form protection, membership, and grant context."
+text = "Permesi resumes the request after sign-in and asks for consent when needed. You can later revoke the grant under Connected apps."
+detail = "Permesi checks the session, form protection, and whether this account may sign in to the application."
 
 [[extra.views.steps]]
 title = "Redirect with a one-time code"
@@ -155,6 +80,80 @@ to = "permesi"
 label = "Optional refresh"
 text = "An app granted offline access can rotate its refresh token. It can also revoke the refresh-token family when continued access is no longer needed."
 detail = "Optional branch beyond the Better Auth example. Issuance requires openid offline_access, a nonce, explicit prompt=consent, and an allowed grant.\nPOST /token · grant_type=refresh_token\nPOST /revoke · token=<refresh-token>"
+
+[[extra.views]]
+name = "Universal avatars & S3"
+actors = ["app", "permesi", "postgres", "storage", "browser"]
+doc = "docs/public-identity.md"
+
+[[extra.views.steps]]
+title = "Embed without API keys"
+from = "app"
+to = "permesi"
+label = "Request public avatar"
+text = "A website embeds a published avatar using a stable public ID. An ordinary image tag is enough."
+detail = "GET https://avatars.permesicontent.com/a/<public-id>?s=128\nPermesi serves 64, 128, 256, and 512 px variants."
+
+[[extra.views.steps]]
+title = "Enforce privacy and ETags"
+from = "permesi"
+to = "postgres"
+label = "Check visibility & prefix"
+text = "Permesi checks that avatar_public is enabled, reads the active versioned S3 prefix and SHA-256 ETag, and short-circuits conditional 304 requests before touching object storage."
+detail = "PostgreSQL stores only metadata and versioned prefixes (avatars/<public_id>/<avatar_version>)—never image binaries.\nIf avatar_public is false, Permesi serves a deterministic fallback SVG or 404 (?d=404)."
+
+[[extra.views.steps]]
+title = "Fetch from private S3 via s3m-core"
+from = "permesi"
+to = "storage"
+label = "Signed GetObject"
+text = "Permesi fetches the requested WebP variant from a private S3-compatible bucket using s3m-core."
+detail = "Permesi enforces public visibility. Avatar traffic uses separate concurrency limits from interactive sign-in and account management."
+
+[[extra.views.steps]]
+title = "Deliver with CDN-friendly headers"
+from = "permesi"
+to = "browser"
+label = "Cacheable WebP response"
+text = "Permesi returns a WebP without image metadata. After you turn off visibility, browsers and shared caches may display the previous image until it expires."
+detail = "200 OK · Content-Type: image/webp\nCache-Control: public, max-age=300, stale-while-revalidate=60\nCross-Origin-Resource-Policy: cross-origin"
+
+[[extra.views]]
+name = "Edge admission"
+actors = ["genesis", "browser", "permesi"]
+doc = "docs/architecture.md"
+
+[[extra.views.steps]]
+title = "Ask for admission"
+from = "browser"
+to = "genesis"
+label = "Request a pass"
+text = "Before starting password sign-in, the web app asks Genesis for a pass. This short-lived admission credential lets the browser submit a protected request."
+detail = "GET /token?client_id=<console-client-id>\nGenesis checks the registered client, records the token ID in its database, and asks OpenBao Transit to sign."
+
+[[extra.views.steps]]
+title = "Return the signed pass"
+from = "genesis"
+to = "browser"
+label = "Signed admission pass"
+text = "Genesis sends the pass back to the browser. At this point the user still needs to prove who they are."
+detail = "Response field: token\nThe PASETO v4.public credential identifies an admitted request. Only Permesi can authenticate the user and issue an identity session."
+
+[[extra.views.steps]]
+title = "Start a separate login request"
+from = "browser"
+to = "permesi"
+label = "Pass + login request"
+text = "The browser contacts Permesi directly with the pass and the first OPAQUE password message. Genesis has finished its part in this request."
+detail = "POST /v1/auth/opaque/login/start\nX-Permesi-Zero-Token: <admission-pass>\nThe browser performs the password computation locally."
+
+[[extra.views.steps]]
+title = "Check admission and begin sign-in"
+from = "permesi"
+to = "browser"
+label = "Password challenge"
+text = "Permesi checks the pass against its fresh local key snapshot, saves the pending exchange, and returns a password challenge. The browser still has to finish the proof."
+detail = "POST /v1/auth/opaque/login/finish uses a fresh admission credential. Permesi verifies the proof and account state before issuing a session or an MFA challenge. OAuth and existing-session endpoints apply their own checks."
 
 [[extra.views]]
 name = "Architecture & scaling"
@@ -207,16 +206,10 @@ text = "A background reader on each Permesi replica loads approved admission key
 detail = "KV record: admission-authority\nVerification requires a current snapshot. An unknown key ID or expired snapshot fails locally. Genesis publishes /paserk.json for inspection."
 +++
 
-## One account. Two journeys.
+## Sign-in and access for your apps
 
-**For individuals: own your identity.** Start in a clean personal account—no IAM jargon. Manage passkeys, MFA, and connected apps, optionally claim `/your-name`, and publish a universal avatar you control. [Public identity guide](https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md)
+**Decide who can sign in.** Make an app available to everyone with an account or restrict it to the people you assign. [See how application access works](https://github.com/permesi/permesi/blob/main/docs/applications.md)
 
-**For developers: build on the same account.** Every developer is also an individual. Open the Developer Console anytime to create organizations, projects, environments, applications, and OAuth 2.0 / OIDC clients—no second account required. [OAuth integration guide](https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md)
+**Connect apps with OpenID Connect.** Register a client for each website, browser app, or native app you connect. Choose the callback URLs and the scopes each client can request. [Connect your first app](https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md)
 
-**Operate cleanly at scale.** Separate edge admission (Genesis) from core identity (Permesi), keep avatar binaries in S3-compatible object storage (AWS S3, RustFS, R2) via `s3m-core`, and keep authentication online even during storage outages. [Deployment guide](https://github.com/permesi/permesi/blob/main/SETUP.md)
-
-## What you can build
-
-- **Universal avatars & public cards.** Embed privacy-first avatars without email hashes, consume `/profile.json` and `/vcard`, and rely on immutable `public_id` URLs across username changes. [Public identity guide](https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md)
-- **Sign in with passkeys & OPAQUE.** Offer discoverable WebAuthn passkeys, OPAQUE password sign-in, TOTP, hardware security keys, and recovery codes. [Authentication guide](https://github.com/permesi/permesi/blob/main/docs/mfa-lifecycle.md)
-- **Multi-tenant OAuth & OIDC.** Register exact redirect URIs, issue S256 PKCE tokens, define scoped permissions per application, and let users inspect and revoke grants from Connected apps. [Resource lifecycle](https://github.com/permesi/permesi/blob/main/docs/resource-lifecycle.md)
+**Give people control over their account.** People can sign in with a passkey, see which apps they’ve approved, and withdraw access from Connected apps. [Read how access ends](https://github.com/permesi/permesi/blob/main/docs/ending-access.md)

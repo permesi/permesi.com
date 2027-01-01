@@ -35,9 +35,7 @@ button { font: inherit; cursor: pointer; }
 .wordmark { display: inline-flex; align-items: center; gap: .45rem; color: var(--navy); font: 500 1rem/1 monospace; letter-spacing: .16em; text-decoration: none; }
 .wordmark .brand-mark { display: block; flex: none; width: 24px; height: 24px; }
 .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand theme nav"; align-items: center; gap: 1.25rem; min-height: 76px; }
-.header-brand { grid-area: brand; display: flex; align-items: center; gap: .65rem; }
-.header-dot { color: var(--muted); }
-.header-description { color: var(--muted); font-size: .83rem; line-height: 1.3; }
+.header-brand { grid-area: brand; }
 .site-header nav { grid-area: nav; }
 .theme-toggle { grid-area: theme; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); }
 .theme-toggle:hover { background: var(--wash); color: var(--blue); }
@@ -63,12 +61,15 @@ button { font: inherit; cursor: pointer; }
 .guide-sidebar { grid-area: sidebar; }
 .guide-sidebar { position: sticky; top: 1.6rem; max-height: calc(100dvh - 3.2rem); overflow: auto; margin-top: .2rem; padding: .8rem .65rem .8rem 1.1rem; border-left: 2px solid var(--tint-line); }
 .guide-sidebar ol { display: grid; gap: .28rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+.guide-sidebar ol ol { display: block; padding-left: .8rem; margin-top: 0; border-left: 1px solid var(--line); }
 .guide-sidebar a { display: block; padding: .22rem .1rem; font-size: .87rem; color: var(--ink); text-decoration: none; }
 .guide-sidebar a:hover { color: var(--blue); text-decoration: underline; }
 .guide-header h1 { font-size: clamp(3rem, 7vw, 5.4rem); margin-top: .55rem; letter-spacing: -.07em; }
-.guide-header > p:last-child { font-size: clamp(1.08rem, 2.2vw, 1.35rem); margin-top: .7rem; }
+.guide-description { font-size: clamp(1.08rem, 2.2vw, 1.35rem); margin-top: .7rem; }
+.guide-source { margin-top: .75rem; color: var(--muted); font-size: .86rem; }
 .prose > * + * { margin-top: .95rem; }
 .prose h2 { margin-top: 2.8rem; padding-top: 1.35rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; font-size: clamp(1.55rem, 3.4vw, 2.15rem); }
+.prose h3 { margin-top: 1.7rem; font-size: 1.25rem; }
 .prose strong { color: var(--navy); }
 .prose code { font-family: var(--mono); font-size: .88em; overflow-wrap: anywhere; }
 .prose :not(pre) > code { background: var(--tint); padding: .08em .23em; border-radius: 4px; color: var(--blue-dark); }
@@ -81,6 +82,7 @@ button { font: inherit; cursor: pointer; }
 .prose table { width: 100%; border-collapse: collapse; background: var(--paper); table-layout: fixed; font-size: .9rem; }
 .prose td, .prose th { padding: .65rem .8rem; border: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
 .prose :is(td, th):first-child { width: 29%; }
+.prose table:has(th:nth-child(4)) :is(td, th):first-child { width: 21%; }
 .prose th { background: var(--wash); }
 .guide-footer { margin-top: 2.6rem; padding-top: 1.15rem; border-top: 1px solid var(--line); font-size: .92rem; font-weight: 650; }
 
@@ -92,23 +94,20 @@ button { font: inherit; cursor: pointer; }
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand theme" "nav nav"; gap: .55rem .75rem; padding-block: .65rem .85rem; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "sidebar" "content"; gap: 1.2rem; }
   .guide-sidebar { position: static; max-height: none; }
-  .guide-sidebar ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .1rem .85rem; }
+  .guide-sidebar nav > ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .1rem .85rem; }
 }
 @media (max-width: 420px) {
   .shell { width: calc(100% - 34px); }
-  .header-brand { gap: .4rem; }
-  .header-description { font-size: .75rem; }
   .header-inner .wordmark { gap: .35rem; font-size: .88rem; }
   .header-inner .wordmark .brand-mark { width: 20px; height: 20px; }
   .site-header nav { gap: .58rem; }
   .site-header nav a { font-size: .76rem; }
   .footer-inner { flex-wrap: wrap; padding-block: 1rem; }
+  .guide-sidebar li:has(> ol) { grid-column: 1 / -1; }
+  .guide-sidebar ol ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .65rem; }
   .prose th, .prose td { padding: .5rem; }
 }
 @media (max-width: 360px) {
-  .header-brand { display: grid; grid-template-columns: auto 1fr; column-gap: .35rem; row-gap: 0; }
-  .header-brand .wordmark { grid-column: 1 / -1; }
-  .header-dot { margin-left: .55rem; }
   .site-header nav { justify-content: space-between; width: 100%; }
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -98,7 +98,7 @@ curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
 
 | Service | Local address |
 | --- | --- |
-| Web app (Account & Developer Console) | [https://permesi.localhost:8443](https://permesi.localhost:8443) |
+| Web app | [https://permesi.localhost:8443](https://permesi.localhost:8443) |
 | Genesis health | [https://genesis.permesi.localhost:8443/health](https://genesis.permesi.localhost:8443/health) |
 | Permesi health | [https://auth.permesi.localhost:8443/health](https://auth.permesi.localhost:8443/health) |
 | Mailpit inbox | [http://127.0.0.1:8025](http://127.0.0.1:8025) |
@@ -124,7 +124,7 @@ Open [Mailpit](http://127.0.0.1:8025) in the **same browser profile** you used t
 
 On the sign-in page, select **Use password instead**, enter the same test email and password, and select **Continue with password**.
 
-**Success.** The verification page says **Email verified. You can sign in now.** Signing in opens your **Personal account** dashboard (`/account`), where you can configure an optional public profile and universal avatar (stored in local RustFS) or open the **Developer console** (`/console`) to manage organizations and OAuth clients.
+**Success.** The verification page confirms your email address. Signing in opens your account page (`/account`), where you can manage your security settings and choose whether to publish a profile or avatar. Claim operator access in the next step to manage applications and their OAuth clients.
 
 **If it fails.** If the message is missing, check Mailpit’s status and Permesi’s logs for SMTP or outbox errors. If the link fails, confirm the original profile and the exact HTTPS hostname and port. The [registration reference](https://github.com/permesi/permesi/blob/sandbox/docs/registration-security.md) explains why the link needs the signup browser and can only be used once.
 
@@ -141,6 +141,8 @@ mise exec -- just operator-token
 ```
 
 If the claim button is missing, confirm you’re signed in to the right checkout. Bootstrap closes once the first operator is assigned. An existing operator uses **Elevate** for a temporary admin session. See [Initial Platform Bootstrap](https://github.com/permesi/permesi/blob/sandbox/SETUP.md#7-initial-platform-bootstrap).
+
+To test an OpenID Connect integration on your new instance, follow [Connect your first app](https://github.com/permesi/permesi/blob/sandbox/docs/connect-your-first-app.md).
 
 ## Next step: Kubernetes rehearsal
 

@@ -5,9 +5,10 @@ The project homepage and documentation for [Permesi](https://github.com/permesi/
 This site is served at `https://www.permesi.com`. The apex, `https://permesi.com`,
 serves the application from the `permesi/permesi` repository, so link to
 application pages with absolute URLs such as `https://permesi.com/login` and
-`https://permesi.com/signup`, not `/login`. The base is `extra.app` in
-`zola.toml`. The `develop` preview sets `PERMESI_APP_URL=https://permesi.dev`, so its
-links open the development application. `just build` also writes `public/_redirects`,
+`https://permesi.com/signup`. The base is `extra.app` in `zola.toml`. The
+`develop` preview sets `PERMESI_SITE_URL=https://www.permesi.dev` for site URLs
+and `PERMESI_APP_URL=https://permesi.dev` for application links.
+`just build` also writes `public/_redirects`,
 which sends `/login` and `/signup` on this site to the same application.
 
 ## Preview locally
@@ -28,9 +29,10 @@ If mise is not activated in your shell, use `mise exec -- just run`.
 ## Edit the site
 
 The homepage is in [content/_index.md](content/_index.md) and the operator
-guide is in [content/start-here.md](content/start-here.md). Each guide's
-**Edit this page** link points to its Markdown source. Link to the application
-or Helm repository for technical details already maintained there.
+guide is in [content/start-here.md](content/start-here.md). The
+[sign-in providers guide](content/docs/sign-in-providers.md) is imported at
+a pinned application revision and published at `/docs/sign-in-providers/` on
+both site domains.
 
 ```sh
 just check
