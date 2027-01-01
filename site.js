@@ -3,12 +3,18 @@ const themeToggle = document.querySelector("[data-theme-toggle]");
 if (themeToggle) {
   const root = document.documentElement;
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColors = document.querySelectorAll("[data-theme-color]");
 
   function updateThemeToggle() {
     const activeTheme = root.dataset.theme ?? (systemTheme.matches ? "dark" : "light");
     const nextTheme = activeTheme === "dark" ? "light" : "dark";
     themeToggle.dataset.nextTheme = nextTheme;
     themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+    if (root.dataset.theme) {
+      for (const color of themeColors) {
+        color.media = color.dataset.themeColor === activeTheme ? "all" : "not all";
+      }
+    }
   }
 
   themeToggle.addEventListener("click", () => {

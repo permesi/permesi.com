@@ -6,7 +6,12 @@
   <title>Permesi — One door to your apps.</title>
   <meta name="description" content="Authentication, authorization, and identity for your applications. Connect them with OpenID Connect, decide who can sign in, and let users choose what to share.">
   <link rel="canonical" href="https://www.permesi.dev/">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-color="light">
+  <meta name="theme-color" content="#101622" media="(prefers-color-scheme: dark)" data-theme-color="dark">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>
     try {
       const theme = localStorage.getItem("permesi-theme");
@@ -72,7 +77,6 @@
     <symbol id="i-list-tree" viewBox="0 0 24 24"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
-    <symbol id="i-cog" viewBox="0 0 24 24"><path d="M11 10.27 7 3.34" /><path d="m11 13.73-4 6.93" /><path d="M12 22v-2" /><path d="M12 2v2" /><path d="M14 12h8" /><path d="m17 20.66-1-1.73" /><path d="m17 3.34-1 1.73" /><path d="M2 12h2" /><path d="m20.66 17-1.73-1" /><path d="m20.66 7-1.73 1" /><path d="m3.34 17 1.73-1" /><path d="m3.34 7 1.73 1" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="8" /></symbol>
     <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></symbol>
   </defs>
 </svg>
@@ -172,7 +176,12 @@
   <section class="shell foundation" aria-labelledby="foundation-heading">
     <h2 id="foundation-heading" class="eyebrow">Built on open technologies and standards</h2>
     <ul>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-cog"/></svg>Rust</li>
+      <li>
+        
+        <img class="preview-light" src="/technology/rust.svg" alt="" width="27" height="27" loading="lazy">
+        <img class="preview-dark" src="/technology/rust-dark.svg" alt="" width="27" height="27" loading="lazy">
+        Rust
+      </li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg>PostgreSQL</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>OAuth 2.0</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>OpenID Connect</li>
@@ -223,13 +232,16 @@
     <div class="product-experiences" data-tabs>
       <div class="tab-strip" role="tablist" aria-label="Product experiences">
         
-        <button type="button" role="tab" id="product-tab-sign-in" aria-controls="product-panel-sign-in" aria-selected="true">
+        
+        <button type="button" role="tab" id="product-tab-sign-in" aria-controls="product-panel-sign-in" aria-selected="false" tabindex="-1">
           <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>Authentication
         </button>
         
-        <button type="button" role="tab" id="product-tab-applications" aria-controls="product-panel-applications" aria-selected="false" tabindex="-1">
+        
+        <button type="button" role="tab" id="product-tab-applications" aria-controls="product-panel-applications" aria-selected="true">
           <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>Application management
         </button>
+        
         
         <button type="button" role="tab" id="product-tab-account" aria-controls="product-panel-account" aria-selected="false" tabindex="-1">
           <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg>Personal identity
@@ -238,7 +250,7 @@
       </div>
       <div class="product-panels">
         
-        <div class="product-panel" role="tabpanel" id="product-panel-sign-in" aria-labelledby="product-tab-sign-in" tabindex="0">
+        <div class="product-panel" role="tabpanel" id="product-panel-sign-in" aria-labelledby="product-tab-sign-in" tabindex="0" hidden>
           <div class="experience-copy">
             <h3>Give people a familiar way to sign in.</h3>
             <p>Use a passkey or a configured provider such as Google, GitHub, or an OpenID Connect server. Password sign-in is also available.</p>
@@ -262,7 +274,7 @@
           </figure>
         </div>
         
-        <div class="product-panel" role="tabpanel" id="product-panel-applications" aria-labelledby="product-tab-applications" tabindex="0" hidden>
+        <div class="product-panel" role="tabpanel" id="product-panel-applications" aria-labelledby="product-tab-applications" tabindex="0">
           <div class="experience-copy">
             <h3>Decide who can use each app.</h3>
             <p>Platform operators register OAuth clients, set callback URLs and scopes, and choose whether an app is open to everyone or only to people they assign.</p>
@@ -337,68 +349,79 @@
     <div class="stage-layout"><div class="sequence" style="--lanes:3">
       <div class="actors"><div class="axis-label">Participants</div>
         
-        <button type="button" class="actor app" data-actor="app" aria-label="Show an exchange involving Client app">
+        <button type="button" class="actor app" data-actor="app">
           <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg><strong>Client app</strong><small>Third-party site</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+        <button type="button" class="actor browser" data-actor="browser">
           <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+        <button type="button" class="actor permesi" data-actor="permesi">
           <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 1. Client app to Permesi. Issuer metadata" aria-current="step">
+        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-current="step">
           <span class="row-label"><small>1</small>Issuer metadata</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Client app → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Client app → Permesi</span>
+          <span class="visually-hidden">Client app to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="browser" data-to="permesi" aria-label="Step 2. Browser to Permesi. Authorize with PKCE">
+        <button type="button" class="exchange" data-from="browser" data-to="permesi">
           <span class="row-label"><small>2</small>Authorize with PKCE</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Browser → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Browser → Permesi</span>
+          <span class="visually-hidden">Browser to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="browser" data-to="permesi" aria-label="Step 3. Browser to Permesi. Consent decision">
+        <button type="button" class="exchange" data-from="browser" data-to="permesi">
           <span class="row-label"><small>3</small>Consent decision</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Browser → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Browser → Permesi</span>
+          <span class="visually-hidden">Browser to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Callback redirect">
+        <button type="button" class="exchange" data-from="permesi" data-to="browser">
           <span class="row-label"><small>4</small>Callback redirect</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → Browser</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → Browser</span>
+          <span class="visually-hidden">Permesi to Browser</span>
         </button>
         
-        <button type="button" class="exchange" data-from="browser" data-to="app" aria-label="Step 5. Browser to Client app. Code and state">
+        <button type="button" class="exchange" data-from="browser" data-to="app">
           <span class="row-label"><small>5</small>Code and state</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Browser → Client app</span>
+          <span class="mobile-route" aria-hidden="true">Browser → Client app</span>
+          <span class="visually-hidden">Browser to Client app</span>
         </button>
         
-        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 6. Client app to Permesi. Code + verifier">
+        <button type="button" class="exchange" data-from="app" data-to="permesi">
           <span class="row-label"><small>6</small>Code + verifier</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Client app → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Client app → Permesi</span>
+          <span class="visually-hidden">Client app to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="app" aria-label="Step 7. Permesi to Client app. ID and access tokens">
+        <button type="button" class="exchange" data-from="permesi" data-to="app">
           <span class="row-label"><small>7</small>ID and access tokens</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → Client app</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → Client app</span>
+          <span class="visually-hidden">Permesi to Client app</span>
         </button>
         
-        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 8. Client app to Permesi. Optional refresh">
+        <button type="button" class="exchange" data-from="app" data-to="permesi">
           <span class="row-label"><small>8</small>Optional refresh</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Client app → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Client app → Permesi</span>
+          <span class="visually-hidden">Client app to Permesi</span>
         </button>
       </div>
     </div>
@@ -498,52 +521,61 @@
     <div class="stage-layout"><div class="sequence" style="--lanes:5">
       <div class="actors"><div class="axis-label">Participants</div>
         
-        <button type="button" class="actor app" data-actor="app" aria-label="Show an exchange involving Client app">
+        <button type="button" class="actor app" data-actor="app">
           <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg><strong>Client app</strong><small>Third-party site</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+        <button type="button" class="actor permesi" data-actor="permesi">
           <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor postgres" data-actor="postgres" aria-label="Show an exchange involving PostgreSQL">
+        <button type="button" class="actor postgres" data-actor="postgres">
           <svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg><strong>PostgreSQL</strong><small>Metadata &amp; state</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor storage" data-actor="storage" aria-label="Show an exchange involving S3 / RustFS">
+        <button type="button" class="actor storage" data-actor="storage">
           <svg class="icon" aria-hidden="true"><use href="#i-storage"/></svg><strong>S3 / RustFS</strong><small>Avatar binaries</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+        <button type="button" class="actor browser" data-actor="browser">
           <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-label="Step 1. Client app to Permesi. Request public avatar" aria-current="step">
+        <button type="button" class="exchange" data-from="app" data-to="permesi" aria-current="step">
           <span class="row-label"><small>1</small>Request public avatar</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Client app → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Client app → Permesi</span>
+          <span class="visually-hidden">Client app to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="postgres" aria-label="Step 2. Permesi to PostgreSQL. Check visibility &amp; prefix">
+        <button type="button" class="exchange" data-from="permesi" data-to="postgres">
           <span class="row-label"><small>2</small>Check visibility &amp; prefix</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → PostgreSQL</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → PostgreSQL</span>
+          <span class="visually-hidden">Permesi to PostgreSQL</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="storage" aria-label="Step 3. Permesi to S3 / RustFS. Signed GetObject">
+        <button type="button" class="exchange" data-from="permesi" data-to="storage">
           <span class="row-label"><small>3</small>Signed GetObject</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → S3 / RustFS</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → S3 / RustFS</span>
+          <span class="visually-hidden">Permesi to S3 / RustFS</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Cacheable WebP response">
+        <button type="button" class="exchange" data-from="permesi" data-to="browser">
           <span class="row-label"><small>4</small>Cacheable WebP response</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → Browser</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → Browser</span>
+          <span class="visually-hidden">Permesi to Browser</span>
         </button>
       </div>
     </div>
@@ -603,44 +635,51 @@
     <div class="stage-layout"><div class="sequence" style="--lanes:3">
       <div class="actors"><div class="axis-label">Participants</div>
         
-        <button type="button" class="actor genesis" data-actor="genesis" aria-label="Show an exchange involving Genesis">
+        <button type="button" class="actor genesis" data-actor="genesis">
           <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg><strong>Genesis</strong><small>Edge admission</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+        <button type="button" class="actor browser" data-actor="browser">
           <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+        <button type="button" class="actor permesi" data-actor="permesi">
           <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button type="button" class="exchange" data-from="browser" data-to="genesis" aria-label="Step 1. Browser to Genesis. Request a pass" aria-current="step">
+        <button type="button" class="exchange" data-from="browser" data-to="genesis" aria-current="step">
           <span class="row-label"><small>1</small>Request a pass</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Browser → Genesis</span>
+          <span class="mobile-route" aria-hidden="true">Browser → Genesis</span>
+          <span class="visually-hidden">Browser to Genesis</span>
         </button>
         
-        <button type="button" class="exchange" data-from="genesis" data-to="browser" aria-label="Step 2. Genesis to Browser. Signed admission pass">
+        <button type="button" class="exchange" data-from="genesis" data-to="browser">
           <span class="row-label"><small>2</small>Signed admission pass</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Genesis → Browser</span>
+          <span class="mobile-route" aria-hidden="true">Genesis → Browser</span>
+          <span class="visually-hidden">Genesis to Browser</span>
         </button>
         
-        <button type="button" class="exchange" data-from="browser" data-to="permesi" aria-label="Step 3. Browser to Permesi. Pass + login request">
+        <button type="button" class="exchange" data-from="browser" data-to="permesi">
           <span class="row-label"><small>3</small>Pass + login request</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Browser → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Browser → Permesi</span>
+          <span class="visually-hidden">Browser to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="browser" aria-label="Step 4. Permesi to Browser. Password challenge">
+        <button type="button" class="exchange" data-from="permesi" data-to="browser">
           <span class="row-label"><small>4</small>Password challenge</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → Browser</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → Browser</span>
+          <span class="visually-hidden">Permesi to Browser</span>
         </button>
       </div>
     </div>
@@ -700,62 +739,73 @@
     <div class="stage-layout"><div class="sequence" style="--lanes:6">
       <div class="actors"><div class="axis-label deployment">Example deployment</div>
         
-        <button type="button" class="actor browser" data-actor="browser" aria-label="Show an exchange involving Browser">
+        <button type="button" class="actor browser" data-actor="browser">
           <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg><strong>Browser</strong><small>User or console</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor ingress" data-actor="ingress" aria-label="Show an exchange involving Ingress">
+        <button type="button" class="actor ingress" data-actor="ingress">
           <svg class="icon" aria-hidden="true"><use href="#i-ingress"/></svg><strong>Ingress</strong><small>HTTPS routing</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor genesis" data-actor="genesis" aria-label="Show an exchange involving Genesis">
+        <button type="button" class="actor genesis" data-actor="genesis">
           <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg><strong>Genesis</strong><small>Edge admission</small>
           <span class="replicas"></span>
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor permesi" data-actor="permesi" aria-label="Show an exchange involving Permesi">
+        <button type="button" class="actor permesi" data-actor="permesi">
           <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg><strong>Permesi</strong><small>Identity core</small>
           <span class="replicas"></span>
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor postgres" data-actor="postgres" aria-label="Show an exchange involving PostgreSQL">
+        <button type="button" class="actor postgres" data-actor="postgres">
           <svg class="icon" aria-hidden="true"><use href="#i-postgres"/></svg><strong>PostgreSQL</strong><small>Metadata &amp; state</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
-        <button type="button" class="actor openbao" data-actor="openbao" aria-label="Show an exchange involving OpenBao">
+        <button type="button" class="actor openbao" data-actor="openbao">
           <svg class="icon" aria-hidden="true"><use href="#i-openbao"/></svg><strong>OpenBao</strong><small>Key custody</small>
           
+          <span class="visually-hidden">Show a related exchange</span>
         </button>
       </div>
       <div class="exchanges">
         
         
-        <button type="button" class="exchange" data-from="browser" data-to="ingress" aria-label="Step 1. Browser to Ingress. Public HTTPS request" aria-current="step">
+        <button type="button" class="exchange" data-from="browser" data-to="ingress" aria-current="step">
           <span class="row-label"><small>1</small>Public HTTPS request</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Browser → Ingress</span>
+          <span class="mobile-route" aria-hidden="true">Browser → Ingress</span>
+          <span class="visually-hidden">Browser to Ingress</span>
         </button>
         
-        <button type="button" class="exchange" data-from="ingress" data-to="genesis" aria-label="Step 2. Ingress to Genesis. Admission traffic">
+        <button type="button" class="exchange" data-from="ingress" data-to="genesis">
           <span class="row-label"><small>2</small>Admission traffic</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Ingress → Genesis</span>
+          <span class="mobile-route" aria-hidden="true">Ingress → Genesis</span>
+          <span class="visually-hidden">Ingress to Genesis</span>
         </button>
         
-        <button type="button" class="exchange" data-from="ingress" data-to="permesi" aria-label="Step 3. Ingress to Permesi. Identity traffic">
+        <button type="button" class="exchange" data-from="ingress" data-to="permesi">
           <span class="row-label"><small>3</small>Identity traffic</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Ingress → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">Ingress → Permesi</span>
+          <span class="visually-hidden">Ingress to Permesi</span>
         </button>
         
-        <button type="button" class="exchange" data-from="permesi" data-to="postgres" aria-label="Step 4. Permesi to PostgreSQL. Consume saved exchange">
+        <button type="button" class="exchange" data-from="permesi" data-to="postgres">
           <span class="row-label"><small>4</small>Consume saved exchange</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">Permesi → PostgreSQL</span>
+          <span class="mobile-route" aria-hidden="true">Permesi → PostgreSQL</span>
+          <span class="visually-hidden">Permesi to PostgreSQL</span>
         </button>
         
-        <button type="button" class="exchange" data-from="openbao" data-to="permesi" aria-label="Step 5. OpenBao to Permesi. Approved key snapshot">
+        <button type="button" class="exchange" data-from="openbao" data-to="permesi">
           <span class="row-label"><small>5</small>Approved key snapshot</span>
           <span class="track" aria-hidden="true"><span class="signal"></span></span>
-          <span class="mobile-route">OpenBao → Permesi</span>
+          <span class="mobile-route" aria-hidden="true">OpenBao → Permesi</span>
+          <span class="visually-hidden">OpenBao to Permesi</span>
         </button>
       </div>
     </div>
