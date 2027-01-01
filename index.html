@@ -233,48 +233,83 @@
       <article data-heading="Discover the issuer"  >
         <p class="direction">Client app → Permesi</p>
         <h3>Issuer metadata</h3><p>A confidential client such as the Better Auth example reads Permesi’s discovery document to find the authorization, token, and signing-key endpoints.</p>
-        <details><summary>Technical details</summary><pre>GET /.well-known/openid-configuration
-Public signing keys: GET /.well-known/jwks.json
-The app is configured with the expected HTTPS issuer.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">GET</span><span> /.well-known/openid-configuration</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span></code></pre>
+<p>The app is configured with the expected HTTPS issuer. Its public signing keys are at <code>/.well-known/jwks.json</code>.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Open the authorization request"  hidden>
         <p class="direction">Browser → Permesi</p>
         <h3>Authorize with PKCE</h3><p>The app sends the browser to Permesi. Permesi checks the client, exact callback URL, scopes, and S256 challenge, then saves the request across login.</p>
-        <details><summary>Technical details</summary><pre>GET /authorize
-response_type=code · scope=openid profile email
-code_challenge_method=S256
-The client supplies the code challenge, state, and nonce for this sign-in.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">GET</span><span> /authorize</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span></code></pre>
+<p>The query includes <code>response_type=code</code>, <code>scope=openid profile email</code>, and <code>code_challenge_method=S256</code>. The client supplies the code challenge, state, and nonce for this sign-in.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Sign in and approve access"  hidden>
         <p class="direction">Browser → Permesi</p>
         <h3>Consent decision</h3><p>Permesi resumes the request after sign-in and asks for consent when needed. You can later revoke the grant under Connected apps.</p>
-        <details><summary>Technical details</summary><pre>Permesi checks the session, form protection, and whether this account may sign in to the application.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Permesi checks the session, form protection, and whether this account may sign in to the application.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Redirect with a one-time code"  hidden>
         <p class="direction">Permesi → Browser</p>
         <h3>Callback redirect</h3><p>Permesi sends the browser back to the registered app callback. The browser carries a one-time authorization code and the state used to correlate the request.</p>
-        <details><summary>Technical details</summary><pre>303 See Other
-Location: https://app.example/api/auth/callback/permesi?code=&lt;code&gt;&amp;state=&lt;state&gt;&amp;iss=&lt;issuer&gt;
-The app checks the returned state before redemption.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span><span style="color: light-dark(#005CC5, #79B8FF);"> 303</span><span style="color: light-dark(#032F62, #9ECBFF);"> See Other</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Location</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://app.example/api/auth/callback/permesi?code=&lt;code&gt;&amp;state=&lt;state&gt;&amp;iss=&lt;issuer&gt;</span></span></code></pre>
+<p>The app checks the returned state before redemption.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Deliver the callback"  hidden>
         <p class="direction">Browser → Client app</p>
         <h3>Code and state</h3><p>Your browser follows the redirect to the app. The app matches the returned state to the sign-in it started before it sends the code to Permesi.</p>
-        <details><summary>Technical details</summary><pre>GET /api/auth/callback/permesi?code=&lt;code&gt;&amp;state=&lt;state&gt;&amp;iss=&lt;issuer&gt;
-The Better Auth fixture rejects a changed state before token exchange.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">GET</span><span> /api/auth/callback/permesi?code=&lt;code&gt;&amp;state=&lt;state&gt;&amp;iss=&lt;issuer&gt;</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span></code></pre>
+<p>The Better Auth fixture rejects a changed state before token exchange.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Exchange the code on the server"  hidden>
         <p class="direction">Client app → Permesi</p>
         <h3>Code + verifier</h3><p>The app server authenticates to Permesi and sends the code and original verifier. Permesi checks the binding and consumes the code once.</p>
-        <details><summary>Technical details</summary><pre>POST /token
-Client authentication: HTTP Basic
-grant_type=authorization_code
-Fields: code, redirect_uri, code_verifier</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">POST</span><span> /token</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Authorization</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> Basic &lt;client-credentials&gt;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Content-Type</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> application/x-www-form-urlencoded</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>grant_type=authorization_code&amp;code=&lt;code&gt;&amp;redirect_uri=&lt;redirect-uri&gt;&amp;code_verifier=&lt;verifier&gt;</span></span></code></pre></div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Verify identity and use access"  hidden>
         <p class="direction">Permesi → Client app</p>
         <h3>ID and access tokens</h3><p>The app verifies the ID token for this sign-in. It can use the separate access token to request approved profile information and then create its own app session.</p>
-        <details><summary>Technical details</summary><pre>The Better Auth fixture validates the signed ID token and nonce. It calls /userinfo with Authorization: Bearer &lt;access-token&gt;. Published profile and picture claims are released only when both scope and publication allow.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>The Better Auth fixture validates the signed ID token and nonce. It calls <code>/userinfo</code> with <code>Authorization: Bearer &lt;access-token&gt;</code>. Published profile and picture claims are released only when both scope and publication allow.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Renew or end offline access"  hidden>
         <p class="direction">Client app → Permesi</p>
         <h3>Optional refresh</h3><p>An app granted offline access can rotate its refresh token. It can also revoke the refresh-token family when continued access is no longer needed.</p>
-        <details><summary>Technical details</summary><pre>Optional branch beyond the Better Auth example. Issuance requires openid offline_access, a nonce, explicit prompt=consent, and an allowed grant.
-POST /token · grant_type=refresh_token
-POST /revoke · token=&lt;refresh-token&gt;</pre><a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Issuance requires <code>openid offline_access</code>, a nonce, explicit <code>prompt=consent</code>, and an allowed grant. Send <code>grant_type=refresh_token</code> to <code>POST /token</code>, or send <code>token=&lt;refresh-token&gt;</code> to <code>POST /revoke</code> to end access.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/oauth-foundation.md">Read the reference ↗</a>
+        </details>
       </article>
     </div></div>
   </section>
@@ -343,23 +378,43 @@ POST /revoke · token=&lt;refresh-token&gt;</pre><a href="https://github.com/per
       <article data-heading="Embed without API keys"  >
         <p class="direction">Client app → Permesi</p>
         <h3>Request public avatar</h3><p>A website embeds a published avatar using a stable public ID. An ordinary image tag is enough.</p>
-        <details><summary>Technical details</summary><pre>GET https://avatars.permesicontent.com/a/&lt;public-id&gt;?s=128
-Permesi serves 64, 128, 256, and 512 px variants.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">GET</span><span> /a/&lt;public-id&gt;?s=128</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Host</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> avatars.permesicontent.com</span></span></code></pre>
+<p>Permesi serves 64, 128, 256, and 512 px variants.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Enforce privacy and ETags"  hidden>
         <p class="direction">Permesi → PostgreSQL</p>
         <h3>Check visibility &amp; prefix</h3><p>Permesi checks that avatar_public is enabled, reads the active versioned S3 prefix and SHA-256 ETag, and short-circuits conditional 304 requests before touching object storage.</p>
-        <details><summary>Technical details</summary><pre>PostgreSQL stores only metadata and versioned prefixes (avatars/&lt;public_id&gt;/&lt;avatar_version&gt;)—never image binaries.
-If avatar_public is false, Permesi serves a deterministic fallback SVG or 404 (?d=404).</pre><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>PostgreSQL stores metadata and versioned prefixes such as <code>avatars/&lt;public_id&gt;/&lt;avatar_version&gt;</code>. If <code>avatar_public</code> is false, Permesi serves a deterministic fallback SVG or answers <code>404</code> with <code>?d=404</code>.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Fetch from private S3 via s3m-core"  hidden>
         <p class="direction">Permesi → S3 / RustFS</p>
         <h3>Signed GetObject</h3><p>Permesi fetches the requested WebP variant from a private S3-compatible bucket using s3m-core.</p>
-        <details><summary>Technical details</summary><pre>Permesi enforces public visibility. Avatar traffic uses separate concurrency limits from interactive sign-in and account management.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Permesi enforces public visibility. Avatar traffic uses separate concurrency limits from interactive sign-in and account management.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Deliver with CDN-friendly headers"  hidden>
         <p class="direction">Permesi → Browser</p>
         <h3>Cacheable WebP response</h3><p>Permesi returns a WebP without image metadata. After you turn off visibility, browsers and shared caches may display the previous image until it expires.</p>
-        <details><summary>Technical details</summary><pre>200 OK · Content-Type: image/webp
-Cache-Control: public, max-age=300, stale-while-revalidate=60
-Cross-Origin-Resource-Policy: cross-origin</pre><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span><span style="color: light-dark(#005CC5, #79B8FF);"> 200</span><span style="color: light-dark(#032F62, #9ECBFF);"> OK</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Content-Type</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> image/webp</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Cache-Control</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> public, max-age=300, stale-while-revalidate=60</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">Cross-Origin-Resource-Policy</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> cross-origin</span></span></code></pre></div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the reference ↗</a>
+        </details>
       </article>
     </div></div>
   </section>
@@ -420,23 +475,43 @@ Cross-Origin-Resource-Policy: cross-origin</pre><a href="https://github.com/perm
       <article data-heading="Ask for admission"  >
         <p class="direction">Browser → Genesis</p>
         <h3>Request a pass</h3><p>Before starting password sign-in, the web app asks Genesis for a pass. This short-lived admission credential lets the browser submit a protected request.</p>
-        <details><summary>Technical details</summary><pre>GET /token?client_id=&lt;console-client-id&gt;
-Genesis checks the registered client, records the token ID in its database, and asks OpenBao Transit to sign.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">GET</span><span> /token?client_id=&lt;console-client-id&gt;</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span></code></pre>
+<p>Genesis checks the registered client, records the token ID in its database, and asks OpenBao Transit to sign.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Return the signed pass"  hidden>
         <p class="direction">Genesis → Browser</p>
         <h3>Signed admission pass</h3><p>Genesis sends the pass back to the browser. At this point the user still needs to prove who they are.</p>
-        <details><summary>Technical details</summary><pre>Response field: token
-The PASETO v4.public credential identifies an admitted request. Only Permesi can authenticate the user and issue an identity session.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="json"><code ><span class="giallo-l"><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">token</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&lt;admission-pass&gt;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span></span></code></pre>
+<p>The PASETO <code>v4.public</code> credential identifies an admitted request. Permesi authenticates the user and issues the identity session.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Start a separate login request"  hidden>
         <p class="direction">Browser → Permesi</p>
         <h3>Pass + login request</h3><p>The browser contacts Permesi directly with the pass and the first OPAQUE password message. Genesis has finished its part in this request.</p>
-        <details><summary>Technical details</summary><pre>POST /v1/auth/opaque/login/start
-X-Permesi-Zero-Token: &lt;admission-pass&gt;
-The browser performs the password computation locally.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="http"><code ><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">POST</span><span> /v1/auth/opaque/login/start</span><span style="color: light-dark(#D73A49, #F97583);"> HTTP</span><span>/</span><span style="color: light-dark(#005CC5, #79B8FF);">1.1</span></span>
+<span class="giallo-l"><span style="color: light-dark(#22863A, #85E89D);">X-Permesi-Zero-Token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &lt;admission-pass&gt;</span></span></code></pre>
+<p>The browser performs the password computation locally.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Check admission and begin sign-in"  hidden>
         <p class="direction">Permesi → Browser</p>
         <h3>Password challenge</h3><p>Permesi checks the pass against its fresh local key snapshot, saves the pending exchange, and returns a password challenge. The browser still has to finish the proof.</p>
-        <details><summary>Technical details</summary><pre>POST /v1/auth/opaque/login/finish uses a fresh admission credential. Permesi verifies the proof and account state before issuing a session or an MFA challenge. OAuth and existing-session endpoints apply their own checks.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p><code>POST /v1/auth/opaque/login/finish</code> uses a fresh admission credential. Permesi verifies the proof and account state before issuing a session or an MFA challenge. OAuth and existing-session endpoints apply their own checks.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article>
     </div></div>
   </section>
@@ -515,24 +590,48 @@ The browser performs the password computation locally.</pre><a href="https://git
       <article data-heading="Route to the requested service" data-counts="1 1" >
         <p class="direction">Browser → Ingress</p>
         <h3>Public HTTPS request</h3><p>Both APIs have public entry points. In the local stack, HAProxy routes by hostname and path to the web app, Genesis, or Permesi.</p>
-        <details><summary>Technical details</summary><pre>Example deployment: one replica in each service pool to start. Edge and core describe different responsibilities. Public avatar, profile.json and vCard routes proxy directly to Permesi.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Example deployment: one replica in each service pool to start. Edge and core describe different responsibilities. Public avatar, profile.json and vCard routes proxy directly to Permesi.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Add admission replicas" data-counts="3 1" hidden>
         <p class="direction">Ingress → Genesis</p>
         <h3>Admission traffic</h3><p>This example adds two Genesis replicas while leaving Permesi at one. Requests for admission can reach any replica in the Genesis pool.</p>
-        <details><summary>Technical details</summary><pre>Genesis checks the console client and records each issued token ID in the genesis database under genesis_runtime. Its Ed25519 signatures use OpenBao Transit.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Genesis checks the console client and records each issued token ID in the <code>genesis</code> database under <code>genesis_runtime</code>. Its Ed25519 signatures use OpenBao Transit.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Grow the identity pool separately" data-counts="3 2" hidden>
         <p class="direction">Ingress → Permesi</p>
         <h3>Identity traffic</h3><p>Now add a second Permesi replica. The Genesis pool stays at three. Login, session, OAuth, and public identity traffic scale independently.</p>
-        <details><summary>Technical details</summary><pre>Shared SQL connections, transaction contention, and signing capacity constrain both pools. Avatar reads and uploads run on isolated concurrency pools.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Shared SQL connections, transaction contention, and signing capacity constrain both pools. Avatar reads and uploads run on isolated concurrency pools.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Continue a login on another replica" data-counts="3 2" hidden>
         <p class="direction">Permesi → PostgreSQL</p>
         <h3>Consume saved exchange</h3><p>One Permesi replica can start a password or passkey exchange and another can finish it. Both use the same durable exchange record.</p>
-        <details><summary>Technical details</summary><pre>Permesi uses permesi_runtime in the permesi database for sealed exchanges, sessions, grants, and avatar metadata. Genesis has a separate database and role. Both obtain leased database credentials from OpenBao.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Permesi uses <code>permesi_runtime</code> in the <code>permesi</code> database for sealed exchanges, sessions, grants, and avatar metadata. Genesis has a separate database and role. Both obtain leased database credentials from OpenBao.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article><article data-heading="Refresh core-approved keys" data-counts="3 2" hidden>
         <p class="direction">OpenBao → Permesi</p>
         <h3>Approved key snapshot</h3><p>A background reader on each Permesi replica loads approved admission keys from core-controlled OpenBao. The request handler verifies each pass locally.</p>
-        <details><summary>Technical details</summary><pre>KV record: admission-authority
-Verification requires a current snapshot. An unknown key ID or expired snapshot fails locally. Genesis publishes /paserk.json for inspection.</pre><a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a></details>
+        <details>
+          <summary>Technical details</summary>
+          <div class="inspector-detail"><p>Verification requires a current snapshot of <code>admission-authority</code>. An unknown key ID or expired snapshot fails locally. Genesis publishes <code>/paserk.json</code> for inspection.</p>
+</div>
+          <a href="https://github.com/permesi/permesi/blob/main/docs/architecture.md">Read the reference ↗</a>
+        </details>
       </article>
     </div></div>
   </section>
@@ -601,35 +700,27 @@ Verification requires a current snapshot. An unknown key ID or expired snapshot 
 
       <div class="snippet-panel" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar" data-panel="0">
         <p class="snippet-caption">Embed a published avatar without authentication or API keys. Permesi serves WebP variants at <code>64</code>, <code>128</code>, <code>256</code>, and <code>512</code> px.</p>
-        <div class="snippet-code">
-          <pre><code>&lt;img
-  src="https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128"
-  alt="Alice Example"
-  width="128"
-  height="128"
-/&gt;</code></pre>
-          <button type="button" class="copy-button" data-copy-snippet aria-label="Copy avatar HTML example">Copy</button>
-        </div>
+        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="html"><code ><span class="giallo-l"><span>&lt;</span><span style="color: light-dark(#22863A, #85E89D);">img</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  src</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  alt</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Alice Example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  width</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  height</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">128</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>/&gt;</span></span></code></pre>
         <p class="snippet-note"><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">Read the avatar &amp; public identity guide ↗</a></p>
       </div>
 
       <div class="snippet-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" data-panel="1" hidden>
         <p class="snippet-caption">Consume only explicitly published attributes via JSON or <code>/vcard</code> without OAuth client registration. Internal IDs, emails, and OIDC subjects are never serialized.</p>
-        <div class="snippet-code">
-          <pre><code>curl -s https://permesi.com/alice/profile.json
-
-{
-  "version": "1",
-  "public_id": "0195c7a0-0000-4000-8000-000000000001",
-  "username": "alice",
-  "display_name": "Alice Example",
-  "headline": "Software engineer",
-  "profile_url": "https://permesi.com/0195c7a0-0000-4000-8000-000000000001",
-  "avatar_url": "https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256",
-  "links": [{ "label": "Website", "url": "https://alice.example" }]
-}</code></pre>
-          <button type="button" class="copy-button" data-copy-snippet aria-label="Copy profile JSON example">Copy</button>
-        </div>
+        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://permesi.com/alice/profile.json</span></span></code></pre><pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="json"><code ><span class="giallo-l"><span>{</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">version</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">1</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">public_id</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">0195c7a0-0000-4000-8000-000000000001</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">username</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">alice</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">display_name</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Alice Example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">headline</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Software engineer</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">profile_url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://permesi.com/0195c7a0-0000-4000-8000-000000000001</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">avatar_url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://avatars.permesicontent.com/a/0195c7a0-0000-4000-8000-000000000001?s=256</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">links</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span> [</span><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">label</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Website</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> &quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">url</span><span style="color: light-dark(#005CC5, #79B8FF);">&quot;</span><span>:</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://alice.example</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>]</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
         <p class="snippet-note"><a href="https://github.com/permesi/permesi/blob/main/docs/public-identity.md">View the full response schema ↗</a></p>
       </div>
 
@@ -642,11 +733,8 @@ Verification requires a current snapshot. An unknown key ID or expired snapshot 
           </span>
           <span class="signin-meta">Standard OIDC discovery · S256 PKCE · Passkeys &amp; MFA</span>
         </div>
-        <div class="snippet-code">
-          <pre><code># Standard OpenID Connect discovery
-curl -sS https://auth.permesi.com/.well-known/openid-configuration</code></pre>
-          <button type="button" class="copy-button" data-copy-snippet aria-label="Copy OpenID Connect example">Copy</button>
-        </div>
+        <pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Standard OpenID Connect discovery</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">curl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">sS</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://auth.permesi.com/.well-known/openid-configuration</span></span></code></pre>
         <p class="snippet-note"><a href="https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md">Connect your first app ↗</a></p>
       </div>
     </div>

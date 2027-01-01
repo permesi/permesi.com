@@ -613,9 +613,7 @@ documentation, and link it.</p>
 <li>
 <p>Add its case to <code>CASES</code> in <code>auth/tests/providers/every.rs</code>: the same facts once more, written down independently. The tests then
 run it through a complete sign-in and all refusals:</p>
-<pre><code data-lang="sh">cargo test --locked -p permesi --all-features --lib -- provider catalog
-</code></pre>
-</li>
+<pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">cargo</span><span style="color: light-dark(#032F62, #9ECBFF);"> test</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-locked</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">p</span><span style="color: light-dark(#032F62, #9ECBFF);"> permesi</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-all-features</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-lib</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-</span><span style="color: light-dark(#032F62, #9ECBFF);"> provider</span><span style="color: light-dark(#032F62, #9ECBFF);"> catalog</span></span></code></pre></li>
 <li>
 <p>Try it with a real registration, and add it to the tables above.</p>
 </li>

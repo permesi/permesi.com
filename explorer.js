@@ -132,24 +132,4 @@ if (snippetBox) {
       }
     });
   });
-
-  if (navigator.clipboard?.writeText) {
-    snippetBox.querySelectorAll("[data-copy-snippet]").forEach(button => {
-      let reset;
-      button.addEventListener("click", async () => {
-        const pre = button.closest(".snippet-code")?.querySelector("pre");
-        if (!pre) return;
-        clearTimeout(reset);
-        try {
-          await navigator.clipboard.writeText(pre.textContent.trimEnd());
-          button.textContent = "Copied";
-        } catch {
-          button.textContent = "Copy failed";
-        }
-        reset = setTimeout(() => { button.textContent = "Copy"; }, 2000);
-      });
-    });
-  } else {
-    snippetBox.querySelectorAll("[data-copy-snippet]").forEach(button => { button.hidden = true; });
-  }
 }
