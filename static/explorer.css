@@ -19,7 +19,7 @@
 .hero h1 {
   margin-top: .7rem;
   font-size: clamp(3.2rem, 6.6vw, 6.25rem);
-  font-weight: 720;
+  font-weight: 500;
   line-height: .98;
   letter-spacing: -.075em;
   text-wrap: pretty;
