@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 Allow: /
-Sitemap: https://www.permesi.com/sitemap.xml
+Sitemap: https://www.permesi.dev/sitemap.xml

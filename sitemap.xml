@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://www.permesi.com/</loc>
+        <loc>https://www.permesi.dev/</loc>
     </url>
     <url>
-        <loc>https://www.permesi.com/start-here/</loc>
+        <loc>https://www.permesi.dev/docs/sign-in-providers/</loc>
+    </url>
+    <url>
+        <loc>https://www.permesi.dev/start-here/</loc>
     </url>
 </urlset>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start here · Permesi</title>
   <meta name="description" content="Run Permesi locally, verify a test account, and claim the first platform operator.">
-  <link rel="canonical" href="https://www.permesi.com/start-here/">
+  <link rel="canonical" href="https://www.permesi.dev/start-here/">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <script>
     try {
@@ -31,8 +31,6 @@
             <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
           </svg>Permesi
         </a>
-        <span class="header-dot" aria-hidden="true">·</span>
-        <span class="header-description">Your identity, everywhere</span>
       </div>
       <button class="theme-toggle" type="button" data-theme-toggle hidden>
         <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
@@ -72,13 +70,12 @@
         </svg>
       </button>
       <nav aria-label="Main">
-        <a href="/#identity">Public identity</a>
+        <a href="https://permesi.oauth.how/">OAuth lab <span aria-hidden="true">↗</span></a>
         <a href="/#architecture">Architecture</a>
         <a href="/start-here/" aria-current="page">Get started</a>
         <a href="/#documentation">Docs</a>
-        <a href="https://github.com/permesi/permesi">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://permesi.dev/login">Log in</a>
-        <a href="https://permesi.dev/signup">Sign up</a>
+        <a href="https://permesi.dev/login">Sign in</a>
+        <a href="https://permesi.dev/signup">Create account</a>
       </nav>
     </div>
   </header>
@@ -88,7 +85,8 @@
   <header class="guide-header">
     <p class="eyebrow">Local setup guide</p>
     <h1 id="guide-title">Start here</h1>
-    <p>Run Permesi locally, verify a test account, and claim the first platform operator.</p>
+    <p class="guide-description">Run Permesi locally, verify a test account, and claim the first platform operator.</p>
+    
   </header>
 
   
@@ -97,23 +95,50 @@
       <p class="eyebrow">On this page</p>
       <ol>
         
-        <li><a href="#1-prepare-the-host">1. Prepare the host</a></li>
+        <li>
+          <a href="#1-prepare-the-host">1. Prepare the host</a>
+          
+        </li>
         
-        <li><a href="#2-install-tools-and-prepare-the-web-build">2. Install tools and prepare the web build</a></li>
+        <li>
+          <a href="#2-install-tools-and-prepare-the-web-build">2. Install tools and prepare the web build</a>
+          
+        </li>
         
-        <li><a href="#3-run-the-preflight">3. Run the preflight</a></li>
+        <li>
+          <a href="#3-run-the-preflight">3. Run the preflight</a>
+          
+        </li>
         
-        <li><a href="#4-start-the-stack">4. Start the stack</a></li>
+        <li>
+          <a href="#4-start-the-stack">4. Start the stack</a>
+          
+        </li>
         
-        <li><a href="#5-check-health-through-https">5. Check health through HTTPS</a></li>
+        <li>
+          <a href="#5-check-health-through-https">5. Check health through HTTPS</a>
+          
+        </li>
         
-        <li><a href="#6-register-a-test-account">6. Register a test account</a></li>
+        <li>
+          <a href="#6-register-a-test-account">6. Register a test account</a>
+          
+        </li>
         
-        <li><a href="#7-verify-and-sign-in">7. Verify and sign in</a></li>
+        <li>
+          <a href="#7-verify-and-sign-in">7. Verify and sign in</a>
+          
+        </li>
         
-        <li><a href="#8-claim-the-first-operator">8. Claim the first operator</a></li>
+        <li>
+          <a href="#8-claim-the-first-operator">8. Claim the first operator</a>
+          
+        </li>
         
-        <li><a href="#next-step-kubernetes-rehearsal">Next step: Kubernetes rehearsal</a></li>
+        <li>
+          <a href="#next-step-kubernetes-rehearsal">Next step: Kubernetes rehearsal</a>
+          
+        </li>
         
       </ol>
     </nav>
@@ -170,7 +195,7 @@ curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
 </code></pre>
 <p><strong>Success.</strong> <code>just status</code> reports the containers, PostgreSQL schema, unsealed OpenBao, healthy Mailpit, healthy RustFS (<code>permesi-avatars</code> bucket), and both services as healthy. Both HTTPS endpoints return JSON with <code>"status":"ok"</code>. In your browser, open the app and the mail inbox:</p>
 <table><thead><tr><th>Service</th><th>Local address</th></tr></thead><tbody>
-<tr><td>Web app (Account &amp; Developer Console)</td><td><a rel="external" href="https://permesi.localhost:8443">https://permesi.localhost:8443</a></td></tr>
+<tr><td>Web app</td><td><a rel="external" href="https://permesi.localhost:8443">https://permesi.localhost:8443</a></td></tr>
 <tr><td>Genesis health</td><td><a rel="external" href="https://genesis.permesi.localhost:8443/health">https://genesis.permesi.localhost:8443/health</a></td></tr>
 <tr><td>Permesi health</td><td><a rel="external" href="https://auth.permesi.localhost:8443/health">https://auth.permesi.localhost:8443/health</a></td></tr>
 <tr><td>Mailpit inbox</td><td><a rel="external" href="http://127.0.0.1:8025">http://127.0.0.1:8025</a></td></tr>
@@ -186,7 +211,7 @@ curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
 <h2 id="7-verify-and-sign-in">7. Verify and sign in</h2>
 <p>Open <a rel="external" href="http://127.0.0.1:8025">Mailpit</a> in the <strong>same browser profile</strong> you used to sign up. Open the newest verification message for <code>operator@example.test</code>. Follow the link, select <strong>Verify email</strong>, then choose <strong>Continue to sign in</strong>.</p>
 <p>On the sign-in page, select <strong>Use password instead</strong>, enter the same test email and password, and select <strong>Continue with password</strong>.</p>
-<p><strong>Success.</strong> The verification page says <strong>Email verified. You can sign in now.</strong> Signing in opens your <strong>Personal account</strong> dashboard (<code>/account</code>), where you can configure an optional public profile and universal avatar (stored in local RustFS) or open the <strong>Developer console</strong> (<code>/console</code>) to manage organizations and OAuth clients.</p>
+<p><strong>Success.</strong> The verification page confirms your email address. Signing in opens your account page (<code>/account</code>), where you can manage your security settings and choose whether to publish a profile or avatar. Claim operator access in the next step to manage applications and their OAuth clients.</p>
 <p><strong>If it fails.</strong> If the message is missing, check Mailpit’s status and Permesi’s logs for SMTP or outbox errors. If the link fails, confirm the original profile and the exact HTTPS hostname and port. The <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/docs/registration-security.md">registration reference</a> explains why the link needs the signup browser and can only be used once.</p>
 <h2 id="8-claim-the-first-operator">8. Claim the first operator</h2>
 <p>While signed in, open <a rel="external" href="https://permesi.localhost:8443/console/admin/claim">Admin Claim</a>. In a private editor, open the application checkout’s <code>.envrc</code>. Copy the value of <code>PERMESI_OPERATOR_TOKEN</code> without the surrounding quotes, paste it into <strong>OpenBao token</strong>, and select <strong>Bootstrap operator</strong>.</p>
@@ -195,6 +220,7 @@ curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
 <pre><code data-lang="sh">mise exec -- just operator-token
 </code></pre>
 <p>If the claim button is missing, confirm you’re signed in to the right checkout. Bootstrap closes once the first operator is assigned. An existing operator uses <strong>Elevate</strong> for a temporary admin session. See <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/SETUP.md#7-initial-platform-bootstrap">Initial Platform Bootstrap</a>.</p>
+<p>To test an OpenID Connect integration on your new instance, follow <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/docs/connect-your-first-app.md">Connect your first app</a>.</p>
 <h2 id="next-step-kubernetes-rehearsal">Next step: Kubernetes rehearsal</h2>
 <p>Repeat the journey in an empty, disposable Kubernetes environment with external PostgreSQL and OpenBao and a private Mailpit relay. Follow <a rel="external" href="https://github.com/permesi/permesi/issues/21">issue #21</a>, the <a rel="external" href="https://github.com/permesi/permesi/blob/sandbox/SETUP.md">application setup guide</a>, and the <a rel="external" href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md#qualifying-candidate-application-images">Helm candidate procedure</a>. Use matching application images and SQL, and record the application and Helm commits, all three image digests, the OpenBao authentication mode, and the result of each check.</p>
 </div>
@@ -217,9 +243,9 @@ curl --fail --silent --show-error https://auth.permesi.localhost:8443/health
         </svg>Permesi
       </a>
       <nav aria-label="Footer">
-        <a href="https://github.com/permesi/permesi/blob/sandbox/docs/public-identity.md">Public identity</a>
-        <a href="https://github.com/permesi/permesi/blob/sandbox/docs/README.md">Technical reference</a>
-        <a href="https://github.com/permesi/permesi/blob/sandbox/LICENSE">BSD 3-Clause</a>
+        <a href="/#identity">Public profiles</a>
+        <a href="https://github.com/permesi/permesi">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/permesi/permesi/blob/main/LICENSE">BSD 3-Clause</a>
         <a href="https://github.com/permesi/permesi/issues">Issues</a>
       </nav>
     </div>
