@@ -5,8 +5,19 @@ insert_anchor_links = "none"
 
 [extra]
 eyebrow = "Authentication guide"
+icon = "permesi"
 source_path = "docs/sign-in-providers.md"
 source_revision = "79aafcb4e892914eb6aaef73580c27f6826dbf7b"
+
+[extra.section_icons]
+set-one-up = "settings"
+let-people-in-without-registering = "genesis"
+what-a-person-can-do = "browser"
+provider-buttons-in-an-application = "app"
+how-it-works = "network"
+settings-and-limits = "settings"
+api = "terminal"
+add-a-built-in-provider = "permesi"
 +++
 
 People can sign in with an account they already have somewhere else. An operator chooses where: nothing is on until

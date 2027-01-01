@@ -34,6 +34,10 @@ guide is in [content/start-here.md](content/start-here.md). The
 a pinned application revision and published at `/docs/sign-in-providers/` on
 both site domains.
 
+The landing page screenshots in `static/product/` come from the compiled core
+console at revision `0803e8dd` with synthetic browser-test fixtures. Refresh the
+light and dark WebP versions at both viewport sizes when those screens change.
+
 ```sh
 just check
 just build

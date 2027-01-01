@@ -5,6 +5,7 @@ insert_anchor_links = "none"
 
 [extra]
 eyebrow = "Local setup guide"
+icon = "terminal"
 +++
 
 Rehearse the account and operator checks from [issue #21](https://github.com/permesi/permesi/issues/21) on your own machine before repeating them on Kubernetes. Start with a fresh checkout and use a disposable test account. The commands below target the `sandbox` branch, which contains the Mailpit and first-operator workflow used here.

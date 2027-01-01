@@ -1,6 +1,65 @@
 +++
 title = "One door to your apps."
-description = "Give people one account for the apps you connect. Decide who can sign in to each app and let people review the access it requests."
+description = "Authentication, authorization, and identity for your applications. Connect them with OpenID Connect, decide who can sign in, and let users choose what to share."
+
+[[extra.capabilities]]
+icon = "permesi"
+title = "Passwordless sign-in"
+description = "Use WebAuthn passkeys or sign in with a provider your operator has configured."
+
+[[extra.capabilities]]
+icon = "genesis"
+title = "Explicit access control"
+description = "Set who can sign in to each application and what permissions its clients can request."
+
+[[extra.capabilities]]
+icon = "server"
+title = "Own your infrastructure"
+description = "Host the console, identity core, and Genesis admission service on infrastructure you control."
+
+[[extra.capabilities]]
+icon = "network"
+title = "Built on open standards"
+description = "Connect existing clients with OAuth 2.0 and OpenID Connect, including discovery and Authorization Code with PKCE."
+
+[[extra.capabilities]]
+icon = "eye-off"
+title = "Private by default"
+description = "Public profiles and avatars are off by default. People can review and revoke the access they grant to apps."
+
+[[extra.capabilities]]
+icon = "scale"
+title = "Permissively licensed"
+description = "Inspect, adapt, and deploy Permesi under the BSD 3-Clause license."
+
+[[extra.experiences]]
+id = "sign-in"
+icon = "permesi"
+tab = "Authentication"
+title = "Give people a familiar way to sign in."
+description = "Use a passkey or a configured provider such as Google, GitHub, or an OpenID Connect server. Password sign-in is also available."
+link = "Configure sign-in providers"
+alt = "Permesi sign-in page showing an email field, Use passkey, Use password instead, and Continue with Google."
+
+[[extra.experiences]]
+id = "applications"
+icon = "app"
+tab = "Application management"
+title = "Decide who can use each app."
+description = "Platform operators register OAuth clients, set callback URLs and scopes, and choose whether an app is open to everyone or only to people they assign."
+link = "Connect your first app"
+doc = "docs/connect-your-first-app.md"
+alt = "Permesi application overview with tabs for access, clients, and scopes."
+
+[[extra.experiences]]
+id = "account"
+icon = "browser"
+tab = "Personal identity"
+title = "Make granted access visible."
+description = "People can manage their account and passkeys, see what each connected app can access, and revoke access from the same account."
+link = "Open Connected apps"
+path = "/account/apps"
+alt = "Permesi Connected apps screen showing a connected application, its granted permissions, and a Revoke access button."
 
 [extra.snippets]
 avatar = '''
@@ -35,6 +94,13 @@ discovery = '''
 ```sh
 # Standard OpenID Connect discovery
 curl -sS https://auth.permesi.com/.well-known/openid-configuration
+```
+'''
+quickstart = '''
+```sh
+export PERMESI_HTTPS_PORT=8443
+mise exec -- just doctor
+mise exec -- just start
 ```
 '''
 
@@ -307,11 +373,3 @@ replicas = [3, 2]
 text = "A background reader on each Permesi replica loads approved admission keys from core-controlled OpenBao. The request handler verifies each pass locally."
 detail = 'Verification requires a current snapshot of `admission-authority`. An unknown key ID or expired snapshot fails locally. Genesis publishes `/paserk.json` for inspection.'
 +++
-
-## Sign-in and access for your apps
-
-**Decide who can sign in.** Make an app available to everyone with an account or restrict it to the people you assign. [See how application access works](https://github.com/permesi/permesi/blob/main/docs/applications.md)
-
-**Connect apps with OpenID Connect.** Register a client for each website, browser app, or native app you connect. Choose the callback URLs and the scopes each client can request. [Connect your first app](https://github.com/permesi/permesi/blob/main/docs/connect-your-first-app.md)
-
-**Give people control over their account.** People can sign in with a passkey, see which apps they’ve approved, and withdraw access from Connected apps. [Read how access ends](https://github.com/permesi/permesi/blob/main/docs/ending-access.md)

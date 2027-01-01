@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ config.title }} — {{ section.title }}{% endblock title %}
 {% block description %}{{ section.description }}{% endblock description %}
-{% block head %}<link rel="stylesheet" href="/explorer.css"><script src="/explorer.js" defer></script>{% endblock head %}
+{% block head %}
+<link rel="stylesheet" href="/explorer.css">
+<link rel="stylesheet" href="/landing.css">
+<script src="/explorer.js" defer></script>
+<noscript><style>[data-tabs] [role="tablist"], .demo .views, .demo .controls, .demo .sequence { display: none; } [data-tabs] [role="tabpanel"][hidden] { display: grid !important; }</style></noscript>
+{% endblock head %}
 {% block content %}
 <main id="main">
-  {% include "icons.html" %}
   <section class="hero" aria-labelledby="product-title">
     <div class="shell hero-layout">
       <div class="hero-intro">
@@ -12,40 +16,60 @@
         <h1 id="product-title">{{ section.title }}</h1>
         <p class="hero-description">{{ section.description }}</p>
         <div class="actions">
-          <a class="button" href="{{ config.extra.lab }}">Open the OAuth lab <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="{{ guide_path }}">Run Permesi locally <span aria-hidden="true">→</span></a>
+          <a class="button" href="{{ guide_path }}">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="button button-outline" href="{{ config.extra.github }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
         </div>
-        <p class="hero-note">Permesi is a prototype. Use a local stack or a disposable deployment for testing.</p>
+        <p class="trust-line">Open source <span aria-hidden="true">·</span> Self-hosted <span aria-hidden="true">·</span> BSD 3-Clause</p>
+        <p class="hero-note">Permesi is a prototype. Evaluate it locally or on a disposable deployment.</p>
       </div>
-      <figure class="sign-in-flow">
-        <figcaption>How an app signs you in</figcaption>
-        <ol>
-          <li>
-            <svg aria-hidden="true"><use href="#i-app"/></svg>
-            <div><strong>Application</strong><span>Sends you to Permesi</span></div>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-door"/></svg>
-            <div><strong>Permesi</strong><span>You sign in and review what the app asks for</span></div>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-app"/></svg>
-            <div><strong>Back to the app</strong><span>The app uses OpenID Connect to verify who signed in</span></div>
-          </li>
-        </ol>
-      </figure>
+      {% include "identity-hub.html" %}
     </div>
   </section>
+  <div class="foundation">
+    <ul class="shell" aria-label="Technology and standards">
+      <li>Rust</li><li>PostgreSQL</li><li>OAuth 2.0</li><li>OpenID Connect</li><li>WebAuthn</li>
+    </ul>
+  </div>
   <div class="shell">
-    <section class="story" aria-labelledby="sign-in-and-access-for-your-apps">{{ section.content | safe }}</section>
-    <section id="architecture" aria-labelledby="arch-heading">
-      <div class="arch-intro">
-        <h2 id="arch-heading">From sign-in to the identity core</h2>
-        <p>Follow an OpenID Connect sign-in step by step, then see how Genesis handles admission and how the services scale.</p>
+    <section class="landing-section capabilities" aria-labelledby="capabilities-heading">
+      <div class="section-heading">
+        <h2 id="capabilities-heading">Identity infrastructure, without the unnecessary complexity.</h2>
+      </div>
+      <ul class="capability-list">
+        {% for item in section.extra.capabilities %}
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg>
+          <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% include "product-showcase.html" %}
+    <section id="architecture" class="landing-section" aria-labelledby="arch-heading">
+      <div class="section-heading">
+        <h2 id="arch-heading">See how Permesi works.</h2>
+        <p>Follow a sign-in from browser to app, then trace avatar delivery, edge admission, and how Genesis and Permesi scale.</p>
       </div>
       {% include "request-flow.html" %}
     </section>
     {% include "identity-showcase.html" %}
+    <section id="developers" class="landing-section deployment" aria-labelledby="deploy-heading">
+      <div class="section-heading">
+        <h2 id="deploy-heading">Run it on your infrastructure.</h2>
+        <p>Evaluate the full stack locally with Podman, then use the container or Helm deployment guides to host an instance you control.</p>
+        <a class="button" href="{{ guide_path }}">Run Permesi locally <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="deployment-details">
+        <p>After setting up the tools in the local guide, run the preflight and start the stack from your checkout.</p>
+        {{ section.extra.snippets.quickstart | markdown | safe }}
+        <nav aria-label="Deployment resources">
+          <a href="{{ config.extra.github }}/blob/main/docs/connect-your-first-app.md">Connect your first app</a>
+          <a href="{{ config.extra.github }}/blob/main/SETUP.md">Deployment guide</a>
+          <a href="https://github.com/permesi/permesi-helm/blob/sandbox/docs/install-guide.md">Kubernetes with Helm</a>
+          <a href="{{ config.extra.github }}/blob/main/docs/architecture.md">Architecture reference</a>
+        </nav>
+      </div>
+    </section>
   </div>
   <section id="documentation" class="docs"><div class="shell docs-layout">
     <header><h2>Documentation</h2><p>Run an instance, connect your first app, and explore how Permesi works.</p></header>
@@ -56,8 +80,7 @@
       <a href="{{ config.extra.github }}/blob/main/docs/authentication-operations.md">Authentication</a>
       <a href="{{ get_url(path='@/docs/sign-in-providers.md') | replace(from=config.base_url, to='') }}">Sign-in providers</a>
       <a href="{{ config.extra.github }}/blob/main/docs/public-identity.md">Public profiles &amp; avatars</a>
-      <a href="{{ config.extra.github }}/blob/main/SETUP.md">Deploy &amp; operate</a>
-      <a href="{{ config.extra.github }}/blob/main/docs/architecture.md">Architecture &amp; security</a>
+      <a href="{{ config.extra.github }}/blob/main/docs/database-hardening.md">Database hardening</a>
       <a href="{{ config.extra.github }}/blob/main/docs/oauth-scenarios.md">Test &amp; verify</a>
       <a href="https://permesi.github.io/permesi/">API reference</a>
       <a href="{{ config.extra.github }}/blob/main/CONTRIBUTING.md">Contribute</a>

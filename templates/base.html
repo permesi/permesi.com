@@ -20,20 +20,18 @@
 {% block head %}{% endblock head %}
 </head>
 <body>
+  {% include "icons.html" %}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <div class="header-brand">
-        <a class="wordmark" href="/">
-          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-            <path d="M2 20h3"/>
-            <path d="M13 20h9"/>
-            <path d="M10 12v.01"/>
-            <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-          </svg>Permesi
-        </a>
-      </div>
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/#architecture">Architecture</a>
+        <a href="/#developers">Developers</a>
+        <a href="/#documentation"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Docs</a>
+        <a href="{{ config.extra.lab }}">OAuth lab <span aria-hidden="true">↗</span></a>
+        <a href="{{ config.extra.github }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </nav>
       <button class="theme-toggle" type="button" data-theme-toggle hidden>
         <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
         <svg data-theme-icon="light" aria-hidden="true"
@@ -71,14 +69,8 @@
           <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
         </svg>
       </button>
-      <nav aria-label="Main">
-        <a href="{{ config.extra.lab }}">OAuth lab <span aria-hidden="true">↗</span></a>
-        <a href="/#architecture">Architecture</a>
-        <a href="{{ guide_path }}"{% if page and page.relative_path == 'start-here.md' %} aria-current="page"{% endif %}>Get started</a>
-        <a href="/#documentation">Docs</a>
-        <a href="{{ app_url }}/login">Sign in</a>
-        <a href="{{ app_url }}/signup">Create account</a>
-      </nav>
+      <a class="header-sign-in" href="{{ app_url }}/login">Sign in</a>
+      <a class="button header-start" href="{{ guide_path }}"{% if page and page.relative_path == 'start-here.md' %} aria-current="page"{% endif %}>Get started</a>
     </div>
   </header>
 
@@ -86,20 +78,13 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="wordmark" href="/">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
-          <path d="M2 20h3"/>
-          <path d="M13 20h9"/>
-          <path d="M10 12v.01"/>
-          <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-        </svg>Permesi
-      </a>
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
       <nav aria-label="Footer">
         <a href="/#identity">Public profiles</a>
         <a href="{{ config.extra.github }}">GitHub <span aria-hidden="true">↗</span></a>
         <a href="{{ config.extra.github }}/blob/main/LICENSE">BSD 3-Clause</a>
         <a href="{{ config.extra.github }}/issues">Issues</a>
+        <a href="{{ app_url }}/signup">Create account</a>
       </nav>
     </div>
   </footer>

@@ -6,22 +6,30 @@
 {% block content %}
 <main id="main" class="shell guide-layout">
   <header class="guide-header">
-    {% if page.extra.eyebrow %}<p class="eyebrow">{{ page.extra.eyebrow }}</p>{% endif %}
+    {% if page.extra.eyebrow %}
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-{{ page.extra.icon | default(value='book-open') }}"/></svg>{{ page.extra.eyebrow }}</p>
+    {% endif %}
     <h1 id="guide-title">{{ page.title }}</h1>
     <p class="guide-description">{{ page.description }}</p>
     {% if page.extra.source_revision %}
-    <p class="guide-source"><a href="{{ config.extra.github }}/blob/{{ page.extra.source_revision }}/{{ page.extra.source_path }}">View source on GitHub</a> at <code>{{ page.extra.source_revision | truncate(length=8, end="") }}</code></p>
+    <p class="guide-source"><a href="{{ config.extra.github }}/blob/{{ page.extra.source_revision }}/{{ page.extra.source_path }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View source on GitHub</a> at <code>{{ page.extra.source_revision | truncate(length=8, end="") }}</code></p>
     {% endif %}
   </header>
 
   {% if page.toc %}
   <aside class="guide-sidebar">
     <nav aria-label="On this page">
-      <p class="eyebrow">On this page</p>
+      <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-list-tree"/></svg>On this page</p>
       <ol>
         {% for heading in page.toc %}
         <li>
-          <a href="#{{ heading.id }}">{{ heading.title }}</a>
+          <a href="#{{ heading.id }}">
+            {% if page.extra.section_icons %}
+              {% set section_icon = page.extra.section_icons[heading.id] | default(value='') %}
+              {% if section_icon %}<svg class="icon" aria-hidden="true"><use href="#i-{{ section_icon }}"/></svg>{% endif %}
+            {% endif %}
+            {{ heading.title }}
+          </a>
           {% if page.extra.source_revision and heading.children %}
           <ol>
             {% for subheading in heading.children %}
