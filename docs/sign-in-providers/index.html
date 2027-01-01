@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign-in providers · Permesi</title>
+  <meta name="description" content="Configure built-in and custom OpenID Connect providers so people can sign in with an account they already have.">
+  <link rel="canonical" href="https://www.permesi.com/docs/sign-in-providers/">
+  
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-color="light">
+  <meta name="theme-color" content="#101622" media="(prefers-color-scheme: dark)" data-theme-color="dark">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    try {
+      const theme = localStorage.getItem("permesi-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="i-door" viewBox="0 0 24 24">
+      <path d="M13 4h3a2 2 0 0 1 2 2v14"/>
+      <path d="M2 20h3"/>
+      <path d="M13 20h9"/>
+      <path d="M10 12v.01"/>
+      <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
+    </symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></symbol>
+    <symbol id="i-ingress" viewBox="0 0 24 24"><path d="M12 3v8m-8 8v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4m-19-3 3 3 3-3m10 0 3 3 3-3"/></symbol>
+    <symbol id="i-genesis" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-permesi" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+    <symbol id="i-postgres" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></symbol>
+    <symbol id="i-openbao" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-7 7M10 21H3v-7m0 7 7-7"/></symbol>
+    <symbol id="i-profile-avatar" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="32" fill="#111827"/>
+      <circle cx="32" cy="24" r="10" fill="#e2e8f0"/>
+      <path d="M14 54c3-11 10-16 18-16s15 5 18 16" fill="#94a3b8"/>
+    </symbol>
+    <!-- Lucide icons. See /lucide-LICENSE.txt. -->
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+    <symbol id="i-list-tree" viewBox="0 0 24 24"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></symbol>
+  </defs>
+</svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/#architecture">Architecture</a>
+        <a href="/#developers">Developers</a>
+        <a href="/#documentation"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Docs</a>
+        <a href="https://permesi.oauth.how/">OAuth lab <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/permesi/permesi"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden>
+        <!-- Lucide Sun and Moon. See /lucide-LICENSE.txt. -->
+        <svg data-theme-icon="light" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg data-theme-icon="dark" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+      </button>
+      <a class="header-sign-in" href="https://permesi.com/login">Sign in</a>
+      <a class="button header-start" href="/start-here/">Get started</a>
+    </div>
+  </header>
+
+  
+<main id="main" class="shell guide-layout">
+  <header class="guide-header">
+    
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>Authentication guide</p>
+    
+    <h1 id="guide-title">Sign-in providers</h1>
+    <p class="guide-description">Configure built-in and custom OpenID Connect providers so people can sign in with an account they already have.</p>
+    
+    <p class="guide-source"><a href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/sign-in-providers.md"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View source on GitHub</a> at <code>79aafcb4</code></p>
+    
+  </header>
+
+  
+  <aside class="guide-sidebar">
+    <nav aria-label="On this page">
+      <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-list-tree"/></svg>On this page</p>
+      <ol>
+        
+        <li>
+          <a href="#set-one-up">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+            
+            Set one up
+          </a>
+          
+          <ol>
+            
+            <li><a href="#google">Google</a></li>
+            
+            <li><a href="#microsoft">Microsoft</a></li>
+            
+            <li><a href="#github">GitHub</a></li>
+            
+            <li><a href="#gitlab">GitLab</a></li>
+            
+            <li><a href="#discord">Discord</a></li>
+            
+            <li><a href="#another-permesi">Another Permesi</a></li>
+            
+            <li><a href="#add-a-server-of-your-own">Add a server of your own</a></li>
+            
+            <li><a href="#the-address-of-a-server">The address of a server</a></li>
+            
+            <li><a href="#change-or-turn-it-off">Change or turn it off</a></li>
+            
+          </ol>
+          
+        </li>
+        
+        <li>
+          <a href="#let-people-in-without-registering">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-genesis"/></svg>
+            
+            Let people in without registering
+          </a>
+          
+          <ol>
+            
+            <li><a href="#what-counts">What counts</a></li>
+            
+            <li><a href="#personal-and-company-accounts">Personal and company accounts</a></li>
+            
+            <li><a href="#accounts-without-a-password">Accounts without a password</a></li>
+            
+          </ol>
+          
+        </li>
+        
+        <li>
+          <a href="#what-a-person-can-do">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg>
+            
+            What a person can do
+          </a>
+          
+        </li>
+        
+        <li>
+          <a href="#provider-buttons-in-an-application">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>
+            
+            Provider buttons in an application
+          </a>
+          
+        </li>
+        
+        <li>
+          <a href="#how-it-works">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>
+            
+            How it works
+          </a>
+          
+          <ol>
+            
+            <li><a href="#errors-on-the-page">Errors on the page</a></li>
+            
+          </ol>
+          
+        </li>
+        
+        <li>
+          <a href="#settings-and-limits">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+            
+            Settings and limits
+          </a>
+          
+        </li>
+        
+        <li>
+          <a href="#api">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+            
+            API
+          </a>
+          
+        </li>
+        
+        <li>
+          <a href="#add-a-built-in-provider">
+            
+              
+              <svg class="icon" aria-hidden="true"><use href="#i-permesi"/></svg>
+            
+            Add a built-in provider
+          </a>
+          
+        </li>
+        
+      </ol>
+    </nav>
+  </aside>
+  
+
+  <article class="guide" aria-labelledby="guide-title">
+    <div class="prose"><p>People can sign in with an account they already have somewhere else. An operator chooses where: nothing is on until
+the operator enters the registration that the provider gave to this instance.</p>
+<table><thead><tr><th>Provider</th><th>Server</th><th>Permanent identity</th><th>Address proof for new people</th></tr></thead><tbody>
+<tr><td>Google</td><td>Fixed</td><td>ID token subject</td><td>Verified Gmail or Google Workspace address</td></tr>
+<tr><td>Microsoft</td><td>Fixed</td><td>Tenant and ID token subject</td><td>Email and verified domain owner in the ID token</td></tr>
+<tr><td>GitHub</td><td>Fixed</td><td>Account number from <code>/user</code></td><td>Verified primary email from <code>/user/emails</code></td></tr>
+<tr><td>GitLab</td><td>GitLab.com or your own</td><td>ID token subject</td><td>Verified email in the ID token</td></tr>
+<tr><td>Discord</td><td>Fixed</td><td>Account number from <code>/users/@me</code></td><td>Verified email in the same reply</td></tr>
+<tr><td>Permesi</td><td>The other server</td><td>ID token subject</td><td>Verified email from <code>/userinfo</code> for that subject</td></tr>
+<tr><td><a href="https://www.permesi.com/docs/sign-in-providers/#add-a-server-of-your-own">A server you add</a></td><td>The one you enter</td><td>ID token subject</td><td>Verified email in a domain that you entered</td></tr>
+</tbody></table>
+<p>There are two ways to use a provider.</p>
+<ul>
+<li><strong>Connect it.</strong> If you already have an account here, sign in as usual, open <strong>Security</strong> and choose <strong>Connect</strong>.
+Confirm with your password or passkey. Do this once for each provider you want to use.</li>
+<li><strong>Come in without registering.</strong> An operator can let new people in through any provider. The default is
+<strong>Nobody</strong>. See <a href="https://www.permesi.com/docs/sign-in-providers/#let-people-in-without-registering">who may come in</a>.</li>
+</ul>
+<p><strong>Turning a provider on connects nobody, even the operator who turned it on.</strong> Until you connect it,
+<strong>Continue with GitHub</strong> cannot sign you in to your existing account. When Permesi needs only the account
+number, it requests no scope and GitHub may show “Public data only”.</p>
+<p>Permesi never connects an existing account because the e-mail address is the same. Otherwise whoever controls an address
+at the provider could take over the account that uses it here. Connecting never requests an email address.
+Sign-in asks for one only when the provider can admit people or has already brought somebody in. An existing
+connection uses the permanent identifier alone. A person who first came in through the provider needs fresh
+address proof on each sign-in with it, even after a switch back to <strong>Nobody</strong>.</p>
+<p>Applications that receive the <code>email</code> scope can read <code>email_verified: true</code> from UserInfo for a new account,
+just as after a confirmed registration by email. This records the proof accepted at signup. It does not
+guarantee continued control of a mailbox or membership in a company.</p>
+<h2 id="set-one-up">Set one up</h2>
+<p>You need to be a <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/operator-designation.md">platform operator</a>.</p>
+<ol>
+<li>
+<p>Prepare OpenBao. The client secret is encrypted with the Transit key <code>identity-providers</code>. The
+<a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/openbao/contrib/opentofu/README.md">OpenTofu module</a> creates the key and lets Permesi use it.</p>
+</li>
+<li>
+<p>If you restrict outgoing connections, let the API servers reach the provider over HTTPS. With the
+<a rel="external" href="https://github.com/permesi/permesi-helm">Helm chart</a>, add it to the egress rules.</p>
+<table><thead><tr><th>Provider</th><th>Hosts</th></tr></thead><tbody>
+<tr><td>Google</td><td><code>oauth2.googleapis.com</code></td></tr>
+<tr><td>Microsoft</td><td><code>login.microsoftonline.com</code></td></tr>
+<tr><td>GitHub</td><td><code>github.com</code>, <code>api.github.com</code></td></tr>
+<tr><td>GitLab, Permesi</td><td>The server you enter</td></tr>
+<tr><td>A server you add</td><td>Every host that the check shows, also the one of the signing keys</td></tr>
+<tr><td>Discord</td><td><code>discord.com</code></td></tr>
+</tbody></table>
+</li>
+<li>
+<p>In the Permesi console open <strong>Platform Admin → Sign-in Providers</strong> and open the provider. The page shows the steps
+at the provider and the return address to enter there. It is always <code>&lt;issuer&gt;/v1/auth/provider/&lt;provider&gt;/callback</code>.</p>
+</li>
+<li>
+<p>Enter the client ID and secret, keep <strong>People can use it</strong> ticked and save. The console asks for your password if
+you have not entered it in the last ten minutes.</p>
+</li>
+<li>
+<p>Connect your own account under <strong>Account → Security</strong>, sign out, and sign in with it.</p>
+</li>
+</ol>
+<p>Use a registration of its own for each environment, and only for Permesi.</p>
+<h3 id="google">Google</h3>
+<ol>
+<li>In the <a rel="external" href="https://console.cloud.google.com/auth/overview">Google Cloud console</a> choose or create a project and
+open <strong>Google Auth Platform</strong>.</li>
+<li><strong>Branding:</strong> enter the name people should see, a support address, your website and its privacy policy.</li>
+<li><strong>Audience:</strong> choose <strong>External</strong> so that people outside of your own Google organization can use it. While
+the status is <strong>Testing</strong>, only the <a rel="external" href="https://support.google.com/cloud/answer/15549945">test users you list</a>
+can sign in. Choose <strong>Publish app</strong> when you are ready.</li>
+<li><strong>Clients:</strong> choose <strong>Create client</strong> and the type <strong>Web application</strong>. Under <strong>Authorized redirect URIs</strong>
+add the return address, character by character. JavaScript origins stay empty.</li>
+<li>Copy the client ID and the client secret. Google shows the secret only now.</li>
+<li>For new people, allow <code>openid email</code>. Permesi requires a verified Gmail address or a managed account
+with the Workspace domain in <code>hd</code>.</li>
+</ol>
+<h3 id="microsoft">Microsoft</h3>
+<ol>
+<li>In the <a rel="external" href="https://entra.microsoft.com">Microsoft Entra admin center</a> open <strong>Entra ID → App registrations</strong> and choose
+<a rel="external" href="https://learn.microsoft.com/entra/identity-platform/quickstart-register-app"><strong>New registration</strong></a>.</li>
+<li>As <strong>Supported account types</strong> choose <strong>Any Entra ID Tenant + Personal Microsoft accounts</strong>. Permesi supports only
+this type.</li>
+<li>Add the return address as a redirect URI of the type <strong>Web</strong>.</li>
+<li>Copy the <strong>Application (client) ID</strong>, create a client secret, and copy its value. Its ID is not the secret.</li>
+<li>For <strong>Anyone</strong>, open <strong>Manifest</strong> and add <code>{"name":"xms_edov"}</code> to the <code>optionalClaims.idToken</code> array.
+Keep any existing entries and save. See <a rel="external" href="https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims">configuring optional claims</a>.</li>
+</ol>
+<p>Permesi requests <code>openid email</code> when it needs an address. Microsoft documents
+<a rel="external" href="https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims-reference"><code>xms_edov</code></a> as a Boolean
+about the <strong>domain owner</strong>. An administrator can set an email address. This claim gives no independent proof
+that the person read a message there. Choose <strong>Anyone</strong> only if you accept that distinction. Permesi requires
+both a usable email and the Boolean <code>true</code> in the ID token. Personal accounts have no exception. A missing claim
+or the string <code>"true"</code> does not qualify.</p>
+<p>A secret of Microsoft expires. Note the day and enter a new one before it. Microsoft also gives a person
+<a rel="external" href="https://learn.microsoft.com/entra/identity-platform/id-token-claims-reference">another identifier for every client ID</a>,
+so with another registration everybody has to disconnect and connect again. A company can require that its administrator
+allows an app first.</p>
+<h3 id="github">GitHub</h3>
+<p>Under <strong>Settings → Developer settings → OAuth apps</strong> of your account or organization choose <strong>New OAuth app</strong>, and enter
+the return address as <strong>Authorization callback URL</strong>. Then generate a client secret. A GitHub App is something else and is
+not needed. For new people Permesi asks for <a rel="external" href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps"><code>user:email</code></a>.
+It uses the same access token for <code>/user</code> and <a rel="external" href="https://docs.github.com/en/rest/users/emails#list-email-addresses-for-the-authenticated-user"><code>GET /user/emails?per_page=100</code></a>,
+then discards it. Only a single verified primary address counts. A secondary address, a public profile address
+or a <a rel="external" href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">privacy alias</a> at
+<code>users.noreply.github.com</code> cannot replace it. A missing permission or a 403 or 404 on the list gives no proof.</p>
+<h3 id="gitlab">GitLab</h3>
+<p>Add an <a rel="external" href="https://docs.gitlab.com/integration/oauth_provider/">application</a> for your user, a group or the whole server, with
+the return address as redirect URI, <strong>Confidential</strong> ticked and the scopes <code>openid</code> and <code>email</code>. Update existing
+registrations before selecting <strong>Anyone</strong>. GitLab supplies <a rel="external" href="https://docs.gitlab.com/integration/openid_connect_provider/"><code>email</code> and <code>email_verified</code></a>
+in the ID token when the application has the email scope: the primary address, or only a public one in old versions.
+For another server, replace <code>https://gitlab.com</code> with its address. <strong>Choose Anyone only for a server you trust.</strong>
+Its operators can claim any address.</p>
+<h3 id="discord">Discord</h3>
+<p>Create an application in the <a rel="external" href="https://discord.com/developers/applications">developer portal</a>. Its <strong>OAuth2</strong> page
+has the client ID and secret, and the list of redirects for the return address. Permesi requests <code>identify</code> alone
+for identity, and <code>identify email</code> when it also needs an address. The <a rel="external" href="https://docs.discord.com/developers/resources/user#get-current-user">current user</a>
+must have an <code>email</code> and <code>verified</code> must be true.</p>
+<h3 id="another-permesi">Another Permesi</h3>
+<p>On the other server an operator creates an <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/connect-your-first-app.md">application</a> of the kind <strong>Website with a server</strong>
+with the return address as its callback address, and decides there who may sign in. Enter its client ID and secret here
+together with the address of that server, which is its <code>PERMESI_OIDC_ISSUER</code>. Allow the <code>email</code> scope alongside
+<code>openid</code> for <strong>Anyone</strong>. <strong>Choose Anyone only for a server you trust.</strong> Its operators can claim any address.
+Permesi returns the address only through <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/services/permesi/src/oauth/userinfo.rs">UserInfo</a>. The same
+exchange supplies the access token. The <code>sub</code> in the response must exactly match the ID token's subject.</p>
+<h3 id="add-a-server-of-your-own">Add a server of your own</h3>
+<p>Any server that speaks OpenID Connect can be added, such as Keycloak or a Microsoft Entra tenant, up to 16 of them.
+It needs a discovery document, the authorization code flow with a client secret, PKCE with <code>S256</code>, and ID tokens signed
+with <code>RS256</code>, <code>PS256</code> or <code>ES256</code>. A server that names other PKCE methods but not <code>S256</code> is refused. One whose document says
+nothing about PKCE is accepted <strong>without a notice</strong>: Permesi sends the challenge anyway but can't know whether the server checks it.
+The one-time <code>state</code> with its cookie and the nonce in the signed ID token protect the sign-in there. Ask the makers of
+the server, and prefer one that says so.</p>
+<ol>
+<li>Under <strong>Sign-in Providers</strong> choose <strong>Add a server</strong>. Enter the name that people see on the button, an identifier such as
+<code>oidc_acme</code>, and the issuer: the address before <code>/.well-known/openid-configuration</code>, with its path. The identifier is part
+of the return address, <code>&lt;issuer of this server&gt;/v1/auth/provider/oidc_acme/callback</code>. It and the issuer never change after
+saving. The name can't be the one of another provider, contain <code>/</code>, <code>\</code> or <code>:</code>, or mix Latin, Cyrillic,
+Greek and Cherokee letters. Small capitals and similar letters of phonetic writing, such as <code>ɢ</code> or <code>ᴏ</code>, are refused too.</li>
+<li>Choose <strong>Check server</strong>. Permesi reads the document and shows every address it would use. Look at the hosts that differ
+from the one you entered, and confirm them: people type their password at one, and the token address receives the client
+secret. If you restrict outgoing connections, allow all of these hosts. Nothing is stored yet.</li>
+<li>Register the return address from the page at the server, and enter the client ID and secret here.</li>
+<li>Enter the domains whose addresses this server may confirm. <strong>Without a domain nobody new comes in</strong>, and people can only
+connect it to an account they have. With domains, an address counts only if it is in exactly one of them and the
+server confirms it: <code>email_verified</code> has to be <code>true</code> in the ID token. Domains where everybody can get an address, such
+as <code>gmail.com</code>, are refused.</li>
+<li>Choose who may come in, and save. <strong>Only addresses and companies I list</strong> suits staff, because a listed company gets
+company accounts. <strong>Anyone</strong> creates <a href="https://www.permesi.com/docs/sign-in-providers/#personal-and-company-accounts">personal accounts</a>: somebody who left the company
+can still sign in with a passkey or password of their own.</li>
+</ol>
+<p><strong>The operators of that server can claim any address in these domains.</strong> Enter only those that belong to them. With
+domains you can choose <strong>Only addresses and companies I list</strong> as with Google. A company such as <code>@acme.example</code> is here
+every confirmed address in that domain.</p>
+<p>Removing a domain also deletes its rules and ends at once the access of everybody whom nothing else lets in. That includes
+people who came in through a rule for their address and set a password later. Permesi uses the stored
+addresses and never takes over new ones by itself. If the server moves one, use <strong>Check again</strong> and confirm them. Do the same when it
+starts or stops naming itself in its answers (<code>iss</code>): Permesi refuses an answer without the name while it expects one. The
+issuer never changes: for another one, add another server. To remove a server, turn it off first. Removing it is
+refused while accounts that came from it exist, while anybody is connected to it, or while rules name it. A server that
+people came in with usually can't be removed, so leave it turned off instead.</p>
+<p>If somebody else changed the server while your page was open, nothing is saved (<code>409 provider_changed</code>). The page keeps what
+you typed until you load the server again, so that you don't undo their change without seeing it.</p>
+<p>The sign-in, sign-up and security pages show six providers at first and the others behind <strong>Show all</strong>. The security page always
+shows the connected ones.</p>
+<h4 id="keycloak">Keycloak</h4>
+<ol>
+<li>In the realm create a client of the type <strong>OpenID Connect</strong> and turn on <strong>Client authentication</strong>. Leave only
+<strong>Standard flow</strong> on.</li>
+<li>Enter the return address under <strong>Valid redirect URIs</strong>, exactly and without <code>*</code>. Under <strong>Advanced</strong> you can require
+<code>S256</code> for PKCE.</li>
+<li>The issuer is <code>https://&lt;host&gt;/realms/&lt;realm&gt;</code>, and the secret is under <strong>Credentials</strong>.</li>
+<li>People need <strong>Email verified</strong> on their account there. Turn it on only for addresses that somebody checked, and don't
+let people change their address without checking it again.</li>
+</ol>
+<p>This is tested with Keycloak 26.8.</p>
+<h4 id="a-microsoft-entra-tenant">A Microsoft Entra tenant</h4>
+<p>Use this for one tenant whose people you list by domain. The built-in <a href="https://www.permesi.com/docs/sign-in-providers/#microsoft">Microsoft</a> is for everybody.</p>
+<ol>
+<li>Register an app for <strong>Accounts in this organizational directory only</strong>, with a <strong>Web</strong> redirect to the return address.</li>
+<li>The issuer is <code>https://login.microsoftonline.com/&lt;tenant ID&gt;/v2.0</code>, with the ID and not a name. <code>common</code>,
+<code>organizations</code>, <code>consumers</code> and the tenant of personal accounts are refused, because everybody can be in them.</li>
+<li>Add the optional claims <code>email</code> and <code>xms_edov</code> to the ID token. Here <code>xms_edov</code> has to be <code>true</code> in place of <code>email_verified</code>.</li>
+<li>Enter only domains that the tenant has verified. <strong>Guests of a tenant can carry confirmed addresses of other
+companies</strong>, so what counts are the domains entered here. Whoever is a guest with an address in one of them comes in
+like an employee.</li>
+</ol>
+<p>People get another identifier for every client ID there, so it can't change while anybody is connected.
+We have not tested this with a real tenant.</p>
+<h3 id="the-address-of-a-server">The address of a server</h3>
+<p>For GitLab and Permesi an operator enters the address: <code>https://</code> and a name, without a port or path. A <a href="https://www.permesi.com/docs/sign-in-providers/#add-a-server-of-your-own">server that you
+add</a> can have a path, and a port only if it is on the list below. Permesi connects to it
+only when the name leads to public addresses, checks this for every connection, and never follows a redirect. The addresses that an added server names in its document are checked the same way. Otherwise an
+operator could make the server reach services that only it can reach.</p>
+<p>If such a server is inside of your own network, whoever runs this server names it, because operators must not be able to
+open the network themselves:</p>
+<ul>
+<li><code>--provider-private-host=login.corp.example:8443</code> allows exactly this name with exactly this port, or 443 without one. Repeat
+it for more, or separate them with commas in <code>PERMESI_PROVIDER_PRIVATE_HOSTS</code>. The name may then lead to the private ranges
+<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>100.64.0.0/10</code> and <code>fc00::/7</code>. Loopback and link-local addresses stay
+refused, and so do the metadata services that clouds put into these ranges. A private address of the machine that runs Permesi
+is like any other: if the name leads there, Permesi connects to it. Patterns and IP addresses are refused.</li>
+<li><code>--provider-private-addresses</code> is the older option. It opens every address, port and IP address, also on the machine
+itself, for every server that operators enter. Prefer the list. Permesi doesn't start with both.</li>
+</ul>
+<p>Requests to entered addresses always go directly: <code>HTTPS_PROXY</code> in the environment of Permesi doesn't count for them, because a proxy
+would look up the name itself.</p>
+<p>TLS is always verified, and nothing turns that off. If the certificate comes from your own authority, put the certificate of that
+authority into a PEM file and set <code>--provider-ca-file</code>. It is trusted beside the usual authorities, for entered addresses only: not for
+Google or another provider with a fixed address, OpenBao or mail. Permesi reads the file when it starts, and
+doesn't start if it has no usable certificate. Restart it after changing the file.</p>
+<p>The address of GitLab or Permesi can't change while people are connected, because another server could give the same identifier to somebody else.</p>
+<p>Each server has only one entry, also when that entry is turned off: with two, one person could get two accounts, and the
+rules for new people of one wouldn't apply at the other. Entering an address that GitLab, Permesi or an added server
+has already is refused (<code>409 issuer_taken</code>). Entries that shared an address before 0.7.7 stay as they are:
+Permesi starts, people keep signing in with both, and you can still change them or turn one off. Only their address can't be
+entered anywhere else. Keep the one that people are connected to and turn the other off.</p>
+<h3 id="change-or-turn-it-off">Change or turn it off</h3>
+<ul>
+<li><strong>New secret:</strong> create a second one at the provider, enter it here, then delete the old one there. The field is
+always empty because the server never returns the secret; leaving it empty keeps the stored one.</li>
+<li><strong>New client ID:</strong> it always needs its own secret. People stay connected, except with Microsoft.</li>
+<li><strong>Off:</strong> nobody can start or finish signing in with it, and connections stay. Sessions that exist go on.</li>
+</ul>
+<p>Every change is recorded in <code>identity_provider_audit_log</code> with the operator and without the secret, for a year. For an added server
+it also has the name, the domains and the host of every address. If
+the operator's account is deleted, the entry stays without a name. A change of the settings also ends the sign-ins that
+are under way; saving the same settings again, without entering a secret, does not.</p>
+<h2 id="let-people-in-without-registering">Let people in without registering</h2>
+<p>An operator chooses who can get an account on the first sign-in with each provider.</p>
+<table><thead><tr><th>Choice</th><th>Who comes in</th></tr></thead><tbody>
+<tr><td><strong>Nobody</strong></td><td>No new people. This is the default. Accounts that connected the provider still sign in with it. People who first came in through it can't sign in any more</td></tr>
+<tr><td><strong>Only addresses and companies I list</strong></td><td>Google and added servers with domains. A specific address or a domain such as <code>@example.com</code></td></tr>
+<tr><td><strong>Anyone</strong></td><td>New people with the required address proof who meet the signup policy. They can use applications open to everyone</td></tr>
+</tbody></table>
+<p>Only Google and <a href="https://www.permesi.com/docs/sign-in-providers/#add-a-server-of-your-own">added servers</a> can grant entry by a list, on this server or in an application. An added
+server does it inside of its own domains only. The other providers can verify
+an address without controlling who keeps it. They always create personal accounts. Their operators can choose
+<strong>Nobody</strong> or <strong>Anyone</strong>.</p>
+<p><strong>Anyone</strong> follows the signup of this server for people who are new, so it is no way around it:</p>
+<ul>
+<li>With <code>--signup-mode closed</code> nobody new comes in this way. With <code>restricted</code>, only addresses of the allowed domains do.
+People you list, here or in an application, still come in: naming them is your decision. Accounts that exist go on
+signing in.
+The page of the provider shows the mode of this server and its domains under <strong>Anyone</strong>.</li>
+<li>Every new person counts like a signup of their network, and where a <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/human-check.md">human check</a> is on, they may have
+to pass it. They come back to the sign-in page for it and then go to the provider once more. Nobody who has an account, or
+whom you listed, is ever asked.</li>
+</ul>
+<p>Domains in <code>--signup-refused-domain</code> can't come in at all.</p>
+<p>An application can let in addresses and companies of its own, from Google or an added server, on its page <strong>Who can sign in</strong>. That also works while the
+provider's choice is <strong>Nobody</strong>. These people get this application and no other. So "only alice@gmail.com may use this
+application" is one entry there. Somebody blocked in an application stays blocked, whatever a list says.</p>
+<p>People who registered here themselves don't depend on any of this. An address that already has an account can't be listed;
+allow that person on the page of the application instead.</p>
+<p>To make providers the only way to register, turn off
+<a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/registration-security.md#registration-with-email">registration with email</a> on <strong>Admin Dashboard</strong>.
+At least one enabled provider must admit new people through <strong>Anyone</strong> under the server's signup
+mode, a list of addresses or companies, or a rule of an active application. A provider that only
+lets people sign in to accounts they already connected is insufficient. If you later close the last
+way in, email registration stays off until you turn it back on. The sign-up page then offers only the
+providers that let new people in; the sign-in page offers every enabled one.</p>
+<h3 id="what-counts">What counts</h3>
+<ol>
+<li><strong>The permanent identifier decides who somebody is.</strong> The address only decides whether they may come in.</li>
+<li><strong>Require the proof in the table above.</strong> Missing, false, null, repeated or string verification fields
+never count. Google must also <a rel="external" href="https://developers.google.com/identity/gsi/web/guides/verify-google-id-token">host the account</a>
+on Gmail or Google Workspace. An address verified once by another provider can qualify only for <strong>Anyone</strong>.</li>
+<li><strong>A listed address belongs to the first person who comes in with it.</strong> If the address is given to somebody else later,
+that person is refused. Remove the entry and add it again to let them in.</li>
+<li><strong>With Google, a company is what Google says about the account, not the text after the <code>@</code>.</strong> It has to be the same domain exactly. With an
+added server it is the domain of the confirmed address, because that server answers only for the domains you entered.
+<code>@gmail.com</code> is refused as a company, because everybody can have such an address.</li>
+<li><strong>An unfinished registration with the same address goes away.</strong> Otherwise somebody could register the address
+in advance and share the account later.</li>
+</ol>
+<p>The rules are checked at every sign-in, in any way, and at every request of a session. So removing an entry ends at once
+what it gave. Signing the people out and telling the applications follows right after, for up to 1,000 accounts at a time.
+With tens of thousands of people that can take a minute. What is done stays done: if the database fails with the same accounts
+three times in a row, or Permesi restarts in the middle, the nightly cleanup does the rest.
+Changes are recorded in <code>entry_rule_audit_log</code>, and those of an application in its history too.</p>
+<h3 id="personal-and-company-accounts">Personal and company accounts</h3>
+<p>Which kind an account is depends on what let the person in the first time, and never changes.</p>
+<table><thead><tr><th></th><th>Personal: an address, or anyone</th><th>Company: <code>@example.com</code></th></tr></thead><tbody>
+<tr><td>Signs in with</td><td>The provider, an own passkey, or a password set later</td><td>Only the provider</td></tr>
+<tr><td>What a passkey is for</td><td>Signing in and confirming changes</td><td>Only confirming changes</td></tr>
+<tr><td>Connect another provider</td><td>Yes</td><td>No</td></tr>
+<tr><td>Asked again</td><td>After the usual lifetime of a session</td><td>Also when the time of the company is over</td></tr>
+</tbody></table>
+<p><strong>Ask the company again after</strong> is that time, 24 hours by default and between 1 hour and 30 days. It counts from the last
+sign-in with the provider and covers applications too. When it is over the person clicks the button of the provider once
+more, usually without a password. So somebody who left the company, and whom nobody reported, is out by then at the latest.
+To end it at once, <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/account-containment.md">suspend the account</a>.</p>
+<p>A shorter time applies at once to everybody who is signed in; a longer one from the next sign-in on.</p>
+<h3 id="accounts-without-a-password">Accounts without a password</h3>
+<ul>
+<li>Sensitive changes need a passkey instead of a password, also right after signing in with the provider. The first
+passkey can be created within ten minutes after signing in with the provider the account came from, in that same session. Another provider that was connected later can't do it. The owner gets a mail about it.</li>
+<li><strong>Forgot password</strong> sets a first password for a personal account, if password reset is on.</li>
+<li>Trying a password on such an account gets the same answer as an unknown address.</li>
+<li>The last way to sign in can't be removed: the answer is <code>409</code>. A provider that operators turned off doesn't count as one.</li>
+<li>The address follows the one at the provider, as long as there is no password.</li>
+</ul>
+<h2 id="what-a-person-can-do">What a person can do</h2>
+<table><thead><tr><th>Action</th><th>Needs</th></tr></thead><tbody>
+<tr><td>Connect</td><td>A session with a password or passkey proof of the last ten minutes, when it starts and again when the provider answers</td></tr>
+<tr><td>Sign in</td><td>The connected account, then the second factor if the account has one. A recovery code needs a sign-in with the password or a passkey</td></tr>
+<tr><td>Disconnect</td><td>A password or passkey proof of the last ten minutes. It works while the provider is turned off</td></tr>
+</tbody></table>
+<p>An account has one connection per provider, and an account at a provider belongs to one account here. The only way in
+can't be disconnected.</p>
+<p>A sign-in with a provider is a full sign-in for applications, but no proof of the password: changing the password, a
+factor, a connection, an application or an operator asks for the password first. So somebody who takes over an account
+at a provider cannot take over the account here for good. For the same reason a provider doesn't sign in an account that
+still has to set up a required second factor: that takes the password or a passkey. See
+<a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/mfa-lifecycle.md">session lifecycle</a>.</p>
+<p>A password reset keeps the connection, like passkeys. If somebody else had access to an account, its owner should
+also look at <strong>Security</strong> and disconnect a provider and remove passkeys that aren't theirs.</p>
+<p>Connecting and disconnecting appear in the <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/sign-in-activity.md">activity</a> of the account.</p>
+<h2 id="provider-buttons-in-an-application">Provider buttons in an application</h2>
+<p>An application can add <code>provider=google</code> or another enabled provider ID to its
+ordinary <code>/authorize</code> request. A person without a session goes to the provider
+automatically. A person with a session can continue with the displayed account
+or sign in through the provider. The application's access and consent rules
+apply in either case.</p>
+<p>When the provider allows no new people, each person must first connect the
+provider to their Permesi account. If a provider cancels or refuses the sign-in,
+the person can choose another way to sign in. If a new person needs the human
+check, they complete it on Permesi and then resume the same application request.</p>
+<p>See <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/connect-your-first-app.md#add-a-provider-button">Add a provider button</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>The page asks the server to start. The server stores one row in <code>provider_exchanges</code>, sets a cookie for this
+browser (<code>__Host-permesi_provider</code>, <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>) and answers with the provider's address.</li>
+<li>The provider sends the browser to the return address with a one-time code.</li>
+<li>The server deletes the row that <code>state</code> and the cookie name together, and commits that before it uses the code.
+Every answer therefore works once, in the browser that started it.</li>
+<li>It exchanges the code outside of any database transaction, using PKCE, and learns which account it is: from the claims of
+an ID token or from the provider's account endpoint. When required it also checks address proof from
+that exchange. It discards the access token after the last request.</li>
+<li>One transaction locks the account, the connection and the settings, and issues the session or stores the connection. A
+change of the settings, a suspended account or an ended session since step 1 refuses it.</li>
+<li>The browser goes to <code>/login</code> or <code>/account/security</code> with <code>provider=done</code> or a fixed <code>provider_error</code>. These
+pages ask the server who is signed in; the address itself proves nothing. A sign-in to an application
+that waits in the same tab then continues.</li>
+</ol>
+<p>The row holds <code>state</code>, the cookie and the session only as hashes, next to the provider, the purpose, the times and, for a
+connection, the account. The PKCE verifier and the nonce are derived from the cookie's random value, so a copy
+of the database cannot complete a sign-in.</p>
+<p><strong>An added server signs, too.</strong> Its tokens count only with a valid signature of a key from its key address, beside everything
+below. Permesi keeps the keys for as long as the server allows, between five minutes and an hour, and asks again for an unknown one
+at most once a minute. If the key address gives no answer, the known keys stay good for a day.</p>
+<p><strong>Why no signature check for the built-in ones:</strong> the ID token comes directly from the provider's token endpoint over verified TLS.
+<a rel="external" href="https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation">OpenID Connect Core 3.1.3.7</a> allows this
+to replace checking the signature, and the keys to check it with would come over the same kind of connection. All other
+rules apply: issuer, audience, authorized party, expiry, issue time, nonce and a usable identifier. No ID token
+is ever accepted from a browser. Microsoft has an issuer for every tenant; the token must belong to the tenant that its issuer
+names, and the tenant is stored with the identifier.</p>
+<p><strong>One provider can't answer for another:</strong> each has its own return address, and a pending round trip belongs to one provider.
+Google, Discord and Permesi also name themselves in the return (<code>iss</code>, RFC 9207), and Permesi refuses it if they don't. Any
+other name is refused for every provider.</p>
+<h3 id="errors-on-the-page">Errors on the page</h3>
+<table><thead><tr><th><code>provider_error</code></th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>cancelled</code></td><td>The person declined at the provider</td></tr>
+<tr><td><code>no_new_people</code></td><td>This provider accepts no new people. Sign in another way and connect it under Security</td></tr>
+<tr><td><code>unverified_address</code></td><td>The provider did not confirm a usable address. Verify it and permit sharing, or use another provider</td></tr>
+<tr><td><code>check_needed</code></td><td>Complete the human check and continue with the same provider account</td></tr>
+<tr><td><code>not_connected</code></td><td>Nobody can sign in with this account. The answer is the same whether it is not connected, not allowed, suspended, or its address has an account here already. The server's log says which</td></tr>
+<tr><td><code>taken</code></td><td>It is connected to another account here</td></tr>
+<tr><td><code>reauthenticate</code></td><td>The password is needed again before connecting</td></tr>
+<tr><td><code>password_needed</code></td><td>The account must set up its second factor first, with its password or a passkey</td></tr>
+<tr><td><code>failed</code></td><td>The return doesn't belong to this browser, was used, took too long, or its token is not valid</td></tr>
+<tr><td><code>unavailable</code></td><td>The provider, OpenBao or the database did not answer, a limit was reached, or the provider refused the client ID, secret or return address. The server's log says which</td></tr>
+</tbody></table>
+<p>For these refusals, look for <code>Sign-in provider: refused</code> in the log, which needs the log level <code>info</code>. It names nobody.</p>
+<table><thead><tr><th>The log says</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>the address already has an account, …</code></td><td>That person signs in with a passkey or password and connects the provider under Security. Permesi never does it because the address is the same</td></tr>
+<tr><td><code>nobody connected this account …</code></td><td>See <a href="https://www.permesi.com/docs/sign-in-providers/#let-people-in-without-registering">who may come in</a> or connect under Security</td></tr>
+<tr><td><code>a usable email with xms_edov=true is required</code></td><td>Check the <a href="https://www.permesi.com/docs/sign-in-providers/#microsoft">Microsoft registration</a> and the domain verification</td></tr>
+<tr><td><code>the provider confirmed no usable email address</code></td><td>Check the address, its verification and the permissions granted to the provider app</td></tr>
+<tr><td><code>an email in the entered domains with email_verified=true is required</code>, or <code>xms_edov=true</code></td><td>The added server confirmed no address, or one outside of its <a href="https://www.permesi.com/docs/sign-in-providers/#add-a-server-of-your-own">domains</a></td></tr>
+<tr><td><code>no rule lets this address in</code></td><td>Check the entry setting or, for Google and added servers, add the address to the list</td></tr>
+<tr><td><code>the signup mode accepts nobody with this address</code></td><td>Check <code>--signup-mode</code> or the allowed domains. Google and added servers also support lists</td></tr>
+<tr><td><code>the domain of the address is refused here</code></td><td>It is in <code>--signup-refused-domain</code></td></tr>
+<tr><td><code>the account is suspended, …</code></td><td>Reactivate the account, if that is right</td></tr>
+</tbody></table>
+<p>If the provider itself shows an error about the redirect URI, the return address there differs from the one in the console.</p>
+<h2 id="settings-and-limits">Settings and limits</h2>
+<table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>--provider-timeout-seconds</code> / <code>PERMESI_PROVIDER_TIMEOUT_SECONDS</code></td><td><code>5</code> (1–10)</td><td>How long to wait for the provider</td></tr>
+<tr><td><code>--provider-login-ttl-seconds</code> / <code>PERMESI_PROVIDER_LOGIN_TTL_SECONDS</code></td><td><code>600</code> (60–3600)</td><td>How long somebody may take at the provider</td></tr>
+<tr><td><code>--provider-private-addresses</code> / <code>PERMESI_PROVIDER_PRIVATE_ADDRESSES</code></td><td>off</td><td>Let an entered server address lead everywhere, also into every private network. Prefer the next one</td></tr>
+<tr><td><code>--provider-private-host</code> / <code>PERMESI_PROVIDER_PRIVATE_HOSTS</code></td><td>none (up to 64)</td><td>Exact hosts in a private network that operators may enter, with a port unless it is 443</td></tr>
+<tr><td><code>--provider-ca-file</code> / <code>PERMESI_PROVIDER_CA_FILE</code></td><td>none</td><td>PEM file with more certificate authorities for entered addresses</td></tr>
+</tbody></table>
+<p>Starting, and returning with the cookie of a round trip, count against the network limit <code>provider_login</code>, which grows and can be raised like the
+one for passwords. One network can hold only its share of pending sign-ins, and the oldest one goes when there are too
+many. Both are described in <a rel="external" href="https://github.com/permesi/permesi/blob/79aafcb4e892914eb6aaef73580c27f6826dbf7b/docs/authentication-operations.md">authentication operations</a>.</p>
+<h2 id="api">API</h2>
+<table><thead><tr><th>Route</th><th>Who</th></tr></thead><tbody>
+<tr><td><code>GET /v1/auth/providers</code></td><td>Anybody</td></tr>
+<tr><td><code>POST /v1/auth/provider/{provider}/login</code></td><td>Anybody with an admission token</td></tr>
+<tr><td><code>GET /v1/auth/provider/{provider}/callback</code></td><td>The provider sends the browser here</td></tr>
+<tr><td><code>GET /v1/me/providers</code>, <code>POST</code> and <code>DELETE /v1/me/providers/{provider}</code></td><td>The owner of the account</td></tr>
+<tr><td><code>GET /v1/admin/providers</code>, <code>PUT /v1/admin/providers/{provider}</code></td><td>Enabled platform operators</td></tr>
+<tr><td><code>POST /v1/admin/providers/check</code>, <code>POST /v1/admin/providers</code>, <code>DELETE /v1/admin/providers/{provider}</code></td><td>The same with a recent password or passkey: check, add and remove a server</td></tr>
+<tr><td><code>GET</code> and <code>POST /v1/admin/providers/{provider}/rules</code>, <code>DELETE /v1/admin/providers/{provider}/rules/{rule_id}</code></td><td>Enabled platform operators; a change needs a recent password or passkey</td></tr>
+<tr><td><code>GET</code> and <code>POST /v1/applications/{app_id}/rules</code>, <code>DELETE /v1/applications/{app_id}/rules/{rule_id}</code></td><td>The same, for one application</td></tr>
+<tr><td><code>POST /v1/auth/passkey/reauth/start</code> and <code>/finish</code></td><td>The owner of the account, to confirm a change with a passkey</td></tr>
+</tbody></table>
+<p>Operator settings include <code>entry_modes</code>. Supplying <code>listed</code> or adding an instance or application rule for
+a provider without that mode returns HTTP 400 with <code>provider_confirms_no_addresses</code>. This code means the
+provider cannot vouch for addresses on a list.</p>
+<h2 id="add-a-built-in-provider">Add a built-in provider</h2>
+<p>This is for developers. Operators <a href="https://www.permesi.com/docs/sign-in-providers/#add-a-server-of-your-own">add a server</a> without any code. A provider is one file with facts, one icon and one line. There is no code to write, no page to change and no database change.</p>
+<ol>
+<li>
+<p>Check that the provider supports the authorization code flow for a server with a secret and PKCE (<code>S256</code>), and tells who signed in with
+either an ID token (OpenID Connect) or an address that returns a permanent <code>id</code>. An identifier that can be given to somebody else,
+such as a name or an e-mail address, is not enough.</p>
+</li>
+<li>
+<p>In <code>services/permesi/src/api/handlers/auth/providers/catalog/</code> copy the file of a similar provider: <code>google.rs</code> for an ID token,
+<code>github.rs</code> for an account address, <code>gitlab.rs</code> if operators enter the server. Fill in the addresses from the provider's own
+documentation, and link it.</p>
+</li>
+<li>
+<p>Put its icon beside it as an SVG that looks right on white. Only shapes are allowed, and the brand's rules must allow the use.</p>
+</li>
+<li>
+<p>Add its name to the <code>catalog!</code> list in <code>mod.rs</code>. The order there is the order people see.</p>
+</li>
+<li>
+<p>Add its case to <code>CASES</code> in <code>auth/tests/providers/every.rs</code>: the same facts once more, written down independently. The tests then
+run it through a complete sign-in and all refusals:</p>
+<pre class="giallo" style="color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" data-lang="shellscript"><code ><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">cargo</span><span style="color: light-dark(#032F62, #9ECBFF);"> test</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-locked</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">p</span><span style="color: light-dark(#032F62, #9ECBFF);"> permesi</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-all-features</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-lib</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-</span><span style="color: light-dark(#032F62, #9ECBFF);"> provider</span><span style="color: light-dark(#032F62, #9ECBFF);"> catalog</span></span></code></pre></li>
+<li>
+<p>Try it with a real registration, and add it to the tables above.</p>
+</li>
+</ol>
+<p>Start with <code>AnswersFor::Nobody</code>. Choose <code>Verified</code> only with documented evidence and identify the exact source
+in <code>Proof</code>. Reserve <code>Hosted</code> for a provider responsible for assigning the address or managing the company.
+Test identity alone as well as public signup and refusal cases in <code>every/entry.rs</code>.</p>
+<p>If a provider needs something these files can't say, extend the shared code in <code>oidc.rs</code>, <code>user_endpoint.rs</code> or <code>wire.rs</code> with an
+option that names what it does. Never make a check weaker for all providers to fit one.</p>
+</div>
+    
+  </article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="/"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-door"/></svg>Permesi</a>
+      <nav aria-label="Footer">
+        <a href="/#identity">Public profiles</a>
+        <a href="https://github.com/permesi/permesi">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/permesi/permesi/blob/main/LICENSE">BSD 3-Clause</a>
+        <a href="https://github.com/permesi/permesi/issues">Issues</a>
+        <a href="https://permesi.com/signup">Create account</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

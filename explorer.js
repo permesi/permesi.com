@@ -21,7 +21,6 @@ function render() {
   const row = rows[index];
   const actors = [...walk.querySelectorAll(".actor")];
   const ids = actors.map(actor => actor.dataset.actor);
-  const page = Math.floor(index / 4);
   const color = [row.dataset.from, row.dataset.to].includes("genesis") ? "edge" :
     [row.dataset.from, row.dataset.to].includes("permesi") ? "core" : "client";
   walk.dataset.color = color;
@@ -31,9 +30,10 @@ function render() {
   walk.querySelector("[data-title]").textContent = step.dataset.heading;
   walk.querySelector("[data-prev]").setAttribute("aria-disabled", String(index === 0));
   walk.querySelector("[data-next]").setAttribute("aria-disabled", String(index === steps.length - 1));
-  walk.querySelector("[data-play]").textContent = timer ? "Pause" : index === steps.length - 1 ? "Replay" : "Play";
+  const play = walk.querySelector("[data-play]");
+  play.toggleAttribute("data-playing", Boolean(timer));
+  play.querySelector("span").textContent = timer ? "Pause" : index === steps.length - 1 ? "Replay" : "Play";
   rows.forEach((item, i) => {
-    item.hidden = Math.floor(i / 4) !== page;
     item.setAttribute("aria-current", i === index ? "step" : "false");
     const from = ids.indexOf(item.dataset.from);
     const to = ids.indexOf(item.dataset.to);
@@ -44,7 +44,7 @@ function render() {
   });
   for (const actor of actors) {
     const id = actor.dataset.actor;
-    actor.classList.toggle("active", id === row.dataset.from || id === row.dataset.to);
+    actor.dataset.direction = id === row.dataset.from ? "sender" : id === row.dataset.to ? "receiver" : "";
     const replicas = actor.querySelector(".replicas");
     if (replicas) {
       const n = step.dataset.counts.split(" ")[id === "genesis" ? 0 : 1];
@@ -68,7 +68,14 @@ walks.forEach(walk => {
   rows.forEach((row, i) => row.addEventListener("click", () => select(view, i)));
   walk.querySelectorAll(".actor").forEach(actor => actor.addEventListener("click", () => {
     const id = actor.dataset.actor;
-    select(view, rows.findIndex(row => row.dataset.from === id || row.dataset.to === id));
+    const matching = rows.map((row, i) => ({ row, i })).filter(({ row }) => row.dataset.from === id || row.dataset.to === id);
+    select(view, (matching.find(({ i }) => i > index) ?? matching[0]).i);
+  }));
+  walk.querySelectorAll("details").forEach(details => details.addEventListener("toggle", () => {
+    if (details.open && timer) {
+      stop();
+      render();
+    }
   }));
   walk.querySelector("[data-prev]").addEventListener("click", () => { if (index > 0) select(view, index - 1); });
   walk.querySelector("[data-next]").addEventListener("click", () => { if (index < rows.length - 1) select(view, index + 1); });
@@ -88,19 +95,19 @@ walks.forEach(walk => {
   });
 });
 demo.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || !event.target.closest(".controls, .exchange")) return;
   const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!delta) return;
   event.preventDefault();
   select(view, Math.max(0, Math.min(index + delta, articles().length - 1)));
-  getWalk().querySelector("[data-play]").focus();
+  if (event.target.closest(".exchange")) getWalk().querySelector('[aria-current="step"]').focus();
 });
 render();
 
-const snippetBox = document.querySelector("[data-snippet-tabs]");
-if (snippetBox) {
-  const tabs = [...snippetBox.querySelectorAll("[role=tab]")];
-  const panels = [...snippetBox.querySelectorAll("[role=tabpanel]")];
+document.querySelectorAll("[data-tabs]").forEach(tabGroup => {
+  const tabs = [...tabGroup.querySelectorAll("[role=tab]")];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+  tabGroup.setAttribute("data-tabs-ready", "");
 
   function activateTab(next, focus = false) {
     tabs.forEach((tab, i) => {
@@ -132,24 +139,4 @@ if (snippetBox) {
       }
     });
   });
-
-  if (navigator.clipboard?.writeText) {
-    snippetBox.querySelectorAll("[data-copy-snippet]").forEach(button => {
-      let reset;
-      button.addEventListener("click", async () => {
-        const pre = button.closest(".snippet-code")?.querySelector("pre");
-        if (!pre) return;
-        clearTimeout(reset);
-        try {
-          await navigator.clipboard.writeText(pre.textContent.trimEnd());
-          button.textContent = "Copied";
-        } catch {
-          button.textContent = "Copy failed";
-        }
-        reset = setTimeout(() => { button.textContent = "Copy"; }, 2000);
-      });
-    });
-  } else {
-    snippetBox.querySelectorAll("[data-copy-snippet]").forEach(button => { button.hidden = true; });
-  }
-}
+});

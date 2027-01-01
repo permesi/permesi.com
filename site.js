@@ -3,12 +3,18 @@ const themeToggle = document.querySelector("[data-theme-toggle]");
 if (themeToggle) {
   const root = document.documentElement;
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColors = document.querySelectorAll("[data-theme-color]");
 
   function updateThemeToggle() {
     const activeTheme = root.dataset.theme ?? (systemTheme.matches ? "dark" : "light");
     const nextTheme = activeTheme === "dark" ? "light" : "dark";
     themeToggle.dataset.nextTheme = nextTheme;
     themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+    if (root.dataset.theme) {
+      for (const color of themeColors) {
+        color.media = color.dataset.themeColor === activeTheme ? "all" : "not all";
+      }
+    }
   }
 
   themeToggle.addEventListener("click", () => {
@@ -23,13 +29,29 @@ if (themeToggle) {
   themeToggle.hidden = false;
 }
 
-if (navigator.clipboard?.writeText) {
+const codeBlocks = document.querySelectorAll("pre.giallo");
+if (codeBlocks.length && "ResizeObserver" in window) {
+  const codeSizes = new ResizeObserver(entries => {
+    for (const { target: block } of entries) {
+      if (block.scrollWidth > block.clientWidth) {
+        block.tabIndex = 0;
+      } else {
+        block.removeAttribute("tabindex");
+      }
+    }
+  });
+  codeBlocks.forEach(block => codeSizes.observe(block));
+}
+
+const copyBlocks = document.querySelectorAll(".prose pre.giallo, .snippet-panel pre.giallo, .deployment pre.giallo");
+
+if (copyBlocks.length && navigator.clipboard?.writeText) {
   const announcement = document.createElement("span");
   announcement.className = "visually-hidden";
   announcement.setAttribute("role", "status");
-  document.querySelector(".prose")?.append(announcement);
+  document.querySelector("main").append(announcement);
 
-  document.querySelectorAll(".prose pre").forEach((block) => {
+  copyBlocks.forEach((block) => {
     const wrapper = document.createElement("div");
     wrapper.className = "command";
     block.replaceWith(wrapper);
@@ -45,7 +67,7 @@ if (navigator.clipboard?.writeText) {
       clearTimeout(reset);
       announcement.textContent = "";
       try {
-        await navigator.clipboard.writeText(block.textContent.trimEnd());
+        await navigator.clipboard.writeText(block.querySelector("code").textContent.trimEnd());
         button.textContent = "Copied";
         announcement.textContent = "Code copied to clipboard.";
       } catch {
