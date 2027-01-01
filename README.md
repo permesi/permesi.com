@@ -37,6 +37,7 @@ both site domains.
 The landing page screenshots in `static/product/` come from the compiled core
 console at revision `0803e8dd` with synthetic browser-test fixtures. Refresh the
 light and dark WebP versions at both viewport sizes when those screens change.
+See [technology artwork credits](static/technology/CREDITS.txt) for the Rust marks.
 
 ```sh
 just check

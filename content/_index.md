@@ -2,6 +2,9 @@
 title = "One door to your apps."
 description = "Authentication, authorization, and identity for your applications. Connect them with OpenID Connect, decide who can sign in, and let users choose what to share."
 
+[extra]
+default_experience = "applications"
+
 [[extra.capabilities]]
 icon = "permesi"
 title = "Passwordless sign-in"

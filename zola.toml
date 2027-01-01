@@ -11,6 +11,7 @@ add_color_scheme = false
 error_on_missing_language = true
 
 [extra]
+production_site = "https://www.permesi.com"
 github = "https://github.com/permesi/permesi"
 app = "https://permesi.com"
 lab = "https://permesi.oauth.how/"
